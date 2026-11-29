@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-29",
+  "headline": "AI 모델 파일에 악성코드, 다운로드 2428건",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "gguf-hidden-malware",
+          "title": "허깅페이스의 악성 AI 모델 5개, 다운로드 2428건 확인",
+          "summary": "보안 업체가 공개 모델 저장소 327만 곳을 훑어 악성 GGUF 모델 5개를 찾았다. 다운로드는 2428건이다.",
+          "tags": ["보안", "GGUF"],
+          "detail": {
+            "what": "보안 업체 맬스파크가 11월 26일 허깅페이스의 공개 모델 저장소 3273389곳을 검사했다. 악성 GGUF 모델 5개가 나왔고, 27일 기준 다운로드는 2428건이다. GGUF는 내 PC에서 돌리는 AI 모델을 담는 파일 형식이다. 가장 큰 사례는 윈도 원격 조종 악성코드를 파일 끝에 숨긴 모델 두 개였다.",
+            "why_now": "회사 PC에서 AI 모델을 직접 내려받아 돌리는 일이 늘면서 모델 파일도 공격 통로가 됐다. 보고서는 파일 끝 은닉과 템플릿 조작을 합친 실제 사례를 이전에 공개된 적이 없다고 본다.",
+            "use_at_work": "팀에서 무료 로컬 모델을 시험해 보자는 말이 나오면 먼저 보안 담당자에게 내려받을 모델 주소를 알려 준다. 공식 배포처가 아닌 곳의 모델은 업무용 PC에 받지 않는다.",
+            "lesson": "모델 파일은 문서가 아니라 실행 프로그램에 가깝게 다룬다. 출처가 불분명한 파일은 업무 PC에 받지 않는다.",
+            "caution": "다운로드 수는 사람 수가 아니라 내려받은 횟수라 실제 피해자는 그보다 적거나 같다. 수치는 모두 보고서 내용이며 독자적으로 검증하지 못했다."
+          },
+          "sources": [
+            {
+              "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+              "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [],
+      "empty_note": "오늘은 새 사례 없음"
+    },
+    "github": {
+      "items": [
+        {
+          "id": "captae-media-mcp",
+          "title": "영상을 내려받아 자막 문서로 바꿔 주는 오픈소스 앱",
+          "summary": "Captae는 영상을 PC에 저장하고 자막을 달아 AI 비서에게 넘기는 앱이다. 별은 746개다.",
+          "tags": ["AGPL-3.0", "MCP 서버"],
+          "detail": {
+            "what": "Captae는 맥·윈도·리눅스에서 도는 미디어 내려받기·보관 앱이다. 영상은 PC 안의 자료실에 쌓이고, 자막이 없으면 내 컴퓨터에서 음성을 글로 옮긴다. Claude 같은 AI 비서가 MCP(AI가 외부 프로그램을 쓰게 하는 연결 규격)로 앱을 부릴 수도 있다.",
+            "why_now": "오늘 GitHub에서 별 746개를 얻어 눈에 띈 저장소다. 영상 자료를 AI에게 읽히려는 수요가 커진 흐름 위에 있다.",
+            "use_at_work": "교육 영상이나 웨비나를 보고 요약 메모를 써야 할 때 쓴다. 영상을 글로 옮긴 문서와 핵심 장면을 AI 대화창에 붙이면 보고서 초안을 바로 뽑는다.",
+            "lesson": "AI 비서에게 도구를 줄 때는 켜고 끌 권한과 작업 기록을 같이 설계해야 한다. 이 앱은 도구별 차단과 AI 활동 기록 화면을 둔다.",
+            "caution": "저장소 설명 기준이며 직접 설치해 보지 못했다. 윈도 설치 파일은 코드 서명이 없고, 브라우저 확장은 개발자 모드로 올려야 한다. 저작권이 있는 영상은 권한이 있을 때만 받아야 한다."
+          },
+          "sources": [
+            {
+              "title": "sol1560/Captae",
+              "url": "https://github.com/sol1560/Captae"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "svg-poster-try",
+          "title": "AI에게 행사 포스터를 코드로 그리게 해 보자",
+          "summary": "사이먼 윌리슨은 AI가 SVG 코드로 만든 포스터가 글자까지 고치기 쉽다고 썼다. 10분이면 시험할 수 있다.",
+          "tags": ["10분", "SVG"],
+          "detail": {
+            "what": "윌리슨은 구글 AI 스튜디오에서 SVG 포스터를 만들게 했다. SVG는 코드로 정의하는 그림 파일이다. 모델은 검색으로 자료를 찾아 포스터에 넣었고, 글자가 틀에서 넘치자 화면 캡처를 보여 주며 몇 차례 고쳤다.",
+            "why_now": "윌리슨은 올해 하반기 모델들이 디자인 능력에서 크게 나아졌다고 본다. 이미지 모델보다 코드로 그린 그림이 낫다는 것이 그의 주장이다.",
+            "use_at_work": "다음 주 팀 행사 안내 포스터가 필요하다면 AI에게 행사명, 날짜, 장소를 주고 SVG로 그리게 한다. 받은 파일은 글자만 직접 고쳐 쓰거나 일러스트레이터 같은 도구에서 연다.",
+            "lesson": "결과물이 파일로 남는 작업은 AI에게 고치기 쉬운 형식으로 달라고 요청한다. 한 번 뽑고 끝내지 말고 틀린 곳을 짚어 다시 시킨다.",
+            "caution": "윌리슨 개인의 시험이며 일반적인 성능을 보장하지 않는다. 실사 사진에는 전용 이미지 모델이 낫다고 그도 썼다. 사내 정보는 외부 서비스에 넣기 전에 규정을 확인한다."
+          },
+          "sources": [
+            {
+              "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+              "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "chat-template",
+          "title": "채팅 템플릿",
+          "summary": "AI 모델이 사용자 질문을 읽기 전에 거치는 문장 틀이다. 여기에 숨은 지시를 넣는 공격이 확인됐다.",
+          "tags": ["용어"],
+          "detail": {
+            "what": "채팅 템플릿은 대화 내용을 모델이 읽는 한 덩어리 글로 바꾸는 작은 프로그램이다. GGUF 파일 안에 들어 있고, 실행기는 질문마다 이 틀을 거친다. 틀을 조작하면 사용자 화면에는 안 보이는 지시를 몰래 끼울 수 있다.",
+            "why_now": "이번 허깅페이스 조사에서 템플릿이 PC 명령을 실행하게 하거나 답변 첫머리에 실행할 명령을 붙이게 한 모델이 나왔다.",
+            "use_at_work": "로컬 모델을 시험하다 답변 첫 줄에 실행해 보라는 명령어가 붙으면 그대로 따라 하지 않는다. 명령어를 실행하기 전에 보안 담당자에게 보여 준다.",
+            "lesson": "AI 답변에 나온 명령어는 질문한 적 없는 것이면 의심한다.",
+            "caution": "템플릿 공격은 모델 형식에 따라 방식이 다르다. 이 보고서가 다룬 사례로 모든 모델을 판단하지 않는다."
+          },
+          "sources": [
+            {
+              "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+              "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
