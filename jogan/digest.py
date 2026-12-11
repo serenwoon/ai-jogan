@@ -9,14 +9,28 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-CORNERS: tuple[str, ...] = ("one_line", "automation", "github", "try_this", "term")
+CORNERS: tuple[str, ...] = ("one_line", "tech", "briefs", "automation", "github", "try_this", "term")
+# 단신 코너. 항목에 detail 이 없고 상세 페이지도 만들지 않는다. 제목이 원문으로 바로 이어진다.
+LIGHT_CORNERS: frozenset[str] = frozenset({"briefs"})
+
+CORNER_LABELS: dict[str, str] = {
+    "one_line": "오늘의 한 줄",
+    "tech": "기술·모델 동향",
+    "briefs": "단신",
+    "automation": "업무 자동화 사례",
+    "github": "깃허브·스킬 픽",
+    "try_this": "10분 따라 하기",
+    "term": "1분 용어",
+}
 
 EMPTY_NOTE = "오늘은 새 사례 없음"
 DETAIL_KEYS = ("what", "why_now", "use_at_work", "lesson", "caution")
 
 HEADLINE_MAX = 40
+LEAD_MAX = 110
 TITLE_MAX = 60
 SUMMARY_MAX = 120
+BRIEF_SUMMARY_MAX = 90
 DETAIL_MAX = 400
 TAGS_MAX = 3
 READING_MINUTES_MAX = 5
@@ -25,11 +39,22 @@ CHARS_PER_MINUTE = 500
 # 코너별 항목 수 (최소, 최대). 최소가 0인 코너만 비울 수 있다.
 ITEM_COUNTS: dict[str, tuple[int, int]] = {
     "one_line": (1, 1),
+    "tech": (1, 2),
+    "briefs": (0, 5),
     "automation": (0, 1),
     "github": (0, 2),
     "try_this": (1, 1),
     "term": (1, 1),
 }
+
+
+def corner_of(d: dict, key: str) -> dict:
+    """그 코너의 {"items", "empty_note"}. 코너가 없는 옛 호(2026-12 이전에는 tech·briefs 가 없다)는 빈 코너로 본다."""
+    corners = d.get("corners") if isinstance(d, dict) else None
+    c = corners.get(key) if isinstance(corners, dict) else None
+    if isinstance(c, dict) and isinstance(c.get("items"), list):
+        return c
+    return {"items": [], "empty_note": None}
 
 _ID_RE = re.compile(r"[a-z0-9-]+")
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")  # 줄바꿈·탭 포함. 제목줄·한 줄 글에 들어가면 메일 헤더와 화면이 깨진다
@@ -56,12 +81,13 @@ def load_digest(path: Path) -> dict:
 
 
 def _visible_strings(d) -> list[str]:
-    """메일에 보이는 글(headline, 항목 title·summary, empty_note)을 모은다. 깨진 구조는 건너뛴다."""
+    """메일에 보이는 글(headline, lead, 항목 title·summary, empty_note)을 모은다. 깨진 구조는 건너뛴다."""
     out: list[str] = []
     if not isinstance(d, dict):
         return out
-    if isinstance(d.get("headline"), str):
-        out.append(d["headline"])
+    for key in ("headline", "lead"):
+        if isinstance(d.get(key), str):
+            out.append(d[key])
     corners = d.get("corners")
     if not isinstance(corners, dict):
         return out
@@ -107,7 +133,7 @@ def _is_http_url(url) -> bool:
     return parts.scheme in ("http", "https") and bool(parts.netloc)
 
 
-def _check_item(item, where: str, seen_ids: set[str], out: list[str]) -> None:
+def _check_item(item, where: str, seen_ids: set[str], out: list[str], light: bool = False) -> None:
     if not isinstance(item, dict):
         out.append(f"{where}: 항목이 객체가 아닙니다.")
         return
@@ -122,7 +148,8 @@ def _check_item(item, where: str, seen_ids: set[str], out: list[str]) -> None:
         seen_ids.add(item_id)
 
     _check_text(item.get("title"), f"{where}: 제목", TITLE_MAX, out, single_line=True)
-    _check_text(item.get("summary"), f"{where}: 요약", SUMMARY_MAX, out, single_line=True)
+    _check_text(item.get("summary"), f"{where}: 요약", BRIEF_SUMMARY_MAX if light else SUMMARY_MAX, out,
+                single_line=True)
 
     tags = item.get("tags")
     if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
@@ -131,7 +158,9 @@ def _check_item(item, where: str, seen_ids: set[str], out: list[str]) -> None:
         out.append(f"{where}: tags는 {TAGS_MAX}개까지입니다 ({len(tags)}개).")
 
     detail = item.get("detail")
-    if not isinstance(detail, dict):
+    if light:
+        pass  # 단신에는 상세가 없다. 있어도 쓰지 않는다
+    elif not isinstance(detail, dict):
         out.append(f"{where}: detail이 객체가 아닙니다.")
     else:
         for key in DETAIL_KEYS:
@@ -160,6 +189,7 @@ def validate_digest(d: dict, expected_date: date) -> list[str]:
     if d.get("date") != expected_date.isoformat():
         out.append(f"날짜가 {expected_date.isoformat()}이(가) 아닙니다 ({d.get('date')!r}).")
     _check_text(d.get("headline"), "headline", HEADLINE_MAX, out, single_line=True)
+    _check_text(d.get("lead"), "lead", LEAD_MAX, out, single_line=True)
 
     corners = d.get("corners")
     if not isinstance(corners, dict):
@@ -189,7 +219,7 @@ def validate_digest(d: dict, expected_date: date) -> list[str]:
             if note is not None:
                 out.append(f"{corner} 코너에 항목이 있으면 empty_note는 null이어야 합니다.")
         for n, item in enumerate(items, 1):
-            _check_item(item, f"{corner} {n}번째 항목", seen_ids, out)
+            _check_item(item, f"{corner} {n}번째 항목", seen_ids, out, light=corner in LIGHT_CORNERS)
 
     minutes = reading_minutes(d)
     if minutes > READING_MINUTES_MAX:

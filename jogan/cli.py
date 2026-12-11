@@ -1,4 +1,4 @@
-"""하위 명령: collect prompt check images render send fail-mail check-weekly.
+"""하위 명령: collect prompt pick check images render send fail-mail check-weekly.
 
 `python -m jogan.cli <명령> [--date YYYY-MM-DD]` — 날짜를 안 주거나 빈 값이면 KST 오늘.
 워크플로가 단계마다 하나씩 부른다. 실패는 종료 코드 1과 한국어 메시지로 알리고 추적 정보는 찍지 않는다.
@@ -14,9 +14,12 @@ from datetime import date
 from pathlib import Path
 
 from jogan.dates import kst_today, load_site_config, previous_iso_week
-from jogan.digest import DigestError, load_digest, validate_digest
-from jogan.history import find_duplicates, recent_keys
+from jogan.digest import (CORNER_LABELS, CORNERS, LIGHT_CORNERS, DigestError, corner_of, load_digest,
+                          validate_digest)
+from jogan.history import (RECENT_DAYS, find_duplicates, find_repeated_terms, recent_keys,
+                           recent_terms, recent_titles)
 from jogan.mail import MailConfigError, failure_mail, send_mail
+from jogan.polish import polish_problems, style_notes
 from jogan.weekly import validate_weekly
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -75,14 +78,28 @@ def _study_notes_text(root: Path) -> str:
     return "\n".join(f"- {n['title']} — {n['topic']}" for n in notes)
 
 
+def polished_rel(day: date) -> str:
+    """윤문 단계가 쓰는 파일(저장소 뿌리 기준). 커밋하지 않고, publish 가 초안과 견준 뒤 골라 쓴다."""
+    return f"issues/{day.isoformat()}/digest.polished.json"
+
+
 def cmd_prompt(root: Path, day: date, kind: str, out: str = f"{WORK}/prompt.md") -> int:
     template = (root / "prompts" / f"{kind}.md").read_text(encoding="utf-8")
     keys = sorted(recent_keys(root / "issues", day))
+    titles = [f"{d[5:]} | {CORNER_LABELS.get(corner, corner)} | {title}"
+              for d, corner, title in recent_titles(root / "issues", day)]
+    terms = sorted(recent_terms(root / "issues", day).values())
+    style = root / "prompts" / "style.md"  # 편집·윤문 프롬프트가 함께 쓰는 문체 기준
     values = {
+        "{style}": style.read_text(encoding="utf-8").strip() if style.is_file() else "",
         "{date}": day.isoformat(),
         "{candidates_path}": f"data/{day.isoformat()}/candidates.json",
         "{texts_dir}": TEXTS_DIR,
         "{recent_keys}": "\n".join(keys) if keys else "(없음)",
+        "{recent_titles}": "\n".join(titles) if titles else "(없음)",
+        "{recent_terms}": "\n".join(terms) if terms else "(없음)",
+        "{draft_path}": f"issues/{day.isoformat()}/digest.json",
+        "{polished_path}": polished_rel(day),
         "{study_notes}": _study_notes_text(root),
         "{week}": previous_iso_week(day),
     }
@@ -94,21 +111,67 @@ def cmd_prompt(root: Path, day: date, kind: str, out: str = f"{WORK}/prompt.md")
     return 0
 
 
+def _problems(root: Path, day: date, digest: dict) -> list[str]:
+    """스키마 · 30일 안에 나간 원문 · 30일 안에 푼 용어."""
+    problems = validate_digest(digest, day)
+    duplicates = find_duplicates(digest, recent_keys(root / "issues", day))
+    problems += [f"항목 '{item_id}'의 출처가 최근 {RECENT_DAYS}일 안에 이미 나갔습니다."
+                 for item_id in duplicates]
+    repeated = find_repeated_terms(digest, recent_terms(root / "issues", day))
+    problems += [f"1분 용어 '{title}'은(는) 최근 {RECENT_DAYS}일 안에 이미 풀었습니다." for title in repeated]
+    return problems
+
+
+def _print_style(digest: dict) -> None:
+    notes = style_notes(digest)
+    print(f"문체 점검(참고): 개조식에서 벗어난 문장 {len(notes)}건")
+    for note in notes[:20]:
+        print(f"  · {note}")
+
+
 def cmd_check(root: Path, day: date) -> int:
     try:
         digest = load_digest(_digest_path(root, day))
     except DigestError as e:
         print(f"검사 실패: {e}")
         return 1
-    problems = validate_digest(digest, day)
-    duplicates = find_duplicates(digest, recent_keys(root / "issues", day))
-    problems += [f"항목 '{item_id}'의 출처가 최근 7일 안에 이미 나갔습니다." for item_id in duplicates]
+    problems = _problems(root, day, digest)
     if problems:
         print(f"검사 실패: {len(problems)}건")
         for p in problems:
             print(f"  - {p}")
         return 1
     print(f"검사 통과: {day.isoformat()}")
+    _print_style(digest)
+    return 0
+
+
+def cmd_pick(root: Path, day: date, polished: str) -> int:
+    """윤문본이 검사를 통과하고 초안의 사실을 그대로 두었으면 그것을 그날 digest 로 삼는다.
+
+    아니면 초안을 그대로 둔다. 윤문은 덤이라 어느 쪽이든 0으로 끝난다(초안은 뒤의 check 가 검사한다).
+    """
+    target = _digest_path(root, day)
+    try:
+        draft = load_digest(target)
+    except DigestError as e:
+        print(f"초안을 읽을 수 없어 고르지 않는다: {e}")
+        return 0
+    try:
+        raw = Path(polished).read_bytes()
+        candidate = load_digest(Path(polished))
+    except (OSError, DigestError) as e:
+        print(f"윤문본 없음 — 초안을 그대로 쓴다 ({e})")
+        return 0
+    problems = _problems(root, day, candidate) + polish_problems(draft, candidate)
+    if problems:
+        print(f"윤문본을 버리고 초안을 쓴다: {len(problems)}건")
+        for p in problems:
+            print(f"  - {p}")
+        return 0
+    before, after = len(style_notes(draft)), len(style_notes(candidate))
+    target.write_bytes(raw)
+    print(f"윤문본 채택: 개조식에서 벗어난 문장 {before}건 → {after}건")
     return 0
 
 
@@ -144,7 +207,7 @@ def cmd_images(root: Path, day: date) -> int:
         return 1
     found = images.find_images(digest, images.fetch_page, images.image_ok)
     _write_json(_images_path(root, day), dict(sorted(found.items())))
-    total = sum(len(digest["corners"][k]["items"]) for k in digest["corners"])
+    total = sum(len(corner_of(digest, k)["items"]) for k in CORNERS if k not in LIGHT_CORNERS)
     print(f"사진 {len(found)}/{total}건")
     return 0
 
@@ -226,9 +289,11 @@ def _parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("collect", parents=[common], help="후보 수집과 본문 받기")
     p = sub.add_parser("prompt", parents=[common], help=".work/prompt.md 만들기")
-    p.add_argument("--kind", choices=("daily", "weekly"), required=True)
+    p.add_argument("--kind", choices=("daily", "polish", "weekly"), required=True)
     p.add_argument("--out", default=f"{WORK}/prompt.md", help="저장소 뿌리 기준 출력 경로")
-    sub.add_parser("check", parents=[common], help="digest 검사와 7일 중복 검사")
+    sub.add_parser("check", parents=[common], help="digest 검사와 30일 중복 검사")
+    p = sub.add_parser("pick", parents=[common], help="윤문본이 초안의 사실을 지켰으면 그날 digest 로 삼기")
+    p.add_argument("--polished", required=True, help="윤문본 파일 경로")
     sub.add_parser("images", parents=[common], help="원문 대표 사진 주소 찾기")
     sub.add_parser("render", parents=[common], help="docs/ 와 메일 파일 만들기")
     sub.add_parser("send", parents=[common], help=".work/ 의 메일 보내기")
@@ -250,6 +315,8 @@ def main(argv: list[str] | None = None, *, root: Path | None = None) -> int:
         return cmd_prompt(root, day, args.kind, args.out)
     if args.command == "check":
         return cmd_check(root, day)
+    if args.command == "pick":
+        return cmd_pick(root, day, args.polished)
     if args.command == "images":
         return cmd_images(root, day)
     if args.command == "render":

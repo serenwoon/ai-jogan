@@ -1,3 +1,7 @@
+{#- 상세 칸 하나. 여러 줄(개조식)이면 목록으로, 한 줄이면 문단으로 그린다. -#}
+{% macro para(b) -%}
+{% if b.lines|length > 1 %}<ul class="pts">{% for line in b.lines %}<li>{{ line }}</li>{% endfor %}</ul>{% else %}<p>{{ b.text }}</p>{% endif %}
+{%- endmacro %}
 <!doctype html>
 <html lang="ko">
 <head>
@@ -42,15 +46,18 @@
   figure img { display: block; width: 100%; height: auto; background: var(--tint); }
   .body { margin: 26px 0 0; }
   p { margin: 0; white-space: pre-line; word-break: keep-all; }
+  ul.pts { margin: 0; padding: 0 0 0 1.15em; word-break: keep-all; }
+  ul.pts li { margin: 0 0 6px; padding: 0 0 0 2px; }
+  ul.pts li::marker { color: var(--accent); }
   h2 { font-family: var(--serif); font-size: 19px; color: var(--ink); margin: 34px 0 8px; letter-spacing: -0.3px; }
   .work { margin: 34px 0 0; background: var(--tint); padding: 18px 20px; }
   .work h2, .note h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
   .lesson { margin: 34px 0 0; border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; }
   .lesson h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
-  .lesson p { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .lesson p, .lesson li { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink); }
   .note { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
   .note h2 { color: var(--muted); }
-  .note p { font-size: 14px; color: var(--muted); }
+  .note p, .note li { font-size: 14px; color: var(--muted); }
   .sources { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
   .sources h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--muted); margin: 0 0 6px; }
   .sources ul { margin: 0; padding: 0; list-style: none; }
@@ -83,17 +90,17 @@
 {% if v.image %}<figure><img src="{{ v.image }}" alt="{{ v.item.title }}" loading="lazy" referrerpolicy="no-referrer"></figure>
 {% endif %}
 <div class="body">
-{% if v.blocks.what %}<p>{{ v.blocks.what.text }}</p>
+{% if v.blocks.what %}{{ para(v.blocks.what) }}
 {% endif %}
 {% if v.blocks.why_now %}<h2>{{ v.blocks.why_now.heading }}</h2>
-<p>{{ v.blocks.why_now.text }}</p>
+{{ para(v.blocks.why_now) }}
 {% endif %}
 </div>
-{% if v.blocks.use_at_work %}<section class="work"><h2>{{ v.blocks.use_at_work.heading }}</h2><p>{{ v.blocks.use_at_work.text }}</p></section>
+{% if v.blocks.use_at_work %}<section class="work"><h2>{{ v.blocks.use_at_work.heading }}</h2>{{ para(v.blocks.use_at_work) }}</section>
 {% endif %}
-{% if v.blocks.lesson %}<section class="lesson"><h2>{{ v.blocks.lesson.heading }}</h2><p>{{ v.blocks.lesson.text }}</p></section>
+{% if v.blocks.lesson %}<section class="lesson"><h2>{{ v.blocks.lesson.heading }}</h2>{{ para(v.blocks.lesson) }}</section>
 {% endif %}
-{% if v.blocks.caution %}<section class="note"><h2>{{ v.blocks.caution.heading }}</h2><p>{{ v.blocks.caution.text }}</p></section>
+{% if v.blocks.caution %}<section class="note"><h2>{{ v.blocks.caution.heading }}</h2>{{ para(v.blocks.caution) }}</section>
 {% endif %}
 <section class="sources"><h2>원문</h2>
 <ul>

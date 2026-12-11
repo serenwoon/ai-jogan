@@ -1,6 +1,7 @@
 {
   "date": "2026-10-28",
   "headline": "에이전트 스킬 규격이 공개되고 문서 자동화 사례가 늘었다",
+  "lead": "스킬 규격은 공개 명세로 이관, 문서 자동화는 회의록·주간보고 중심으로 확산",
   "corners": {
     "one_line": {
       "items": [
@@ -8,7 +9,10 @@
           "id": "skills-open-spec",
           "title": "에이전트 스킬 규격이 공개 표준으로 넘어갔다",
           "summary": "스킬 폴더 구조와 메타데이터 규격이 공개 문서로 정리돼, 도구가 달라도 같은 스킬을 재사용할 수 있게 됐다.",
-          "tags": ["스킬", "표준"],
+          "tags": [
+            "스킬",
+            "표준"
+          ],
           "detail": {
             "what": "스킬 규격이 특정 제품 문서에서 독립된 공개 명세로 옮겨졌다. 폴더 하나에 지침 파일과 보조 스크립트를 두는 구조는 그대로다.",
             "why_now": "여러 도구가 같은 형식을 읽기 시작하면서 한 번 만든 스킬을 다른 환경에서도 쓰려는 요구가 커졌다.",
@@ -17,7 +21,68 @@
             "caution": "규격 문서가 아직 초기 버전이라 필드 이름이 바뀔 수 있다."
           },
           "sources": [
-            {"title": "스킬 규격 공개 문서", "url": "https://example.com/skills/spec"}
+            {
+              "title": "스킬 규격 공개 문서",
+              "url": "https://example.com/skills/spec"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "small-model-on-laptop",
+          "title": "노트북용 소형 모델, 문서 요약 정확도 개선",
+          "summary": "연구팀은 8GB 메모리에서 구동되는 소형 모델을 공개. 문서 요약 평가에서 이전 판 대비 오류 감소",
+          "tags": [
+            "모델",
+            "오픈웨이트"
+          ],
+          "detail": {
+            "what": "- 연구팀은 노트북에서 구동되는 소형 모델 공개\n- 문서 요약 평가에서 이전 판 대비 오류 감소",
+            "why_now": "내 PC에서 구동되는 모델의 성능이 업무 활용 가능 수준에 근접",
+            "use_at_work": "사내 문서를 외부로 보내지 않고 요약 초안 작성",
+            "lesson": "외부 전송이 곤란한 문서는 소형 모델로 우선 검토",
+            "caution": "평가 수치는 연구팀 발표 기준"
+          },
+          "sources": [
+            {
+              "title": "소형 모델 공개 글",
+              "url": "https://example.net/models/small"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-agent-standard",
+          "title": "에이전트 연동 규격 개정안 공개",
+          "summary": "표준 단체는 도구 호출 규격 개정안을 공개하고 의견 수렴 착수",
+          "tags": [],
+          "sources": [
+            {
+              "title": "개정안 공지",
+              "url": "https://example.net/briefs/standard"
+            }
+          ]
+        },
+        {
+          "id": "brief-eval-report",
+          "title": "모델 평가 보고서 분기판 발간",
+          "summary": "평가 기관은 분기 보고서에서 문서 작업 항목을 신설",
+          "tags": [
+            "평가"
+          ],
+          "sources": [
+            {
+              "title": "분기 보고서",
+              "url": "https://example.net/briefs/eval"
+            }
           ]
         }
       ],
@@ -29,7 +94,10 @@
           "id": "minutes-to-report",
           "title": "회의록에서 주간 보고서 초안까지 한 번에 만드는 흐름",
           "summary": "녹취 요약, 결정 사항 추출, 보고서 양식 채우기를 세 단계로 나눠 사람이 마지막 한 번만 검토하는 사례.",
-          "tags": ["문서", "자동화"],
+          "tags": [
+            "문서",
+            "자동화"
+          ],
           "detail": {
             "what": "회의 녹취 요약을 입력으로 받아 결정 사항과 담당자를 표로 뽑고, 정해진 보고서 양식에 채워 넣는 구성이다.",
             "why_now": "요약 품질이 안정되면서 중간 검토 단계를 하나로 줄여도 오류가 크게 늘지 않는다는 보고가 나왔다.",
@@ -38,8 +106,14 @@
             "caution": "녹취에 개인정보가 들어 있으면 입력 전에 가려야 한다."
           },
           "sources": [
-            {"title": "사례 글", "url": "https://example.org/blog/minutes-report"},
-            {"title": "양식 예시", "url": "http://example.org/templates/weekly"}
+            {
+              "title": "사례 글",
+              "url": "https://example.org/blog/minutes-report"
+            },
+            {
+              "title": "양식 예시",
+              "url": "http://example.org/templates/weekly"
+            }
           ]
         }
       ],
@@ -51,7 +125,10 @@
           "id": "mcp-office-server",
           "title": "엑셀과 워드를 다루는 MCP 서버 저장소",
           "summary": "스프레드시트와 문서 파일을 읽고 쓰는 도구를 MCP로 묶은 저장소. 라이선스는 MIT이고 이번 주 별이 빠르게 늘었다.",
-          "tags": ["MCP", "MIT"],
+          "tags": [
+            "MCP",
+            "MIT"
+          ],
           "detail": {
             "what": "엑셀 시트 읽기, 셀 쓰기, 워드 문단 교체 같은 기능을 도구 호출로 노출하는 서버다.",
             "why_now": "사무 파일을 직접 다루는 서버가 드물어 비슷한 요구가 있던 사용자가 몰렸다.",
@@ -60,14 +137,19 @@
             "caution": "원본 파일을 덮어쓰기 때문에 반드시 사본으로 시험한다."
           },
           "sources": [
-            {"title": "저장소", "url": "https://github.com/example/office-mcp"}
+            {
+              "title": "저장소",
+              "url": "https://github.com/example/office-mcp"
+            }
           ]
         },
         {
           "id": "prompt-linter",
           "title": "프롬프트 파일을 검사하는 작은 린터",
           "summary": "프롬프트 템플릿의 빠진 변수와 중복 지시를 찾아 주는 명령줄 도구. 의존성이 거의 없다.",
-          "tags": ["프롬프트"],
+          "tags": [
+            "프롬프트"
+          ],
           "detail": {
             "what": "템플릿 안의 자리표시자가 실제로 채워지는지 정적으로 확인한다.",
             "why_now": "프롬프트를 파일로 관리하는 팀이 늘면서 검사 도구가 필요해졌다.",
@@ -76,7 +158,10 @@
             "caution": "자체 문법을 쓰는 템플릿은 지원하지 않는다."
           },
           "sources": [
-            {"title": "저장소", "url": "https://github.com/example/prompt-lint"}
+            {
+              "title": "저장소",
+              "url": "https://github.com/example/prompt-lint"
+            }
           ]
         }
       ],
@@ -97,7 +182,10 @@
             "caution": "민감한 자료는 예시 파일에 넣지 않는다."
           },
           "sources": [
-            {"title": "시작 가이드", "url": "https://example.com/skills/getting-started"}
+            {
+              "title": "시작 가이드",
+              "url": "https://example.com/skills/getting-started"
+            }
           ]
         }
       ],
@@ -109,7 +197,9 @@
           "id": "term-tool-calling",
           "title": "도구 호출(Tool Calling)",
           "summary": "모델이 글만 내놓는 대신, 정해진 형식으로 외부 기능을 불러 쓰겠다고 요청하는 방식.",
-          "tags": ["용어"],
+          "tags": [
+            "용어"
+          ],
           "detail": {
             "what": "모델이 함수 이름과 인자를 구조화된 형태로 내놓으면 실행 환경이 그 함수를 대신 돌린다.",
             "why_now": "에이전트와 MCP 이야기에서 거의 모든 글이 이 용어를 전제로 한다.",
@@ -118,7 +208,10 @@
             "caution": "실행 권한을 넓게 열어 두면 잘못된 호출이 그대로 실행된다."
           },
           "sources": [
-            {"title": "용어 설명", "url": "https://example.com/glossary/tool-calling"}
+            {
+              "title": "용어 설명",
+              "url": "https://example.com/glossary/tool-calling"
+            }
           ]
         }
       ],

@@ -12,28 +12,21 @@ from urllib.parse import urlsplit
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from jogan.dates import korean_date_label
-from jogan.digest import CORNERS, DETAIL_KEYS, EMPTY_NOTE, DigestError, load_digest, reading_minutes
+from jogan.digest import (CORNER_LABELS, CORNERS, DETAIL_KEYS, EMPTY_NOTE, LIGHT_CORNERS, DigestError,
+                          corner_of, load_digest, reading_minutes)
 from jogan.images import clean_images
 
 TEMPLATES_DIR = Path(__file__).resolve().parents[1] / "templates"
 INDEX_DAYS = 30
 _WEEKDAY_NAMES = ("월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일")
 
-CORNER_LABELS: dict[str, str] = {
-    "one_line": "오늘의 한 줄",
-    "automation": "업무 자동화 사례",
-    "github": "깃허브·스킬 픽",
-    "try_this": "10분 따라 하기",
-    "term": "1분 용어",
-}
-
 # 상세 페이지 절 제목. what 은 본문 첫머리라 제목 없이 나간다.
 DETAIL_HEADINGS: dict[str, str] = {
     "what": "",
-    "why_now": "왜 지금",
-    "use_at_work": "내 일에 써 본다면",
-    "lesson": "가져갈 점",
-    "caution": "조심할 점",
+    "why_now": "배경과 흐름",
+    "use_at_work": "업무 적용",
+    "lesson": "시사점",
+    "caution": "유의 사항",
 }
 
 MORE = "자세히 읽기 →"
@@ -75,14 +68,33 @@ def _host(url: str) -> str:
     return host[4:] if host.startswith("www.") else host
 
 
+def _first_source(item: dict) -> str:
+    """항목의 첫 원문 주소(http/https). 없으면 빈 문자열."""
+    for src in item.get("sources") or []:
+        url = _safe_href(src.get("url")) if isinstance(src, dict) else ""
+        if url:
+            return url
+    return ""
+
+
+def _lines(text: str) -> list[str]:
+    """상세 칸의 글을 줄로 나눈다. 줄 머리의 글머리표는 뗀다(화면이 목록으로 그린다)."""
+    return [line for line in (re.sub(r"^\s*[-•·▪]\s*", "", raw).strip() for raw in text.splitlines()) if line]
+
+
 def _mail_view(digest: dict, site: dict, link_for, images: dict[str, str]) -> dict:
     d = date.fromisoformat(digest["date"])
     label = korean_date_label(d)
     corners = []
     for key in CORNERS:
-        corner = digest["corners"][key]
-        items = [{**it, "url": link_for(it["id"]), "image": images.get(it["id"], "")}
-                 for it in corner["items"]]
+        corner = corner_of(digest, key)
+        if not corner["items"]:
+            continue  # 빈 코너는 메일에 자리를 잡지 않는다
+        if key in LIGHT_CORNERS:  # 단신은 상세 페이지가 없다. 제목이 원문으로 바로 간다
+            items = [{**it, "url": _first_source(it), "image": ""} for it in corner["items"]]
+        else:
+            items = [{**it, "url": link_for(it["id"]), "image": images.get(it["id"], "")}
+                     for it in corner["items"]]
         corners.append(
             {
                 "key": key,
@@ -91,11 +103,13 @@ def _mail_view(digest: dict, site: dict, link_for, images: dict[str, str]) -> di
                 "empty_note": corner.get("empty_note") or EMPTY_NOTE,
             }
         )
+    lead = digest.get("lead")
     return {
         "subject": site["subject_format"].format(label=label, headline=digest["headline"]),
         "mail_title": site["mail_title"],
         "label": label,
         "long_label": long_date_label(d),
+        "lead": lead.strip() if isinstance(lead, str) else "",
         "minutes": reading_minutes(digest),
         "corners": corners,
         "more": MORE,
@@ -126,7 +140,7 @@ def _detail_view(digest: dict, site: dict, corner_key: str, item: dict, image: s
     for key in DETAIL_KEYS:
         text = (item["detail"].get(key) or "").strip()
         if text:
-            blocks[key] = {"heading": DETAIL_HEADINGS[key], "text": text}
+            blocks[key] = {"heading": DETAIL_HEADINGS[key], "text": text, "lines": _lines(text)}
     sources = []
     for s in item["sources"]:
         url = _safe_href(s.get("url"))
@@ -157,7 +171,7 @@ def _lead_image(digest: dict, images: dict[str, str]) -> str:
     """그날 호의 대표 사진 — 코너 순서대로 보고 처음 나오는 사진."""
     try:
         for key in CORNERS:
-            for item in digest["corners"][key]["items"]:
+            for item in corner_of(digest, key)["items"]:
                 if images.get(item.get("id")):
                     return images[item["id"]]
     except (KeyError, TypeError, AttributeError):
@@ -209,7 +223,8 @@ def render_site(digest: dict, site: dict, docs_dir: Path, issues_dir: Path,
     written.append(_write(day_dir / "index.html", _env.get_template("day.html.j2").render(v=day_view)))
 
     detail_tpl = _env.get_template("detail.html.j2")
-    ordered = [(key, item) for key in CORNERS for item in digest["corners"][key]["items"]]
+    ordered = [(key, item) for key in CORNERS if key not in LIGHT_CORNERS
+               for item in corner_of(digest, key)["items"]]
     for n, (key, item) in enumerate(ordered):
         prev_item = ordered[n - 1][1] if n > 0 else None
         next_item = ordered[n + 1][1] if n + 1 < len(ordered) else None

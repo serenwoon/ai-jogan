@@ -1,4 +1,4 @@
-"""RSS · GitHub · Hacker News 후보 수집과 별 스냅샷.
+"""RSS · GitHub · Hacker News · Hugging Face(논문·모델) 후보 수집과 별 스냅샷.
 
 출처 하나가 죽어도(404, 타임아웃, 깨진 응답) 나머지로 계속하고 failed_sources에 남긴다.
 """
@@ -17,7 +17,8 @@ from jogan.digest import normalize_url
 
 class Candidate(TypedDict):
     id: str
-    kind: str  # "article" | "repo" | "hn"
+    kind: str  # "article" | "repo" | "hn" | "paper" | "model"
+    group: str  # 출처 갈래(공식·도구·사례·연구·매체·국내·커뮤니티·저장소·모델). 편집자가 코너를 고를 때 본다
     title: str
     url: str
     source: str
@@ -57,6 +58,8 @@ def _err(exc: Exception) -> str:
 
 
 def _collect_rss(feed: dict, now: datetime, max_age: timedelta, http: Http) -> list[Candidate]:
+    if "max_age_hours" in feed:  # 글이 드문 출처, 날짜만 있고 시각이 없는 피드는 더 길게 본다
+        max_age = timedelta(hours=feed["max_age_hours"])
     parsed = feedparser.parse(http.get_bytes(feed["url"]))
     if not parsed.version:  # 피드 형식으로 인식되지 않은 응답(HTML 오류 페이지 등)
         raise ValueError("피드로 읽히지 않는 응답")
@@ -71,8 +74,8 @@ def _collect_rss(feed: dict, now: datetime, max_age: timedelta, http: Http) -> l
         if now - published > max_age:
             continue
         out.append({
-            "id": "", "kind": "article", "title": title, "url": normalize_url(link),
-            "source": feed["name"], "published": published.isoformat(),
+            "id": "", "kind": "article", "group": feed.get("group", ""), "title": title,
+            "url": normalize_url(link), "source": feed["name"], "published": published.isoformat(),
             "stars": None, "stars_delta": None, "text_file": None,
         })
     return out
@@ -108,7 +111,7 @@ def _collect_hn(cfg: dict, now: datetime, http: Http) -> list[Candidate]:
             continue
         link = hit.get("url") or f"https://news.ycombinator.com/item?id={hit['objectID']}"
         out.append({
-            "id": "", "kind": "hn", "title": title, "url": normalize_url(link),
+            "id": "", "kind": "hn", "group": "커뮤니티", "title": title, "url": normalize_url(link),
             "source": "Hacker News", "published": hit.get("created_at"),
             "stars": None, "stars_delta": None, "text_file": None,
         })
@@ -162,22 +165,100 @@ def _repo_candidate(item: dict, baseline: int | None) -> Candidate:
     desc = " ".join((item.get("description") or "").split())
     title = f"{name}: {desc[:120]}" if desc else name
     return {
-        "id": "", "kind": "repo", "title": title, "url": item["html_url"], "source": "GitHub",
+        "id": "", "kind": "repo", "group": "저장소", "title": title, "url": item["html_url"],
+        "source": "GitHub",
         "published": None, "stars": stars,
         "stars_delta": stars - baseline if baseline is not None else None,
         "text_file": None,
     }
 
 
-def _interleave(groups: list[list[Candidate]], limit: int) -> list[Candidate]:
-    """종류별 순서를 지키며 돌아가면서 limit건까지 뽑는다. 한 종류가 자리를 독차지하지 않는다."""
+def _parse_iso(value) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return stamp if stamp.tzinfo else stamp.replace(tzinfo=UTC)
+
+
+def _collect_hf_papers(cfg: dict, now: datetime, http: Http) -> list[Candidate]:
+    """Hugging Face 「오늘의 논문」에서 최근 며칠 치를 추천 수 순으로. stars 칸에 추천 수를 넣는다."""
+    max_age = timedelta(days=cfg.get("within_days", 4))
+    rows = []
+    for row in http.get_json("https://huggingface.co/api/daily_papers?limit=100"):
+        paper = row.get("paper") or {}
+        title = " ".join((row.get("title") or paper.get("title") or "").split())
+        stamp = _parse_iso(paper.get("submittedOnDailyAt") or row.get("publishedAt"))
+        if not paper.get("id") or not title or stamp is None or now - stamp > max_age:
+            continue
+        rows.append((int(paper.get("upvotes") or 0), stamp, paper["id"], title))
+    rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    return [{
+        "id": "", "kind": "paper", "group": "연구", "title": title,
+        "url": f"https://huggingface.co/papers/{paper_id}", "source": "Hugging Face Papers",
+        "published": stamp.isoformat(), "stars": upvotes, "stars_delta": None, "text_file": None,
+    } for upvotes, stamp, paper_id, title in rows[:cfg["limit"]]]
+
+
+# 같은 모델을 다시 포장한 올림(양자화·변환본)은 후보에서 뺀다
+_REPACK_RE = re.compile(r"gguf|awq|gptq|exl2|mlx|fp8|[-_.](?:\d+bit|bnb|onnx|ov|int[48])\b", re.IGNORECASE)
+
+
+def _collect_hf_models(cfg: dict, now: datetime, http: Http) -> list[Candidate]:
+    """Hugging Face에서 지금 뜨는 모델. 최근에 올라온 원본만, 뜨는 순서 그대로. stars 칸에 좋아요 수."""
+    max_age = timedelta(days=cfg.get("created_within_days", 30))
     out: list[Candidate] = []
-    pos = 0
-    while len(out) < limit and any(pos < len(g) for g in groups):
-        for g in groups:
-            if pos < len(g) and len(out) < limit:
-                out.append(g[pos])
-        pos += 1
+    for row in http.get_json("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=50"):
+        model_id = row.get("id") or ""
+        stamp = _parse_iso(row.get("createdAt"))
+        if "/" not in model_id or stamp is None or now - stamp > max_age:
+            continue
+        if _REPACK_RE.search(model_id.split("/", 1)[1]):
+            continue
+        task = row.get("pipeline_tag") or ""
+        out.append({
+            "id": "", "kind": "model", "group": "모델", "title": f"{model_id}: {task}" if task else model_id,
+            "url": f"https://huggingface.co/{model_id}", "source": "Hugging Face Models",
+            "published": stamp.isoformat(), "stars": int(row.get("likes") or 0), "stars_delta": None,
+            "text_file": None,
+        })
+        if len(out) >= cfg["limit"]:
+            break
+    return out
+
+
+def _round_robin(lists: list[list[Candidate]], takes: list[int] | None = None) -> list[Candidate]:
+    """출처별 목록에서 한 건씩 돌아가며 뽑는다. 글이 많은 출처가 앞자리를 다 차지하지 않는다.
+
+    takes 를 주면 그 출처에서는 한 바퀴에 그만큼씩 뽑는다(피드 설정의 per_round).
+    """
+    takes = takes or [1] * len(lists)
+    out: list[Candidate] = []
+    pos = [0] * len(lists)
+    while any(pos[i] < len(lst) for i, lst in enumerate(lists)):
+        for i, lst in enumerate(lists):
+            out.extend(lst[pos[i]:pos[i] + takes[i]])
+            pos[i] += takes[i]
+    return out
+
+
+def _interleave(groups: list[list[Candidate]], limit: int,
+                weights: list[int] | None = None) -> list[Candidate]:
+    """종류별 순서를 지키며 돌아가면서 limit건까지 뽑는다. 한 종류가 자리를 독차지하지 않는다.
+
+    weights 를 주면 한 바퀴에 그 종류에서 그만큼씩 뽑는다(기사 3 : 나머지 1 처럼).
+    """
+    weights = weights or [1] * len(groups)
+    out: list[Candidate] = []
+    pos = [0] * len(groups)
+    while len(out) < limit and any(pos[i] < len(g) for i, g in enumerate(groups)):
+        for i, g in enumerate(groups):
+            for _ in range(weights[i]):
+                if pos[i] < len(g) and len(out) < limit:
+                    out.append(g[pos[i]])
+                    pos[i] += 1
     return out
 
 
@@ -201,14 +282,20 @@ def collect_all(cfg: dict, today: date, stars_path: Path, http: Http, *,
                 kept.append(c)
         return kept
 
-    articles: list[Candidate] = []
+    per_feed: list[list[Candidate]] = []
+    takes: list[int] = []
     max_age = timedelta(hours=cfg["rss_max_age_hours"])
     for feed in cfg["rss"]:
         try:
-            articles.extend(_collect_rss(feed, now, max_age, http))
+            found = _collect_rss(feed, now, max_age, http)
         except Exception as exc:
             failed.append({"source": feed["name"], "error": _err(exc)})
-    articles.sort(key=lambda c: c["published"], reverse=True)
+            continue
+        found.sort(key=lambda c: c["published"], reverse=True)
+        per_feed.append(found)
+        takes.append(max(1, int(feed.get("per_round", 1))))
+    # 출처마다 최신 글부터 한 건씩 돌아가며 놓는다. 하루 수십 건을 내는 매체가 공식 블로그를 밀어내지 않는다.
+    articles = _round_robin(per_feed, takes)
 
     previous = _load_stars(stars_path)
     today_iso = today.isoformat()
@@ -242,8 +329,20 @@ def collect_all(cfg: dict, today: date, stars_path: Path, http: Http, *,
                    for name, stars in today_stars.items()}
         _save_stars(stars_path, {**previous, **updated})
 
-    groups = [unique(articles), unique(repos), unique(hn)]
-    candidates = _interleave(groups, cfg["max_candidates"])
+    extra: list[list[Candidate]] = []
+    for key, name, collector in (("hf_papers", "Hugging Face Papers", _collect_hf_papers),
+                                 ("hf_models", "Hugging Face Models", _collect_hf_models)):
+        if key not in cfg:
+            continue
+        try:
+            extra.append(collector(cfg[key], now, http))
+        except Exception as exc:
+            failed.append({"source": name, "error": _err(exc)})
+
+    repo_limit = cfg.get("repo_limit")  # None 이면 자르지 않는다
+    groups = [unique(articles), unique(repos)[:repo_limit], unique(hn), *(unique(g) for g in extra)]
+    weights = [cfg.get("article_weight", 1)] + [1] * (len(groups) - 1)
+    candidates = _interleave(groups, cfg["max_candidates"], weights)
     for i, cand in enumerate(candidates, start=1):
         cand["id"] = f"c{i:03d}"
     return {"date": today.isoformat(), "candidates": candidates, "failed_sources": failed}

@@ -7,7 +7,7 @@ from collections.abc import Callable
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
-from jogan.digest import CORNERS
+from jogan.digest import CORNERS, LIGHT_CORNERS, corner_of
 
 # 앞에 있을수록 먼저 쓴다
 IMAGE_KEYS = ("og:image:secure_url", "og:image", "og:image:url", "twitter:image", "twitter:image:src")
@@ -72,7 +72,9 @@ def find_images(digest: dict, fetch_page: Callable[[str], str | None],
     """{항목 id: 사진 주소}. 원문을 앞에서부터 보고, 실제로 열리는 사진이 있는 첫 원문을 쓴다."""
     found: dict[str, str] = {}
     for key in CORNERS:
-        for item in digest["corners"][key]["items"]:
+        if key in LIGHT_CORNERS:  # 단신은 사진 없이 나간다
+            continue
+        for item in corner_of(digest, key)["items"]:
             for url in _source_urls(item):
                 try:
                     html = fetch_page(url)

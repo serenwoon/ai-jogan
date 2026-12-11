@@ -17,6 +17,17 @@
 <div style="border-top:3px double #1f1d1a;margin:14px 0 0;font-size:0;line-height:0;">&nbsp;</div>
 </td></tr>
 
+{% if v.lead %}
+<tr><td style="padding:16px 24px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="border-left:3px solid #a8432a;padding:2px 0 2px 14px;">
+<div style="{{ kicker }}">오늘의 요지</div>
+<div style="{{ sans }}font-size:15px;line-height:1.65;font-weight:600;color:#1f1d1a;margin:4px 0 0;">{{ v.lead }}</div>
+</td></tr>
+</table>
+</td></tr>
+{% endif %}
+
 {% for c in v.corners %}
 {% if c.key == "one_line" %}
 <tr><td style="padding:20px 24px 4px;">
@@ -27,6 +38,19 @@
 <div style="{{ body }}margin:10px 0 0;">{{ it.summary }}</div>
 <div style="margin:10px 0 0;"><a href="{{ it.url }}" style="{{ more }}">{{ v.more }}</a></div>
 {% endfor %}
+</td></tr>
+
+{% elif c.key == "briefs" %}
+<tr><td style="padding:28px 24px 0;">
+<div style="border-top:1px solid #e7e1d6;padding:16px 0 0;{{ kicker }}">{{ c.label }}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 0;">
+{% for it in c.entries %}
+<tr>
+<td valign="top" width="14" style="width:14px;padding:7px 0 0;{{ sans }}font-size:14px;line-height:1.6;color:#a8432a;">·</td>
+<td valign="top" style="padding:7px 0 0;{{ sans }}font-size:14px;line-height:1.6;color:#3f3b35;">{% if it.url %}<a href="{{ it.url }}" style="{{ sans }}font-size:14px;font-weight:700;color:#1f1d1a;text-decoration:none;">{{ it.title }}</a>{% else %}<span style="font-weight:700;color:#1f1d1a;">{{ it.title }}</span>{% endif %}<br>{{ it.summary }}</td>
+</tr>
+{% endfor %}
+</table>
 </td></tr>
 
 {% elif c.key == "try_this" %}

@@ -31,7 +31,7 @@ def has(violations, word):
 
 
 def test_corners_order():
-    assert CORNERS == ("one_line", "automation", "github", "try_this", "term")
+    assert CORNERS == ("one_line", "tech", "briefs", "automation", "github", "try_this", "term")
 
 
 def test_valid_fixture_passes():
@@ -253,3 +253,67 @@ def test_normalize_url_keeps_other_query_and_trailing_slash_rules():
 
 def test_fixture_is_valid_json_with_utf8():
     json.loads((FIX / "digest_ok.json").read_text(encoding="utf-8"))
+
+
+# ---------- 머리 문장 · 기술 동향 · 단신 ----------
+
+def test_lead_is_required_single_line_and_capped():
+    d = ok()
+    del d["lead"]
+    assert has(validate_digest(d, TODAY), "lead")
+    for bad in ("", "가" * 111, "첫 줄\n둘째 줄"):
+        d = ok()
+        d["lead"] = bad
+        assert has(validate_digest(d, TODAY), "lead"), bad
+    d = ok()
+    d["lead"] = "가" * 110
+    assert validate_digest(d, TODAY) == []
+
+
+def test_lead_counts_toward_reading_time():
+    d = ok()
+    base = sum(len(s) for s in [d["headline"], d["lead"]])
+    d["lead"] = ""
+    short = reading_minutes(d)
+    d["lead"] = "가" * (500 * short)  # 한 분 치를 통째로 더한다
+    assert reading_minutes(d) > short and base > 0
+
+
+def test_tech_corner_needs_one_or_two_items():
+    d = ok()
+    d["corners"]["tech"] = {"items": [], "empty_note": "오늘은 새 사례 없음"}
+    assert has(validate_digest(d, TODAY), "tech")
+    d = ok()
+    item = first_item(d, "tech")
+    d["corners"]["tech"]["items"] = [item, {**item, "id": "second"}, {**item, "id": "third"}]
+    assert has(validate_digest(d, TODAY), "tech 코너는 항목이 2개까지")
+
+
+def test_briefs_have_no_detail_and_shorter_summary():
+    d = ok()
+    assert all("detail" not in it for it in d["corners"]["briefs"]["items"])
+    assert validate_digest(d, TODAY) == []
+    first_item(d, "briefs")["summary"] = "가" * 91
+    assert has(validate_digest(d, TODAY), "briefs 1번째 항목: 요약")
+    d = ok()
+    del first_item(d, "briefs")["sources"]
+    assert has(validate_digest(d, TODAY), "briefs 1번째 항목: 출처")
+    d = ok()
+    brief = first_item(d, "briefs")
+    d["corners"]["briefs"]["items"] = [{**brief, "id": f"b{n}"} for n in range(6)]
+    assert has(validate_digest(d, TODAY), "briefs 코너는 항목이 5개까지")
+    d = ok()
+    d["corners"]["briefs"] = {"items": [], "empty_note": "오늘은 새 사례 없음"}
+    assert validate_digest(d, TODAY) == []
+
+
+def test_other_corners_still_need_detail():
+    d = ok()
+    del first_item(d, "tech")["detail"]
+    assert has(validate_digest(d, TODAY), "detail")
+
+
+def test_brief_id_cannot_repeat_another_corner():
+    d = ok()
+    first_item(d, "briefs")["id"] = first_item(d)["id"]
+    assert has(validate_digest(d, TODAY), "겹칩니다")

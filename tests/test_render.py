@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from jogan.dates import load_site_config
-from jogan.digest import CORNERS, EMPTY_NOTE, load_digest
+from jogan.digest import CORNERS, LIGHT_CORNERS, load_digest
 from jogan.render import html_to_text, item_url, render_email, render_site
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,14 +15,20 @@ OK = load_digest(FIX / "digest_ok.json")
 EMPTY_GH = load_digest(FIX / "digest_empty_github.json")
 TODAY = date(2026, 10, 28)
 
-DETAIL_HEADINGS = ("왜 지금", "내 일에 써 본다면", "가져갈 점", "조심할 점", "원문")
-CORNER_NAMES = ("오늘의 한 줄", "업무 자동화 사례", "깃허브·스킬 픽", "10분 따라 하기", "1분 용어")
+DETAIL_HEADINGS = ("배경과 흐름", "업무 적용", "시사점", "유의 사항", "원문")
+CORNER_NAMES = ("오늘의 한 줄", "기술·모델 동향", "단신", "업무 자동화 사례", "깃허브·스킬 픽",
+                "10분 따라 하기", "1분 용어")
 MORE = "자세히 읽기 →"
 IMG = "https://cdn.example.com/photo.jpg"
 
 
 def all_items(d):
-    return [it for c in CORNERS for it in d["corners"][c]["items"]]
+    """상세 페이지가 있는 항목(단신 제외)."""
+    return [it for c in CORNERS if c not in LIGHT_CORNERS for it in d["corners"][c]["items"]]
+
+
+def briefs(d):
+    return d["corners"]["briefs"]["items"]
 
 
 def snapshot(root: Path) -> dict[str, bytes]:
@@ -75,10 +81,46 @@ def test_every_item_links_to_its_detail_page():
     assert html.count(MORE) == len(all_items(OK))
 
 
-def test_empty_corner_shows_note():
+def test_empty_corner_is_left_out():
     _, html = render_email(EMPTY_GH, SITE)
-    assert EMPTY_NOTE in html
-    assert "깃허브·스킬 픽" in html
+    assert "오늘은 새 사례 없음" not in html
+    assert "깃허브·스킬 픽" not in html and "업무 자동화 사례" not in html
+    assert "오늘의 한 줄" in html and "1분 용어" in html  # 항목이 있는 코너는 그대로 나온다
+
+
+def test_lead_sits_above_the_first_corner():
+    _, html = render_email(OK, SITE)
+    assert OK["lead"] in html
+    assert html.index(OK["lead"]) < html.index("오늘의 한 줄")
+    old = {k: v for k, v in OK.items() if k != "lead"}  # 머리 문장이 없던 옛 호
+    assert "오늘의 요지" not in render_email(old, SITE)[1]
+
+
+def test_briefs_link_straight_to_source_without_detail_page(tmp_path):
+    _, html = render_email(OK, SITE)
+    docs = tmp_path / "docs"
+    render_site(OK, SITE, docs, tmp_path / "issues")
+    for item in briefs(OK):
+        assert item["title"] in html and item["summary"] in html
+        assert f'href="{item["sources"][0]["url"]}"' in html
+        assert not (docs / "2026-10-28" / f"{item['id']}.html").exists()
+
+
+def test_old_issue_without_new_corners_still_renders(tmp_path):
+    old = {"date": OK["date"], "headline": OK["headline"],
+           "corners": {k: v for k, v in OK["corners"].items() if k not in ("tech", "briefs")}}
+    _, html = render_email(old, SITE)
+    assert "기술·모델 동향" not in html and "단신" not in html
+    assert render_site(old, SITE, tmp_path / "docs", tmp_path / "issues")
+
+
+def test_multiline_detail_becomes_a_list(tmp_path):
+    docs = tmp_path / "docs"
+    render_site(OK, SITE, docs, tmp_path / "issues")
+    page = (docs / "2026-10-28" / "small-model-on-laptop.html").read_text(encoding="utf-8")
+    assert '<ul class="pts"><li>연구팀은 노트북에서 구동되는 소형 모델 공개</li>' in page
+    assert "<li>- " not in page  # 글머리표는 떼고 목록으로 그린다
+    assert "<p>평가 수치는 연구팀 발표 기준</p>" in page  # 한 줄은 문단 그대로
 
 
 def test_escapes_html_in_titles():

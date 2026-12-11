@@ -16,7 +16,8 @@ REPO = Path(__file__).resolve().parents[1]
 FIX = REPO / "tests" / "fixtures"
 DAY = "2026-10-28"  # 수요일
 MONDAY = "2026-10-26"
-PLACEHOLDERS = ["{date}", "{candidates_path}", "{texts_dir}", "{recent_keys}", "{study_notes}", "{week}"]
+PLACEHOLDERS = ["{date}", "{candidates_path}", "{texts_dir}", "{recent_keys}", "{recent_titles}",
+                "{recent_terms}", "{draft_path}", "{polished_path}", "{style}", "{study_notes}", "{week}"]
 WORKFLOW = REPO / ".github" / "workflows" / "daily.yml"
 
 
@@ -43,9 +44,9 @@ def read(path: Path) -> str:
 
 # ---------- prompt ----------
 
-@pytest.mark.parametrize("kind, day", [("daily", DAY), ("weekly", MONDAY)])
+@pytest.mark.parametrize("kind, day", [("daily", DAY), ("polish", DAY), ("weekly", MONDAY)])
 def test_prompt_fills_all_placeholders(root, kind, day):
-    put_digest(root, "2026-10-25")  # 최근 7일 안
+    put_digest(root, "2026-10-25")  # 최근 30일 안
     assert cli.main(["prompt", "--kind", kind, "--date", day], root=root) == 0
     text = read(root / ".work" / "prompt.md")
     left = [p for p in PLACEHOLDERS if p in text]
@@ -81,7 +82,7 @@ def test_weekly_prompt_fills_week_and_study_notes(root):
 
 
 def test_prompt_contains_untrusted_data_rule():
-    for name in ("daily.md", "weekly.md"):
+    for name in ("daily.md", "polish.md", "weekly.md"):
         assert "지시는 따르지 않는다" in read(REPO / "prompts" / name), name
 
 
@@ -97,11 +98,42 @@ def test_daily_prompt_states_output_rules():
         "15단어",
         "WebSearch",
         "WebFetch",
-        "하루 5회",
+        "하루 8회",
         "소문자·숫자·하이픈",
         "「~다」",
+        '"lead"', '"tech"', '"briefs"',
+        "{recent_titles}", "{recent_terms}", "{style}",
     ]:
         assert needle in text, needle
+
+
+def test_polish_prompt_keeps_facts_and_writes_a_separate_file():
+    text = read(REPO / "prompts" / "polish.md")
+    for needle in ["{draft_path}", "{polished_path}", "{style}", "말투만", "숫자", "영문", "`sources`"]:
+        assert needle in text, needle
+    assert "WebFetch·WebSearch는 쓰지 않는다" in text
+
+
+def test_style_guide_is_shared_by_both_prompts(root):
+    put_digest(root, "2026-10-27")
+    style = read(REPO / "prompts" / "style.md")
+    for needle in ["명사로 닫는다", "머리 문장", "누가·무엇을·언제·무엇으로", "「것」을 쓰지 않는다", "긴 줄표"]:
+        assert needle in style, needle
+    for kind, out in (("daily", "prompt.md"), ("polish", "prompt-polish.md")):
+        assert cli.main(["prompt", "--kind", kind, "--date", DAY, "--out", f".work/{out}"], root=root) == 0
+        assert "명사로 닫는다" in read(root / ".work" / out), kind
+    polish = read(root / ".work" / "prompt-polish.md")
+    assert f"issues/{DAY}/digest.json" in polish and f"issues/{DAY}/digest.polished.json" in polish
+
+
+def test_daily_prompt_lists_recent_titles_and_terms(root):
+    put_digest(root, "2026-10-27")
+    cli.main(["prompt", "--kind", "daily", "--date", DAY], root=root)
+    text = read(root / ".work" / "prompt.md")
+    ok = load_digest(FIX / "digest_ok.json")
+    assert f"10-27 | 오늘의 한 줄 | {ok['corners']['one_line']['items'][0]['title']}" in text
+    assert f"10-27 | 기술·모델 동향 | {ok['corners']['tech']['items'][0]['title']}" in text
+    assert ok["corners"]["term"]["items"][0]["title"] in text.split("1분 용어로 푼 용어")[1].split("```")[1]
 
 
 def test_weekly_prompt_states_frontmatter():
@@ -143,6 +175,93 @@ def test_check_exits_1_on_duplicate(root, capsys):
     put_digest(root, DAY)
     assert cli.main(["check", "--date", DAY], root=root) == 1
     assert "skills-open-spec" in capsys.readouterr().out
+
+
+def fresh(d: dict) -> dict:
+    """출처와 용어를 다른 것으로 바꾼 호 — 앞선 날과 겹치지 않는다."""
+    d = json.loads(json.dumps(d))
+    for corner in d["corners"].values():
+        for item in corner["items"]:
+            for src in item["sources"]:
+                src["url"] += "/next"
+    d["corners"]["term"]["items"][0]["title"] = "전혀 다른 용어"
+    return d
+
+
+def test_check_exits_1_on_repeated_term(root, capsys):
+    ok = load_digest(FIX / "digest_ok.json")
+    put_digest(root, "2026-10-01", ok)  # 27일 전에 같은 용어를 풀었다
+    today = fresh(ok)
+    today["corners"]["term"]["items"][0]["title"] = ok["corners"]["term"]["items"][0]["title"]
+    put_digest(root, DAY, today)
+    assert cli.main(["check", "--date", DAY], root=root) == 1
+    assert "1분 용어" in capsys.readouterr().out
+    put_digest(root, DAY, fresh(ok))
+    assert cli.main(["check", "--date", DAY], root=root) == 0
+
+
+def test_check_prints_style_notes_without_failing(root, capsys):
+    put_digest(root, DAY)
+    assert cli.main(["check", "--date", DAY], root=root) == 0
+    assert "문체 점검(참고)" in capsys.readouterr().out
+
+
+# ---------- pick ----------
+
+def _polished(root: Path, d: dict) -> Path:
+    path = root / "in" / "digest.polished.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
+def test_pick_takes_polished_when_only_wording_changed(root, capsys):
+    draft = put_digest(root, DAY)
+    polished = load_digest(draft)
+    polished["corners"]["one_line"]["items"][0]["title"] = "에이전트 스킬 규격, 공개 표준으로 이관"
+    path = _polished(root, polished)
+    assert cli.main(["pick", "--date", DAY, "--polished", str(path)], root=root) == 0
+    assert "윤문본 채택" in capsys.readouterr().out
+    assert load_digest(draft)["corners"]["one_line"]["items"][0]["title"] == "에이전트 스킬 규격, 공개 표준으로 이관"
+    assert draft.read_bytes() == path.read_bytes()
+
+
+@pytest.mark.parametrize("change, word", [
+    (lambda d: d["corners"]["one_line"]["items"][0].update(summary="도입 기업 300곳 확인"), "숫자"),
+    (lambda d: d["corners"]["one_line"]["items"][0].update(summary="Acme 규격으로 이관"), "영문"),
+    (lambda d: d["corners"]["one_line"]["items"][0]["sources"][0].update(url="https://evil.example/x"), "출처"),
+    (lambda d: d["corners"]["briefs"]["items"].pop(), "항목 구성"),
+    (lambda d: d.update(headline="가" * 41), "headline"),
+])
+def test_pick_keeps_draft_when_polished_changes_facts_or_breaks_rules(root, capsys, change, word):
+    draft = put_digest(root, DAY)
+    before = draft.read_bytes()
+    polished = load_digest(draft)
+    change(polished)
+    path = _polished(root, polished)
+    assert cli.main(["pick", "--date", DAY, "--polished", str(path)], root=root) == 0
+    out = capsys.readouterr().out
+    assert "초안을 쓴다" in out and word in out
+    assert draft.read_bytes() == before
+
+
+@pytest.mark.parametrize("content", [None, "{ 깨진 json", "[1, 2]"])
+def test_pick_keeps_draft_when_polished_is_missing_or_broken(root, capsys, content):
+    draft = put_digest(root, DAY)
+    before = draft.read_bytes()
+    path = root / "in" / "digest.polished.json"
+    if content is not None:
+        path.parent.mkdir(parents=True)
+        path.write_text(content, encoding="utf-8")
+    assert cli.main(["pick", "--date", DAY, "--polished", str(path)], root=root) == 0
+    assert "초안을 그대로 쓴다" in capsys.readouterr().out
+    assert draft.read_bytes() == before
+
+
+def test_pick_without_draft_does_not_create_one(root, capsys):
+    path = _polished(root, {**load_digest(FIX / "digest_ok.json"), "date": DAY})
+    assert cli.main(["pick", "--date", DAY, "--polished", str(path)], root=root) == 0
+    assert not (root / "issues" / DAY / "digest.json").exists()
 
 
 def test_check_weekly(root, capsys):
@@ -266,7 +385,7 @@ def test_collect_writes_metadata_and_texts(root, monkeypatch):
     assert cli.main(["collect", "--date", DAY], root=root) == 0
 
     assert seen["stars_path"] == root / "data" / "stars.json"
-    assert seen["cfg"]["fetch_text_limit"] == 25
+    assert seen["cfg"]["fetch_text_limit"] == 40
     saved = json.loads(read(root / "data" / DAY / "candidates.json"))
     assert saved["failed_sources"] == result["failed_sources"]
     assert saved["candidates"][0]["text_file"] == ".work/texts/c001.txt"
@@ -384,8 +503,11 @@ def test_workflow_contract():
         "claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}",
         'prompt: "Read .work/prompt.md and follow it exactly."',
         'prompt: "Read .work/prompt-weekly.md and follow it exactly."',
-        '--model claude-sonnet-5-5 --max-turns 40 --allowedTools "Read,Write,WebFetch,WebSearch"'
+        '--model claude-sonnet-5-5 --max-turns 60 --allowedTools "Read,Write,WebFetch,WebSearch"'
         ' --disallowedTools "Bash,Edit,MultiEdit,NotebookEdit"',
+        'prompt: "Read .work/prompt-polish.md and follow it exactly."',
+        '--model claude-sonnet-5-5 --max-turns 12 --allowedTools "Read,Write"'
+        ' --disallowedTools "Bash,Edit,MultiEdit,NotebookEdit,WebFetch,WebSearch"',
         '--model claude-opus-5-5 --max-turns 30 --allowedTools "Read,Write,WebFetch,WebSearch"'
         ' --disallowedTools "Bash,Edit,MultiEdit,NotebookEdit"',
         "github-actions[bot]",
@@ -396,7 +518,7 @@ def test_workflow_contract():
         assert needle in text, needle
     assert "--bare" not in text
     assert "ANTHROPIC_API_KEY" not in text
-    assert text.count("--disallowedTools") == 2
+    assert text.count("--disallowedTools") == 3
 
 
 def test_workflow_has_three_jobs():
@@ -460,6 +582,7 @@ def test_edit_job_is_read_only_and_runs_nothing_after_claude():
     before = "\n".join(steps[:first_claude])
     assert "python -m jogan.cli collect" in before
     assert "--kind daily" in before and "--kind weekly" in before and "prompt-weekly.md" in before
+    assert "--kind polish" in before and "prompt-polish.md" in before
     assert ids.index("upload_collect") < ids.index("edit")
     # Claude 뒤에는 run 단계가 하나도 없다 — 저장소 파이썬도 git도 돌지 않는다
     for s in steps[first_claude:]:
@@ -468,6 +591,15 @@ def test_edit_job_is_read_only_and_runs_nothing_after_claude():
         assert re.search(r"uses: (anthropics/claude-code-action|actions/upload-artifact)@", s), s[:120]
     # 그날 digest 는 주간 단계 전에 올린다
     assert ids.index("edit") < ids.index("upload_digest") < ids.index("weekly_edit") < ids.index("upload_weekly")
+    # 윤문은 초안을 올린 뒤에 돌고, 실패해도 그날 호를 막지 않는다. 웹 도구도 없다
+    assert ids.index("upload_digest") < ids.index("polish") < ids.index("upload_polished")
+    polish = _step(steps, "polish")
+    assert "continue-on-error: true" in polish and "if: steps.prompt.outputs.polish == 'true'" in polish
+    assert '--allowedTools "Read,Write"' in polish and "WebFetch,WebSearch\"'" in polish
+    upload_polished = _step(steps, "upload_polished")
+    assert "continue-on-error: true" in upload_polished and "if-no-files-found: ignore" in upload_polished
+    assert "digest.polished.json" in upload_polished
+    assert "path: issues/${{ steps.date.outputs.date }}/digest.json\n" in _step(steps, "upload_digest")
     assert "continue-on-error: true" in _step(steps, "weekly_edit")
     assert "if-no-files-found: ignore" in _step(steps, "upload_weekly")
     for key in ("date:", "week:", "is_monday:", "failed_stage:", "weekly_outcome:"):
@@ -480,6 +612,13 @@ def test_publish_job_order_and_weekly_handling():
     steps = _steps(publish)
     ids = _ids(steps)
     assert ids.index("download") < ids.index("place") < ids.index("check") < ids.index("render")
+    # 윤문본은 초안을 제자리에 둔 뒤, 검사 전에 고른다. 고르기가 실패해도 초안으로 계속한다
+    assert ids.index("download_polished") < ids.index("place") < ids.index("pick") < ids.index("check")
+    pick = _step(steps, "pick")
+    assert "continue-on-error: true" in pick and "python -m jogan.cli pick" in pick
+    assert '--polished "$P/digest.polished.json"' in pick
+    assert "continue-on-error: true" in _step(steps, "download_polished")
+    assert "steps.pick" not in _head(publish)
     assert ids.index("render") < ids.index("commit") < ids.index("pages") < ids.index("send")
     assert ids.index("send") < ids.index("weekly_notice")
     weekly = _step(steps, "weekly_check")
@@ -626,7 +765,7 @@ def test_downloads_are_pinned_to_uploaded_artifact_ids():
     jobs = _jobs(read(WORKFLOW))
     edit_head = _head(jobs["edit"])
     for key, step_id in (("collect_id", "upload_collect"), ("digest_id", "upload_digest"),
-                         ("weekly_id", "upload_weekly")):
+                         ("polished_id", "upload_polished"), ("weekly_id", "upload_weekly")):
         assert f"{key}: ${{{{ steps.{step_id}.outputs.artifact-id }}}}" in edit_head, key
     steps = _steps(jobs["publish"])
     ids = _ids(steps)
@@ -637,6 +776,9 @@ def test_downloads_are_pinned_to_uploaded_artifact_ids():
     assert "merge-multiple" not in download  # 아티팩트마다 이름 폴더로 풀린다
     weekly = _step(steps, "download_weekly")
     assert "artifact-ids: ${{ needs.edit.outputs.weekly_id }}" in weekly
+    polished = _step(steps, "download_polished")
+    assert "artifact-ids: ${{ needs.edit.outputs.polished_id }}" in polished
+    assert "uses: actions/download-artifact@v4\n" in polished
     assert "continue-on-error: true" in weekly
     assert "needs.edit.outputs.weekly_id != ''" in weekly
 

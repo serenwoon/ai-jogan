@@ -288,3 +288,148 @@ def test_candidate_ids_are_sequential(tmp_path):
     assert ids == [f"c{i:03d}" for i in range(1, len(ids) + 1)]
     assert len(ids) == 3 + 3 + 2
     assert all(c["text_file"] is None for c in out["candidates"])
+
+
+# ---------- 출처별 돌려 뽑기 · 갈래 · Hugging Face ----------
+
+def _rss(*items):
+    """(제목, 주소, RFC822 날짜) 목록으로 RSS 바이트를 만든다."""
+    body = "".join(
+        f"<item><title>{t}</title><link>{u}</link><pubDate>{d}</pubDate></item>" for t, u, d in items)
+    return f'<?xml version="1.0"?><rss version="2.0"><channel><title>f</title>{body}</channel></rss>'.encode()
+
+
+class FeedsHttp(FakeHttp):
+    """피드 주소마다 다른 응답을 주고, Hugging Face API 응답도 준다."""
+
+    def __init__(self, cfg, feeds, papers=None, models=None, fail=()):
+        super().__init__(cfg, fail=fail)
+        self.feeds, self.papers, self.models = feeds, papers, models
+
+    def get_bytes(self, url):
+        self.calls.append(url)
+        return self.feeds[url]
+
+    def get_json(self, url, headers=None):
+        if "huggingface.co/api/daily_papers" in url:
+            self.calls.append(url)
+            if "Hugging Face Papers" in self.fail:
+                raise RuntimeError("HTTP 500")
+            return self.papers
+        if "huggingface.co/api/models" in url:
+            self.calls.append(url)
+            if "Hugging Face Models" in self.fail:
+                raise RuntimeError("HTTP 500")
+            return self.models
+        return super().get_json(url, headers)
+
+
+BUSY = "https://feeds.example.com/busy.xml"
+QUIET = "https://feeds.example.com/quiet.xml"
+
+
+def test_articles_round_robin_by_source_and_carry_group(tmp_path):
+    cfg = make_cfg(rss=[{"name": "Busy", "group": "국내", "url": BUSY},
+                        {"name": "Quiet", "group": "공식", "url": QUIET}])
+    feeds = {
+        BUSY: _rss(("b1", "https://example.com/b1", "Tue, 27 Oct 2026 20:00:00 GMT"),
+                   ("b2", "https://example.com/b2", "Tue, 27 Oct 2026 19:00:00 GMT"),
+                   ("b3", "https://example.com/b3", "Tue, 27 Oct 2026 18:00:00 GMT")),
+        QUIET: _rss(("q1", "https://example.com/q1", "Mon, 26 Oct 2026 08:00:00 GMT")),
+    }
+    out, _, _ = run(tmp_path, cfg=cfg, http=FeedsHttp(cfg, feeds))
+    articles = by_kind(out, "article")
+    # 글이 많은 출처의 둘째 글보다, 조용한 출처의 첫 글이 먼저 온다
+    assert [c["title"] for c in articles] == ["b1", "q1", "b2", "b3"]
+    assert [c["group"] for c in articles] == ["국내", "공식", "국내", "국내"]
+    assert {c["group"] for c in by_kind(out, "repo")} == {"저장소"}
+    assert {c["group"] for c in by_kind(out, "hn")} == {"커뮤니티"}
+
+
+def test_feed_per_round_takes_more_each_pass(tmp_path):
+    cfg = make_cfg(rss=[{"name": "Busy", "url": BUSY, "per_round": 2}, {"name": "Quiet", "url": QUIET}])
+    day = "Tue, 27 Oct 2026"
+    feeds = {
+        BUSY: _rss(*[(f"b{i}", f"https://example.com/b{i}", f"{day} {20 - i}:00:00 GMT") for i in (1, 2, 3)]),
+        QUIET: _rss(*[(f"q{i}", f"https://example.com/q{i}", f"{day} {10 - i}:00:00 GMT") for i in (1, 2)]),
+    }
+    out, _, _ = run(tmp_path, cfg=cfg, http=FeedsHttp(cfg, feeds))
+    assert [c["title"] for c in by_kind(out, "article")] == ["b1", "b2", "q1", "b3", "q2"]
+
+
+def test_feed_can_override_max_age(tmp_path):
+    old = ("old", "https://example.com/old", "Sat, 24 Oct 2026 21:00:00 GMT")  # 72시간 전
+    cfg = make_cfg(rss=[{"name": "Slow", "url": BUSY, "max_age_hours": 96},
+                        {"name": "Fast", "url": QUIET}])
+    feeds = {BUSY: _rss(old), QUIET: _rss(("old2", "https://example.com/old2", old[2]))}
+    out, _, _ = run(tmp_path, cfg=cfg, http=FeedsHttp(cfg, feeds))
+    assert [c["title"] for c in by_kind(out, "article")] == ["old"]
+
+
+def _paper(pid, title, upvotes, when):
+    return {"title": title, "publishedAt": when,
+            "paper": {"id": pid, "title": title, "upvotes": upvotes, "submittedOnDailyAt": when}}
+
+
+def _model(mid, likes, created, task="text-generation"):
+    return {"id": mid, "likes": likes, "createdAt": created, "pipeline_tag": task}
+
+
+HF_CFG = {"hf_papers": {"limit": 2, "within_days": 4}, "hf_models": {"limit": 2, "created_within_days": 30}}
+PAPERS = [
+    _paper("2610.00001", "Low votes", 1, "2026-10-27T00:00:00.000Z"),
+    _paper("2610.00002", "Top  votes", 40, "2026-10-26T00:00:00.000Z"),
+    _paper("2610.00003", "Mid votes", 9, "2026-10-25T00:00:00.000Z"),
+    _paper("2610.00004", "Too old", 99, "2026-10-01T00:00:00.000Z"),
+    {"title": "no id", "paper": {}},
+]
+MODELS = [
+    _model("lab/Base-7B", 500, "2026-10-20T00:00:00.000Z"),
+    _model("repack/Base-7B-GGUF", 300, "2026-10-21T00:00:00.000Z"),
+    _model("repack/Base-7B-4bit", 200, "2026-10-21T00:00:00.000Z"),
+    _model("lab/Old-Model", 900, "2026-01-01T00:00:00.000Z"),
+    _model("lab/Speech-2", 80, "2026-10-22T00:00:00.000Z", task=""),
+    _model("lab/Third", 70, "2026-10-23T00:00:00.000Z"),
+]
+
+
+def run_hf(tmp_path, fail=(), **over):
+    cfg = make_cfg(rss=[], **HF_CFG, **over)
+    http = FeedsHttp(cfg, {}, papers=PAPERS, models=MODELS, fail=fail)
+    return run(tmp_path, cfg=cfg, http=http)[0]
+
+
+def test_hf_papers_recent_sorted_by_upvotes(tmp_path):
+    papers = by_kind(run_hf(tmp_path), "paper")
+    assert [c["title"] for c in papers] == ["Top votes", "Mid votes"]  # 오래된 것·id 없는 것은 빠지고 2건까지
+    assert papers[0]["url"] == "https://huggingface.co/papers/2610.00002"
+    assert papers[0]["stars"] == 40 and papers[0]["source"] == "Hugging Face Papers"
+    assert papers[0]["group"] == "연구" and papers[0]["published"].startswith("2026-10-26")
+
+
+def test_hf_models_skip_repacks_and_old(tmp_path):
+    models = by_kind(run_hf(tmp_path), "model")
+    assert [c["title"] for c in models] == ["lab/Base-7B: text-generation", "lab/Speech-2"]
+    assert models[0]["url"] == "https://huggingface.co/lab/Base-7B"
+    assert models[0]["stars"] == 500 and models[0]["group"] == "모델"
+
+
+def test_hf_failures_are_recorded_and_others_continue(tmp_path):
+    out = run_hf(tmp_path, fail={"Hugging Face Papers", "Hugging Face Models"})
+    assert [f["source"] for f in out["failed_sources"]] == ["Hugging Face Papers", "Hugging Face Models"]
+    assert len(by_kind(out, "repo")) == 3
+
+
+def test_hf_is_skipped_when_not_configured(tmp_path):
+    out, _, http = run(tmp_path)
+    assert not any("huggingface.co" in u for u in http.calls)
+    assert by_kind(out, "paper") == [] and by_kind(out, "model") == []
+
+
+def test_article_weight_and_repo_limit(tmp_path):
+    cfg = make_cfg(rss=[{"name": "Busy", "url": BUSY}], article_weight=2, repo_limit=1, max_candidates=5)
+    feeds = {BUSY: _rss(*[(f"b{i}", f"https://example.com/b{i}", f"Tue, 27 Oct 2026 {20 - i}:00:00 GMT")
+                          for i in range(5)])}
+    out, _, _ = run(tmp_path, cfg=cfg, http=FeedsHttp(cfg, feeds))
+    kinds = [c["kind"] for c in out["candidates"]]
+    assert kinds == ["article", "article", "repo", "hn", "article"]  # 한 바퀴에 기사 둘, 저장소는 1건뿐
