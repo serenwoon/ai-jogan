@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-11",
+  "headline": "구글, 단어 오류율 2.18% 받아쓰기 모델 공개",
+  "lead": "구글은 단어 오류율 2.18%의 받아쓰기 모델 2종을 공개, 깃허브는 내부 저장소 약 4,300개 유출 사고의 영향 고객 통보를 완료",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "gemini-transcribe-1",
+          "title": "구글, 단어 오류율 2.18%의 받아쓰기 모델 2종 공개",
+          "summary": "구글은 12월 10일 받아쓰기 모델 2종을 공개하여 실시간 판의 오류율을 4.00%에서 2.58%로 개선(외부 평가 기관 측정 기준)",
+          "tags": ["모델", "API"],
+          "detail": {
+            "what": "- 구글은 12월 10일 제미나이 트랜스크라이브 1(녹음 파일용)과 트랜스크라이브 라이브 1(실시간 통화용)을 개발자 API 및 기업용 서비스로 공개\n- 트랜스크라이브 1은 최대 8시간 녹음 처리, 15분 미만 녹음에서 화자 8명 구분, 이전 판 대비 처리 속도 약 30% 향상(회사 발표 기준)\n- 두 모델 모두 전문 용어를 요청당 최대 1,000개 사전 등록하여 철자 오류 방지 가능",
+            "why_now": "- 이전 판(제미나이 3.5 트랜스크라이브)의 실시간 오류율은 4.00%였으나, 이번 판은 2.58%로 개선(Artificial Analysis 측정, The Decoder 보도)\n- 비용은 1,000분당 실시간 판 6.40달러(29% 인하), 일괄 판 3.20달러(36% 인하)",
+            "use_at_work": "- 회의 녹음 정리 시 팀 고정 용어 목록을 함께 입력하여 제품명·인명 오기를 사전 차단\n- 6시간 넘는 교육 영상 자막 작성 시 한 번에 입력하여 단어별 시간 표시가 붙은 대본 확보",
+            "lesson": "- 업무용 받아쓰기는 평균 오류율과 함께 용어 사전·화자 구분 지원 여부를 비교 기준으로 삼을 필요",
+            "caution": "- 정확도 수치는 구글 발표와 외부 평가 사이트 기준이며, 국내 회의 음성에서의 성능은 미확인\n- 화자 구분은 15분 미만 녹음에 한정\n- 지원 언어는 실시간 판 88개, 일괄 판 93개이나 한국어 포함 여부는 원문에서 미확인"
+          },
+          "sources": [
+            {"title": "Gemini Transcribe 1", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1"},
+            {"title": "Google releases Gemini Transcribe 1 and Gemini Transcribe Live 1 with lower prices and fewer errors", "url": "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "causalvit-video-encoder",
+          "title": "연구팀, 장시간 영상 처리용 비전 인코더 CausalViT 제안",
+          "summary": "연구팀은 영상 토큰 60~75%를 제거하고도 정확도를 유지하는 인코더를 제안하여 256K 문맥에서 처리 속도 2.23배 향상",
+          "tags": ["논문", "기법"],
+          "detail": {
+            "what": "- 연구팀은 영상을 프레임 순서대로 읽으며 이전 장면을 고정 크기 기억으로 요약하는 인코더(영상을 AI가 읽는 숫자로 바꾸는 부분) CausalViT를 제안\n- 기존 이미지 인코더 대비 이미지 이해 평균 +3.40점\n- 선택기 PatchSelector가 영상 토큰 60~75%를 제거하고도 정확도 유지, 256K 문맥에서 언어모델 처리 속도 2.23배",
+            "why_now": "- 긴 영상·실시간 스트림·다회 대화형 에이전트에서 입력이 수백만 토큰으로 불어나는 문제에 대응\n- 기존 방식은 프레임별 처리(시간 정보 없음) 또는 전체 동시 처리(비용이 제곱으로 증가)로 양분",
+            "use_at_work": "- 1시간 분량 교육·회의 영상 요약 도구 선정 시 영상 입력 비용 절감 방식을 지원하는지 벤더에 문의\n- 현재는 연구 단계로 업무 도구에 반영된 사례 미확인",
+            "lesson": "- 영상 AI의 비용은 입력 토큰 수가 좌우하며, 토큰 절감이 연구의 핵심 쟁점",
+            "caution": "- 저자 발표 수치이며 독립 검증 미확인\n- 모델·코드 공개 여부 미확인(허깅페이스상 연결된 모델 0건)"
+          },
+          "sources": [
+            {"title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale", "url": "https://huggingface.co/papers/2612.11463"}
+          ]
+        },
+        {
+          "id": "claude-code-2-1-345",
+          "title": "앤트로픽, 클로드 코드 판올림에 관리자 통제 설정 추가",
+          "summary": "앤트로픽은 클로드 코드 v2.1.345에서 허용 사이트 자동 접속과 샌드박스 제외 명령의 관리자 한정 설정을 추가",
+          "tags": ["도구"],
+          "detail": {
+            "what": "- 앤트로픽은 12월 10일 클로드 코드 v2.1.345를 공개\n- 관리 설정 2종 추가: 허용 목록 사이트는 확인 없이 접속, 샌드박스(격리 실행 환경) 제외 명령은 관리자만 지정\n- 암호 해독 관련 메시지로 분류되면 페이블 5.2는 5.1로, 오퍼스 5.5는 오퍼스 5로 자동 전환",
+            "why_now": "- 12-07 암호학 연구 제한 검토 흐름의 후속 조치로 추정\n- 중단된 워크플로를 /workflows에서 p 키로 재개하는 기능도 추가(완료된 에이전트는 재실행 제외)",
+            "use_at_work": "- 팀 도입 시 관리자가 허용 사이트 목록과 샌드박스 제외 명령을 중앙에서 고정하여 직원별 설정 편차 방지\n- 장시간 자동화 작업 중단 시 완료된 단계는 건너뛰고 재개",
+            "lesson": "- AI 도구 도입의 쟁점이 기능에서 관리자 통제 범위로 이동 중",
+            "caution": "- 릴리스 노트 기준이며 세부 동작은 직접 확인 필요\n- 암호 관련 질의 시 낮은 판으로 전환되므로 답변 품질 차이 가능"
+          },
+          "sources": [
+            {"title": "v2.1.345", "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-synthid-c2pa",
+          "title": "구글, 합성물 검출 도구에 C2PA 출처 정보 점검 추가",
+          "summary": "구글은 SynthID Detector에 C2PA 출처 정보 점검을 추가하고 제휴사에 HeyGen 포함",
+          "tags": [],
+          "sources": [
+            {"title": "New updates to SynthID Detector", "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"}
+          ]
+        },
+        {
+          "id": "brief-nvidia-compliance",
+          "title": "엔비디아, 클라우드 업체에 시스템 소유권 유지·사용자 공개 요구",
+          "summary": "젠슨 황은 12월 10일 하원 비공개 브리핑에서 칩 우회 유출 방지책으로 시스템 소유권 유지 방식을 발표",
+          "tags": [],
+          "sources": [
+            {"title": "Here is Jensen Huang’s plan to stop Nvidia chip diversion", "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion"}
+          ]
+        },
+        {
+          "id": "brief-github-incident",
+          "title": "깃허브, 5월 유출 사고의 영향 고객 통보 완료",
+          "summary": "깃허브는 12월 10일 내부 저장소 약 4,300개 유출 사고의 영향 고객에 통보 완료, 고객 저장소 접근 증거는 미발견",
+          "tags": [],
+          "sources": [
+            {"title": "Update on the May 2026 GitHub security incident", "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident"}
+          ]
+        },
+        {
+          "id": "brief-math-pace",
+          "title": "수학 난제 해결 속도, 반년간 상위 100개 중 32개로 집계",
+          "summary": "바인더는 5~12월 상위 100개 난제 중 32개 해결로 집계, 전문가 검증 미완료 증명 포함",
+          "tags": [],
+          "sources": [
+            {"title": "[12월10일] \"34년 치 수학 난제를 반년 만에\"…AI가 바꾸는 과학의 속도", "url": "https://www.aitimes.com/news/articleView.html?idxno=218294"}
+          ]
+        },
+        {
+          "id": "brief-time-amodei",
+          "title": "타임, 올해의 인물에 앤트로픽 아모데이 CEO 선정",
+          "summary": "타임은 12월 10일 아모데이를 2년 연속 AI 주역으로 선정, 안전 약속과 개발 가속의 간극 비판도 보도",
+          "tags": [],
+          "sources": [
+            {"title": "아모데이, 타임 ‘올해의 인물’…2년 연속 AI 주역 선정", "url": "https://www.aitimes.com/news/articleView.html?idxno=218318"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [
+        {
+          "id": "jamf-agentcore-assistant",
+          "title": "Jamf, 애플 기기 관리 질의응답 에이전트를 전 고객에 배포",
+          "summary": "Jamf는 IT 관리자의 자연어 질문을 기기 데이터 조회로 연결하는 AI 비서를 정식 출시하여 주간 사용량 약 3배 증가(내부 자료 기준)",
+          "tags": ["사례"],
+          "detail": {
+            "what": "- Jamf는 IT 관리자가 평이한 말로 질문하면 고객사 관리 데이터를 조회하여 출처가 붙은 답을 제공하는 AI 비서를 정식 출시\n- 위임한 일: 기기 현황·보안 기준 미충족 대수 조회, 질의어 변환, 대형 응답 요약\n- 통제: 요청별 토큰 검증, 읽기 전용 도구, 사용자 본인 권한 적용, 프롬프트 주입(숨은 명령 삽입) 탐지, 대화 기록 30일 후 자동 삭제",
+            "why_now": "- 애플이 기기 설정 방식을 선언형 관리(DDM)로 전환하면서 관리자가 파악할 설정 범위가 확대\n- 자체 조율 코드에서 AWS 관리형 에이전트 체계로 이관하여 미국 동부·프랑크푸르트·도쿄 3개 지역에서 독립 운영",
+            "use_at_work": "- 사내 질의응답 에이전트 도입 검토 시 읽기 전용 도구와 사용자 본인 권한 상속을 기본 조건으로 요구\n- 도입 점검표에 회사별 데이터 분리와 대화 기록 보존 기한 항목 반영",
+            "lesson": "- 에이전트에 위임하는 범위보다 읽기 전용·본인 권한·기록 보존 기한 같은 통제 설계가 사례의 핵심",
+            "caution": "- AWS 블로그 게시물이며 사용량 3배는 Jamf 내부 자료 기준으로 외부 검증 미확인\n- 업무 시간 절감 폭은 원문에 수치 미제시"
+          },
+          "sources": [
+            {"title": "How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore", "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "github": {
+      "items": [
+        {
+          "id": "sculta-3d-engine",
+          "title": "에이전트용 3D 모델링 엔진을 1.7MB 단일 파일로 구현한 오픈소스",
+          "summary": "Sculta는 블렌더 대비 시작 평가 시간을 1,306.8ms에서 15.3ms로 단축한 에이전트 전용 도구(저장소 자체 측정 기준)",
+          "tags": ["MCP 서버", "라이선스 미확인"],
+          "detail": {
+            "what": "- Sculta는 AI 에이전트가 3D 부품을 명령줄·MCP 서버로 작성·검사·내보내기 하는 러스트 기반 엔진\n- 저장소 자체 측정: 블렌더 5.3 대비 설치 크기 953MB → 약 1.7MB, 시작 평가 1,306.8ms → 15.3ms, 생성 토큰 3.49배 절감\n- 통과율 79.1% → 95.5~100%",
+            "why_now": "- 큰 데스크톱 프로그램을 에이전트용 소형 실행 파일로 재구성하는 흐름의 사례(12-07 러스트 이식 도구와 같은 계열)",
+            "use_at_work": "- 제안서 첨부용 부품 형상 시안 작성 시 에이전트에 치수가 표기된 도면(SVG) 출력 요청\n- 설치 전 보안 부서에 실행 파일 검토 의뢰",
+            "lesson": "- 에이전트용 도구는 기능 수보다 설치 크기·토큰 소모·실패율로 비교할 필요",
+            "caution": "- 수치는 저장소 작성자의 자체 측정이며 독립 검증 미확인\n- 라이선스는 본문에서 미확인, 사용 전 확인 필요\n- 원문은 설치 명령 실행을 에이전트에 위임하는 방식을 안내하므로 명령 내용 사전 점검 필요"
+          },
+          "sources": [
+            {"title": "wrong-nebula/sculta", "url": "https://github.com/wrong-nebula/sculta"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "try-glossary-transcribe",
+          "title": "용어 20개를 등록하여 받아쓰기 오류가 줄어드는지 점검",
+          "summary": "5분 분량 회의 녹음으로 용어 사전 등록 전후의 받아쓰기 오류를 비교하는 10분 점검",
+          "tags": [],
+          "detail": {
+            "what": "- 5분 분량 회의 녹음(또는 직접 낭독한 음성)을 준비하고 자주 쓰는 제품명·인명·약어 20개를 목록으로 작성\n- 용어 입력을 지원하는 받아쓰기 서비스(제미나이 API, 구글 AI 스튜디오)에서 용어 없이 1회, 용어 포함 1회 실행\n- 두 결과에서 틀린 용어 개수 비교",
+            "why_now": "- 12월 10일 공개된 구글 받아쓰기 모델이 요청당 최대 1,000개 용어 입력을 지원",
+            "use_at_work": "- 회의록 작성 시 팀 고정 용어 목록을 파일로 저장해 두고 녹음별로 함께 입력",
+            "lesson": "- 용어 목록은 한 번 구축하면 계속 활용하는 자산",
+            "caution": "- 고객·인사 정보가 담긴 녹음은 사내 정책 확인 전 업로드 제외\n- 서비스별 용어 입력 지원 여부 사전 확인 필요"
+          },
+          "sources": [
+            {"title": "Gemini Transcribe 1", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-wer",
+          "title": "단어 오류율(WER)",
+          "summary": "단어 오류율은 받아쓰기 결과에서 틀린 단어의 비율로, 낮을수록 정확도가 높은 지표",
+          "tags": [],
+          "detail": {
+            "what": "- 단어 오류율(WER, Word Error Rate)은 정답 대본 대비 받아쓰기 결과에서 틀린 단어(바뀐 단어·빠진 단어·끼어든 단어)의 비율\n- 예: 12월 10일 구글 발표 기준 실시간 모델 2.58%, 일괄 모델 2.18%",
+            "why_now": "- 받아쓰기 모델 비교의 기본 지표로, 실시간 모델은 이전 판 4.00% → 2.58%로 하락",
+            "use_at_work": "- 받아쓰기 도구 선정 시 벤더 발표 수치 대신 자사 회의 녹음 5분으로 틀린 단어 수를 직접 세어 비교",
+            "lesson": "- 평균 오류율은 참고 지표이며, 자사 용어 인식은 별도 점검 필요",
+            "caution": "- 평가 데이터·언어·소음 조건에 따라 같은 모델도 수치 변동\n- 수치 간 비교 시 측정 기관 일치 여부 확인 필요"
+          },
+          "sources": [
+            {"title": "Google releases Gemini Transcribe 1 and Gemini Transcribe Live 1 with lower prices and fewer errors", "url": "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors"}
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}

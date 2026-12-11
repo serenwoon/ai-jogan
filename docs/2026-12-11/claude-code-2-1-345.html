@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>앤트로픽, 클로드 코드 판올림에 관리자 통제 설정 추가 — AI 조간 12/11(금)</title>
+<meta name="description" content="앤트로픽은 클로드 코드 v2.1.345에서 허용 사이트 자동 접속과 샌드박스 제외 명령의 관리자 한정 설정을 추가">
+<meta property="og:type" content="article">
+<meta property="og:title" content="앤트로픽, 클로드 코드 판올림에 관리자 통제 설정 추가">
+<meta property="og:description" content="앤트로픽은 클로드 코드 v2.1.345에서 허용 사이트 자동 접속과 샌드박스 제외 명령의 관리자 한정 설정을 추가">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2026-12-11/claude-code-2-1-345.html">
+<meta property="og:image" content="https://opengraph.githubassets.com/61b661deb21d1d84f7fe9e4c13c53250ac7c048cd65aaa2e0338387530c5fce7/anthropics/claude-code/releases/tag/v2.1.345">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8432a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%EC%A1%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f2efe8; --paper: #fffdf8; --ink: #1f1d1a; --text: #3f3b35; --muted: #8b8478;
+    --rule: #e7e1d6; --accent: #a8432a; --tint: #f5efe3;
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang, Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --paper: #1d1c19; --ink: #f1ece3; --text: #d6d0c5; --muted: #958e82;
+            --rule: #34312c; --accent: #e07a5c; --tint: #27241f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.8; -webkit-text-size-adjust: 100%; }
+  a { color: inherit; }
+  .page { max-width: 680px; margin: 0 auto; background: var(--paper); min-height: 100vh; padding: 0 0 48px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 24px 14px; border-bottom: 3px double var(--ink); }
+  .brand { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+  .date { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .date:hover, .brand:hover { color: var(--accent); }
+  article { padding: 0 24px; }
+  .kicker { margin: 28px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); }
+  h1 { font-family: var(--serif); font-size: clamp(24px, 6vw, 32px); line-height: 1.35; font-weight: 700; color: var(--ink); letter-spacing: -0.8px; margin: 10px 0 0; text-wrap: balance; word-break: keep-all; }
+  .tags { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; line-height: 1.7; color: var(--muted); background: var(--bg); padding: 0 8px; }
+  .lead { font-size: 18px; line-height: 1.7; color: var(--ink); margin: 18px 0 0; word-break: keep-all; }
+  figure { margin: 24px -24px 0; }
+  figure img { display: block; width: 100%; height: auto; background: var(--tint); }
+  .body { margin: 26px 0 0; }
+  p { margin: 0; white-space: pre-line; word-break: keep-all; }
+  ul.pts { margin: 0; padding: 0 0 0 1.15em; word-break: keep-all; }
+  ul.pts li { margin: 0 0 6px; padding: 0 0 0 2px; }
+  ul.pts li::marker { color: var(--accent); }
+  h2 { font-family: var(--serif); font-size: 19px; color: var(--ink); margin: 34px 0 8px; letter-spacing: -0.3px; }
+  .work { margin: 34px 0 0; background: var(--tint); padding: 18px 20px; }
+  .work h2, .note h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson { margin: 34px 0 0; border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; }
+  .lesson h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson p, .lesson li { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .note { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .note h2 { color: var(--muted); }
+  .note p, .note li { font-size: 14px; color: var(--muted); }
+  .sources { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .sources h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--muted); margin: 0 0 6px; }
+  .sources ul { margin: 0; padding: 0; list-style: none; }
+  .sources li { padding: 6px 0; }
+  .sources a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .sources a:hover { text-decoration-color: var(--accent); }
+  .host { display: block; font-size: 12px; color: var(--muted); }
+  nav.more { margin: 40px 24px 0; border-top: 3px double var(--ink); padding: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  nav.more a { text-decoration: none; display: block; }
+  nav.more small { display: block; font-size: 12px; color: var(--muted); }
+  nav.more span { font-family: var(--serif); font-weight: 700; color: var(--ink); line-height: 1.5; }
+  nav.more a:hover span { color: var(--accent); }
+  nav.more .next { text-align: right; grid-column: 2; }
+  .foot { margin: 28px 24px 0; font-size: 13px; color: var(--muted); }
+  .foot a { color: var(--muted); }
+  @media (min-width: 700px) { .page { margin-top: 24px; min-height: 0; } figure { margin: 24px 0 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<a class="brand" href="index.html">AI 조간</a>
+<a class="date" href="index.html">2026년 12월 11일 금요일</a>
+</header>
+<article>
+<div class="kicker">기술·모델 동향</div>
+<h1>앤트로픽, 클로드 코드 판올림에 관리자 통제 설정 추가</h1>
+<div class="tags"><span class="tag">도구</span></div><p class="lead">앤트로픽은 클로드 코드 v2.1.345에서 허용 사이트 자동 접속과 샌드박스 제외 명령의 관리자 한정 설정을 추가</p>
+<figure><img src="https://opengraph.githubassets.com/61b661deb21d1d84f7fe9e4c13c53250ac7c048cd65aaa2e0338387530c5fce7/anthropics/claude-code/releases/tag/v2.1.345" alt="앤트로픽, 클로드 코드 판올림에 관리자 통제 설정 추가" loading="lazy" referrerpolicy="no-referrer"></figure>
+<div class="body">
+<ul class="pts"><li>앤트로픽은 12월 10일 클로드 코드 v2.1.345를 공개</li><li>관리 설정 2종 추가: 허용 목록 사이트는 확인 없이 접속, 샌드박스(격리 실행 환경) 제외 명령은 관리자만 지정</li><li>암호 해독 관련 메시지로 분류되면 페이블 5.2는 5.1로, 오퍼스 5.5는 오퍼스 5로 자동 전환</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>12-07 암호학 연구 제한 검토 흐름의 후속 조치로 추정</li><li>중단된 워크플로를 /workflows에서 p 키로 재개하는 기능도 추가(완료된 에이전트는 재실행 제외)</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><ul class="pts"><li>팀 도입 시 관리자가 허용 사이트 목록과 샌드박스 제외 명령을 중앙에서 고정하여 직원별 설정 편차 방지</li><li>장시간 자동화 작업 중단 시 완료된 단계는 건너뛰고 재개</li></ul></section>
+<section class="lesson"><h2>시사점</h2><p>- AI 도구 도입의 쟁점이 기능에서 관리자 통제 범위로 이동 중</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>릴리스 노트 기준이며 세부 동작은 직접 확인 필요</li><li>암호 관련 질의 시 낮은 판으로 전환되므로 답변 품질 차이 가능</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.345">v2.1.345</a><span class="host">github.com</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="causalvit-video-encoder.html"><small>← 앞 기사</small><span>연구팀, 장시간 영상 처리용 비전 인코더 CausalViT 제안</span></a><a class="next" href="jamf-agentcore-assistant.html"><small>다음 기사 →</small><span>Jamf, 애플 기기 관리 질의응답 에이전트를 전 고객에 배포</span></a></nav>
+<div class="foot"><a href="index.html">12/11(금) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</div>
+</body>
+</html>
