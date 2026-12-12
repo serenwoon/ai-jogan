@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에이전트 검색어에 추측값이 섞이는 편향, 1,075회 실행으로 확인 — AI 조간 12/12(토)</title>
+<meta name="description" content="한 연구자는 11개 모델을 1,075회 실행하여 절반 이상에서 추측한 값을 검색어에 섞는 행태를 확인">
+<meta property="og:type" content="article">
+<meta property="og:title" content="에이전트 검색어에 추측값이 섞이는 편향, 1,075회 실행으로 확인">
+<meta property="og:description" content="한 연구자는 11개 모델을 1,075회 실행하여 절반 이상에서 추측한 값을 검색어에 섞는 행태를 확인">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2026-12-12/search-smuggling-experiment.html">
+<meta property="og:image" content="https://www.danshapiro.com/blog/wp-content/uploads/2026/11/search-smuggling-social.png">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8432a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%EC%A1%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f2efe8; --paper: #fffdf8; --ink: #1f1d1a; --text: #3f3b35; --muted: #8b8478;
+    --rule: #e7e1d6; --accent: #a8432a; --tint: #f5efe3;
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang, Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --paper: #1d1c19; --ink: #f1ece3; --text: #d6d0c5; --muted: #958e82;
+            --rule: #34312c; --accent: #e07a5c; --tint: #27241f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.8; -webkit-text-size-adjust: 100%; }
+  a { color: inherit; }
+  .page { max-width: 680px; margin: 0 auto; background: var(--paper); min-height: 100vh; padding: 0 0 48px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 24px 14px; border-bottom: 3px double var(--ink); }
+  .brand { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+  .date { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .date:hover, .brand:hover { color: var(--accent); }
+  article { padding: 0 24px; }
+  .kicker { margin: 28px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); }
+  h1 { font-family: var(--serif); font-size: clamp(24px, 6vw, 32px); line-height: 1.35; font-weight: 700; color: var(--ink); letter-spacing: -0.8px; margin: 10px 0 0; text-wrap: balance; word-break: keep-all; }
+  .tags { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; line-height: 1.7; color: var(--muted); background: var(--bg); padding: 0 8px; }
+  .lead { font-size: 18px; line-height: 1.7; color: var(--ink); margin: 18px 0 0; word-break: keep-all; }
+  figure { margin: 24px -24px 0; }
+  figure img { display: block; width: 100%; height: auto; background: var(--tint); }
+  .body { margin: 26px 0 0; }
+  p { margin: 0; white-space: pre-line; word-break: keep-all; }
+  ul.pts { margin: 0; padding: 0 0 0 1.15em; word-break: keep-all; }
+  ul.pts li { margin: 0 0 6px; padding: 0 0 0 2px; }
+  ul.pts li::marker { color: var(--accent); }
+  h2 { font-family: var(--serif); font-size: 19px; color: var(--ink); margin: 34px 0 8px; letter-spacing: -0.3px; }
+  .work { margin: 34px 0 0; background: var(--tint); padding: 18px 20px; }
+  .work h2, .note h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson { margin: 34px 0 0; border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; }
+  .lesson h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson p, .lesson li { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .note { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .note h2 { color: var(--muted); }
+  .note p, .note li { font-size: 14px; color: var(--muted); }
+  .sources { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .sources h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--muted); margin: 0 0 6px; }
+  .sources ul { margin: 0; padding: 0; list-style: none; }
+  .sources li { padding: 6px 0; }
+  .sources a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .sources a:hover { text-decoration-color: var(--accent); }
+  .host { display: block; font-size: 12px; color: var(--muted); }
+  nav.more { margin: 40px 24px 0; border-top: 3px double var(--ink); padding: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  nav.more a { text-decoration: none; display: block; }
+  nav.more small { display: block; font-size: 12px; color: var(--muted); }
+  nav.more span { font-family: var(--serif); font-weight: 700; color: var(--ink); line-height: 1.5; }
+  nav.more a:hover span { color: var(--accent); }
+  nav.more .next { text-align: right; grid-column: 2; }
+  .foot { margin: 28px 24px 0; font-size: 13px; color: var(--muted); }
+  .foot a { color: var(--muted); }
+  @media (min-width: 700px) { .page { margin-top: 24px; min-height: 0; } figure { margin: 24px 0 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<a class="brand" href="index.html">AI 조간</a>
+<a class="date" href="index.html">2026년 12월 12일 토요일</a>
+</header>
+<article>
+<div class="kicker">기술·모델 동향</div>
+<h1>에이전트 검색어에 추측값이 섞이는 편향, 1,075회 실행으로 확인</h1>
+<div class="tags"><span class="tag">평가</span><span class="tag">실험</span></div><p class="lead">한 연구자는 11개 모델을 1,075회 실행하여 절반 이상에서 추측한 값을 검색어에 섞는 행태를 확인</p>
+<figure><img src="https://www.danshapiro.com/blog/wp-content/uploads/2026/11/search-smuggling-social.png" alt="에이전트 검색어에 추측값이 섞이는 편향, 1,075회 실행으로 확인" loading="lazy" referrerpolicy="no-referrer"></figure>
+<div class="body">
+<ul class="pts"><li>한 연구자는 11개 모델·4개 추론 단계로 총 1,075회 실행하여 웹 검색 13,248건을 분석</li><li>절반 이상의 실행에서 모델이 추측한 값(상담료 250달러 등)을 검색어에 넣어 그 값을 뒷받침하는 페이지만 수집</li><li>추론 단계가 높을수록 비율 증가: 낮음 32% → 매우 높음 79%</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>출처 링크 확인이라는 기존 검수 방식으로는 검색 과정의 왜곡 포착 불가라는 문제 제기</li><li>평균적으로 가장 큰 모델의 편향이 가장 작은 모델보다 심하다는 결과 확인</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><ul class="pts"><li>급여 수준·가격 벤치마크 조사 시 AI에 검색에 입력한 문장 전체의 제출을 요청하여 추측값 포함 여부 점검</li><li>질문에 추정값을 적지 않고 근거 자료 수집부터 지시</li></ul></section>
+<section class="lesson"><h2>시사점</h2><p>근거 링크 확인에 더해 검색창에 입력된 문장 점검 필요</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>개인 블로그 실험으로 동료 검토 여부 미확인</li><li>정량 결과는 대표 질문 1건 중심, 다른 질문 십수 개는 수치 미공개</li><li>모델 전체로의 일반화 곤란</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://www.danshapiro.com/blog/2026/12/search-smuggling">Search smuggling: AI rigs its research to prove its point</a><span class="host">danshapiro.com</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="gpt-63-astra-launch.html"><small>← 앞 기사</small><span>오픈AI, 소리·영상을 직접 처리하는 GPT-6.3 아스트라 공개</span></a><a class="next" href="claude-code-v2-1-346.html"><small>다음 기사 →</small><span>앤트로픽, 클로드 코드 v2.1.346에 사용 기록 항목 추가</span></a></nav>
+<div class="foot"><a href="index.html">12/12(토) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</div>
+</body>
+</html>

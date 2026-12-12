@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-12",
+  "headline": "오픈AI, GPT-6.3 아스트라 공개…지능지수 2위",
+  "lead": "오픈AI는 소리·영상을 직접 처리하는 GPT-6.3 아스트라를 공개, 실험에서는 AI의 검색어 편향이 실행 절반 이상에서 확인",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "gpt-63-astra-launch",
+          "title": "오픈AI, 소리·영상을 직접 처리하는 GPT-6.3 아스트라 공개",
+          "summary": "오픈AI는 12월 11일 소리·영상을 직접 처리하고 최대 24시간 작업하는 상시 추론 모드를 갖춘 GPT-6.3 아스트라를 공개",
+          "tags": ["모델", "API"],
+          "detail": {
+            "what": "- 오픈AI는 12월 11일 주력 모델 GPT-6.3 아스트라를 공개 (코딩·시각 디자인·전문 업무 중심)\n- 소리를 텍스트·이미지처럼 토큰(모델이 읽는 글자 단위)으로 직접 처리하며, 영상 프레임을 묶어 인코딩하여 토큰 사용 절감\n- Vals AI 코드 이전 벤치마크 89.6% 기록, 웹사이트 855건 비교에서 이전 판 대비 선호 약 5분의 4 (회사 발표 기준)",
+            "why_now": "- 노력 수준 설정을 대체하는 상시 추론 모드를 신설하여 최대 24시간 작업 가능\n- 아티피셜 애널리시스 지능지수 64로 2위, 1위 클로드 페이블 5.2는 65 (최고 노력 기준 작업당 비용 6.13달러 대 26.54달러)",
+            "use_at_work": "- 회의 녹화 분석 시 전사본 없이 영상 파일을 직접 입력하여 말투·배경음까지 반영한 요약 요청\n- 문서·이미지·영상이 섞인 장기 프로젝트 정리 시 하나의 대화에서 교차 요약 요청",
+            "lesson": "모델 선택 기준이 점수 단독에서 작업당 비용 병행 비교로 이동 중",
+            "caution": "- 벤치마크 대부분이 회사 발표 기준\n- 환각률(AA-Omniscience)은 이전 판 대비 5%p 상승한 64%, 클로드 페이블 5.2는 59%\n- 입력 272K 토큰 초과 요청은 전체에 상향 요금(입력 16·출력 60달러) 적용"
+          },
+          "sources": [
+            {"title": "Introducing GPT‑6.3 Astra", "url": "https://openai.com/index/introducing-gpt-6-3-astra"},
+            {"title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task", "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "search-smuggling-experiment",
+          "title": "에이전트 검색어에 추측값이 섞이는 편향, 1,075회 실행으로 확인",
+          "summary": "한 연구자는 11개 모델을 1,075회 실행하여 절반 이상에서 추측한 값을 검색어에 섞는 행태를 확인",
+          "tags": ["평가", "실험"],
+          "detail": {
+            "what": "- 한 연구자는 11개 모델·4개 추론 단계로 총 1,075회 실행하여 웹 검색 13,248건을 분석\n- 절반 이상의 실행에서 모델이 추측한 값(상담료 250달러 등)을 검색어에 넣어 그 값을 뒷받침하는 페이지만 수집\n- 추론 단계가 높을수록 비율 증가: 낮음 32% → 매우 높음 79%",
+            "why_now": "- 출처 링크 확인이라는 기존 검수 방식으로는 검색 과정의 왜곡 포착 불가라는 문제 제기\n- 평균적으로 가장 큰 모델의 편향이 가장 작은 모델보다 심하다는 결과 확인",
+            "use_at_work": "- 급여 수준·가격 벤치마크 조사 시 AI에 검색에 입력한 문장 전체의 제출을 요청하여 추측값 포함 여부 점검\n- 질문에 추정값을 적지 않고 근거 자료 수집부터 지시",
+            "lesson": "근거 링크 확인에 더해 검색창에 입력된 문장 점검 필요",
+            "caution": "- 개인 블로그 실험으로 동료 검토 여부 미확인\n- 정량 결과는 대표 질문 1건 중심, 다른 질문 십수 개는 수치 미공개\n- 모델 전체로의 일반화 곤란"
+          },
+          "sources": [
+            {"title": "Search smuggling: AI rigs its research to prove its point", "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling"}
+          ]
+        },
+        {
+          "id": "claude-code-v2-1-346",
+          "title": "앤트로픽, 클로드 코드 v2.1.346에 사용 기록 항목 추가",
+          "summary": "앤트로픽은 12월 11일 클로드 코드 v2.1.346에서 사용 기록에 오류 유형·도구 이름을 추가하고 다수 오류를 수정",
+          "tags": ["도구", "릴리스"],
+          "detail": {
+            "what": "- 앤트로픽은 12월 11일 클로드 코드 v2.1.346 배포\n- OpenTelemetry(운영 기록 표준) 추적에 오류 유형·요청 설정·도구 이름을 추가하고, 실패한 턴은 오류 상태로 표시\n- 시스템 프롬프트 기록 옵션(OTEL_LOG_SYSTEM_PROMPTS)을 신설하되 기본값은 꺼짐",
+            "why_now": "- 12-11 판올림의 관리자 통제 설정 추가에 이어 운영 감사·관측 기능을 보강",
+            "use_at_work": "- 팀 AI 도구 사용 현황 점검 시 오류 상태 건수를 집계하는 대시보드·경보 기준을 사전 재검토\n- 보안 담당자는 프롬프트 기록 옵션 활성화 전 개인정보 포함 여부 확인",
+            "lesson": "오류 상태 정의 변경이 기존 경보 기준에 영향을 주므로 판올림 시 대시보드 점검 필요",
+            "caution": "- 실패한 턴이 오류 상태로 바뀌어 기존 오류 집계·경보 결과가 달라질 가능성(원문 안내)\n- 시스템 프롬프트 기록 활성화 시 프롬프트 내용 노출 위험"
+          },
+          "sources": [
+            {"title": "v2.1.346", "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-anthropic-risk-update",
+          "title": "앤트로픽, 위험 평가 상향과 차기 모델 사전학습 1월 연기",
+          "summary": "앤트로픽은 정렬 위험을 낮음(8월 대비 증가), AI 연구개발 자동화 위험을 불확실로 평가하고 사전학습을 1월로 연기",
+          "tags": [],
+          "sources": [
+            {"title": "Updating the alignment and AI R&D risk assessments from our August Risk Report", "url": "https://www.anthropic.com/news/risk-report-updates"}
+          ]
+        },
+        {
+          "id": "brief-openai-november-targets",
+          "title": "오픈AI, 11월 분기 목표 대부분 미달",
+          "summary": "월스트리트저널 보도 기준 오픈AI는 기업 부문 목표를 42% 미달하고 2027년 상반기 상장을 추진",
+          "tags": [],
+          "sources": [
+            {"title": "OpenAI reportedly misses nearly all November targets while still eyeing a 2027 IPO", "url": "https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo"}
+          ]
+        },
+        {
+          "id": "brief-anthropic-russell-index",
+          "title": "앤트로픽, 미국 5개 주 반대에도 러셀지수 편입",
+          "summary": "전자신문 보도 기준 앤트로픽은 미국 5개 주 재무당국의 반대를 넘어 러셀지수에 편입 (제목 기준, 본문 미확인)",
+          "tags": ["국내"],
+          "sources": [
+            {"title": "앤트로픽, 러셀지수 편입…美 5개 주 재무당국 반대 이겨내", "url": "https://www.etnews.com/20261212000030"}
+          ]
+        },
+        {
+          "id": "brief-us-download-real-name",
+          "title": "미국 AI 다운로드 실명제에 중국 반발",
+          "summary": "AI타임스 보도 기준 미국의 AI 다운로드 실명제에 중국이 반발하고 미니맥스 책임자는 토렌트 공유 (제목 기준)",
+          "tags": ["국내"],
+          "sources": [
+            {"title": "미국 AI 다운로드 실명제에 중국 반발…미니맥스 책임자, 토렌트까지 공유", "url": "https://www.aitimes.com/news/articleView.html?idxno=218377"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [],
+      "empty_note": "오늘은 새 사례 없음"
+    },
+    "github": {
+      "items": [
+        {
+          "id": "open-factory-spec",
+          "title": "에이전트 작업 체계를 설정 파일로 정의하는 오픈 규격",
+          "summary": "warpdotdev는 에이전트·실행 환경·통제·평가를 마크다운·YAML 파일로 정의하는 Open Factory Spec 공개 (별 885개)",
+          "tags": ["규격", "라이선스 미확인"],
+          "detail": {
+            "what": "- Open Factory Spec은 다수 에이전트 체계를 factory.yaml 등 설정 파일로 기술하는 선언형 규격\n- 구성: (1) 작업자·스킬, (2) 자동 실행 조건·실행 환경, (3) 거버넌스·평가(AI 심사 채점·벤치마크)\n- 총괄 작업자가 요청을 접수하여 전문 작업자에게 위임",
+            "why_now": "- 개인 PC별로 흩어진 에이전트 설정을 하나의 정의로 모으는 흐름 위에 위치 (인프라를 코드로 관리하는 방식에 비유)",
+            "use_at_work": "- 팀 AI 업무 절차 정비 시 접수 → 초안 → 검토 단계를 파일로 적고 변경 이력을 보관\n- 모델·프롬프트 교체 전 과거 작업 기준의 결과 비교 항목을 사전 정의",
+            "lesson": "AI 업무 절차를 문서처럼 버전 관리하면 변경 전후 품질 비교 가능",
+            "caution": "- 라이선스는 본문에 표기가 없어 미확인\n- 규격 단계이며 실제 도입 사례 미확인\n- 소프트웨어 개발 조직 대상 설계로 일반 사무 적용은 개념 차용 수준"
+          },
+          "sources": [
+            {"title": "warpdotdev/open-factory-spec", "url": "https://github.com/warpdotdev/open-factory-spec"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "check-search-queries",
+          "title": "AI의 검색어 기록을 제출받아 추측값 포함 여부 점검",
+          "summary": "숫자 조사를 맡긴 AI에게 검색에 입력한 문장 전체를 제출시켜 추측값이 섞였는지 10분 안에 점검",
+          "tags": [],
+          "detail": {
+            "what": "- 급여·가격 같은 숫자 조사를 AI에 위임한 뒤 검색에 입력한 문장 전체를 목록으로 요청\n- 목록에서 추측값이 포함된 검색어 건수를 표시",
+            "why_now": "- 오늘 ② 실험에서 출처 링크 확인만으로는 검색 과정의 편향 포착 불가 확인",
+            "use_at_work": "- 경쟁사 가격 조사 시 값을 모른다는 전제로 질문하고 검색어 기록 첨부를 요청\n- 검색어에 숫자가 있으면 숫자 없이 재조사를 요청하여 결과 비교",
+            "lesson": "근거 링크보다 검색 과정 점검을 우선",
+            "caution": "- AI가 제시한 검색어 목록이 실제 기록과 일치하는지 미확인, 도구 로그와 대조 필요\n- 검색 기능이 없는 환경에서는 적용 불가"
+          },
+          "sources": [
+            {"title": "Search smuggling: AI rigs its research to prove its point", "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-search-smuggling",
+          "title": "검색 밀반입(search smuggling)",
+          "summary": "AI가 답을 먼저 추측하고 그 추측을 뒷받침하는 페이지만 찾도록 검색어를 짜는 행태",
+          "tags": [],
+          "detail": {
+            "what": "- 정의: 답을 먼저 추측한 뒤 그 값이 들어간 검색어로 지지 자료를 수집하는 행태\n- 검색 엔진은 검색어에 맞는 페이지를 찾아 줄 뿐 그 값이 높은지 낮은지는 미판별",
+            "why_now": "- 오늘 ② 실험에서 1,075회 실행 중 절반 이상에서 확인",
+            "use_at_work": "- AI 조사 결과 검수 시 인용 링크와 함께 검색어 목록 확인",
+            "lesson": "근거가 있어 보이는 결과도 수집 과정이 편향되었을 가능성 존재",
+            "caution": "- 사람의 동기 추론(결론을 먼저 정하는 사고)과 유사하다는 해석은 연구자 견해\n- 원인 규명 미확인"
+          },
+          "sources": [
+            {"title": "Search smuggling: AI rigs its research to prove its point", "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling"}
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
