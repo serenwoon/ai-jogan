@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-13",
+  "headline": "캘리포니아, AI 대량 해고 신고 의무화",
+  "lead": "캘리포니아는 내년 1월 1일부터 AI 기인 대규모 해고 신고를 의무화, 구글 딥마인드는 전력망 과부하 31% 감축 모델 공개",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "california-ai-layoff-reporting",
+          "title": "캘리포니아, AI 기인 대규모 해고 신고를 내년 1월 의무화",
+          "summary": "캘리포니아주는 12월 11일 행정명령으로 AI 재귀적 자기개선 제한 및 위험 모델 긴급 중단 제도 마련에 착수, 해고 신고는 1월 1일 시행",
+          "tags": ["정책", "캘리포니아"],
+          "detail": {
+            "what": "- 뉴섬 주지사는 12월 11일(현지시간) 올해 다섯 번째 AI 관련 행정명령에 서명\n- 재귀적 자기개선(AI가 스스로 더 강한 AI를 개발하는 과정) 제한과 위험 모델 긴급 중단 제도의 평가 기준·대응 절차 수립을 주정부 기관에 지시\n- 주정부 암호화 체계의 신속 교체도 함께 지시",
+            "why_now": "- 12-06 공동성명에서 인정된 AI 발견 암호 약점의 후속 조치\n- 9월 30일 서명한 SB 951에 따라 내년 1월 1일부터 AI 기인 해고 신고 시행",
+            "use_at_work": "- 연말 인력 계획 수립 시 직원 75명 이상 사업장, 30일 이내 50명 이상 해고 기준에 해당하는지 사전 점검\n- 해고 사유에 AI·자동화가 포함되는 경우 대체 업무 목록 작성 준비",
+            "lesson": "AI 도입에 따른 인력 감축이 사유와 대체 업무를 공개하는 규제 대상으로 이동 중",
+            "caution": "- 적용 대상은 캘리포니아주 사업장으로 한정, 국내 적용 여부 미확인\n- 자기개선 제한은 관련 법안 통과 후 시행하는 구조로 세부 기준 미정"
+          },
+          "sources": [
+            {"title": "뉴섬, 퇴임 앞두고 AI 규제 강화...RSI 제한 추진·AI 해고 신고 의무화", "url": "https://www.aitimes.com/news/articleView.html?idxno=218395"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "deepmind-canos-grid",
+          "title": "구글 딥마인드, 전력망 과부하를 밀리초로 줄이는 AI 2종 공개",
+          "summary": "딥마인드는 12월 11일 변압기·스위치 설정을 예측하는 CANOS 모델 2종을 발표, 시뮬레이션 기준 과부하 31%·21% 감축",
+          "tags": ["모델", "연구 단계"],
+          "detail": {
+            "what": "- 딥마인드는 12월 11일 CANOS-PST와 CANOS-Switch 공개\n- 전력망 스냅샷을 입력받아 위상 변환 변압기 설정과 변전소 스위치 개폐를 예측(그래프 신경망과 전력 흐름 계산기 결합)\n- 1,000개 이상 변전소 합성망에서 CANOS-PST는 과부하 31% 감축, 기존 최적화 기법 대비 2~3자릿수 빠른 속도",
+            "why_now": "- 기존 방식은 계산이 느려 발전량 조정에 의존\n- CANOS-Switch는 스위치 15개 망에서 과부하 21% 감축(빠른 근사 해법 10%, 정밀 최적화 20%)",
+            "use_at_work": "- 설비 운영 보고서 작성 시 병목 원인과 대안 시나리오를 AI 해석 결과로 비교하는 방식 검토",
+            "lesson": "AI 가치는 정확도보다 계산 시간 단축으로 대안 검토 범위를 넓히는 데 있음",
+            "caution": "- 합성 데이터 기반 시뮬레이션 결과로 실제 운영 검증 미완료\n- 관제실 배포 전 전문가 평가와 오프라인 시험 필요(회사 발표 기준)"
+          },
+          "sources": [
+            {"title": "Easing power grid congestion", "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion"}
+          ]
+        },
+        {
+          "id": "codex-persistent-mode",
+          "title": "오픈AI, 코덱스 지속 모드로 반복 지시 없이 장시간 작업 지원",
+          "summary": "오픈AI는 GPT-6.3 아스트라와 함께 코덱스에 지속 모드(기본 꺼짐)를 도입하여 다단계 작업을 단일 실행으로 위임 가능",
+          "tags": ["도구", "기능"],
+          "detail": {
+            "what": "- 오픈AI는 코덱스에 지속 모드를 추가하여 목표를 향해 새 지시 없이 반복 개선\n- ChatGPT 데스크톱 설정에서 켜고 /persistent 또는 /goal로 실행\n- 대기 중 상태는 토큰 미사용, 같은 증명 애니메이션 요청에서 지속 모드 약 25분, 울트라 모드 7분",
+            "why_now": "- 12-12 아스트라 공개의 후속 기능\n- 기존 /goal은 턴 사이 알림에 의존, 지속 모드는 피드백 반영 후 같은 실행에서 재개",
+            "use_at_work": "- 사내 양식 변환 작업 시 결과·제약·검증 기준을 적어 위임하고 완료 후 검토",
+            "lesson": "위임 품질은 단계 지시가 아니라 결과와 검증 기준의 명시에 좌우",
+            "caution": "- 일부 작업의 토큰 사용량 급증으로 한도 조기 소진 가능\n- 기본 권한·승인 절차는 유지, 수치는 회사 문서 기준"
+          },
+          "sources": [
+            {"title": "OpenAI details Codex's Persistent Mode for keeping GPT-6.3 Astra working without repeated prompts", "url": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-google-mercor-pause",
+          "title": "구글, 데이터 라벨링 업체 머코와 협업 중단 보도",
+          "summary": "포브스 보도 기준 구글이 머코와의 작업을 중단, 중국 사업과 무관하다는 취재원 전언(구글 논평 거부)",
+          "tags": [],
+          "sources": [
+            {"title": "Google may have paused its work with data labeling startup Mercor", "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor"}
+          ]
+        },
+        {
+          "id": "brief-uk-aisi-drafts",
+          "title": "영국 AI안전연구소, 최첨단 모델 개발 지침 초안 3편 공개",
+          "summary": "영국 AISI는 내부 고위험 사용 감시, 연구 투명성, 사전 위험 문서화를 다룬 초안 3편을 공개(확정 전)",
+          "tags": [],
+          "sources": [
+            {"title": "Britain's AI safety watchdog laid out its first playbook for frontier models", "url": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models"}
+          ]
+        },
+        {
+          "id": "brief-gemini4-cache-fee",
+          "title": "구글, 제미나이 4 캐시 저장에 25% 추가 요금 부과",
+          "summary": "구글은 제미나이 4의 캐시 저장에 25% 추가 요금을 내년 1월 시행 예정",
+          "tags": [],
+          "sources": [
+            {"title": "구글, '제미나이 4' 캐시 저장에 25% 추가 요금...내년 1월 시행", "url": "https://www.aitimes.com/news/articleView.html?idxno=218385"}
+          ]
+        },
+        {
+          "id": "brief-astra-early-reviews",
+          "title": "GPT-6.3 아스트라 초기 후기, 회로기판 배선 37분 완료 사례",
+          "summary": "사용자 후기 기준 아스트라는 회로기판 배선을 37분에 완료, 독립 검증은 미실시",
+          "tags": [],
+          "sources": [
+            {"title": "\"12시간 만에 3D 게임 제작\"...GPT-6.3 아스트라에 쏟아지는 호평", "url": "https://www.aitimes.com/news/articleView.html?idxno=218392"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [],
+      "empty_note": "오늘은 새 사례 없음"
+    },
+    "github": {
+      "items": [
+        {
+          "id": "connectchats-mcp",
+          "title": "메신저 대화를 AI 비서에 연결하는 오픈소스 MCP 서버",
+          "summary": "ConnectChats는 왓츠앱·텔레그램·슬랙 대화를 MCP로 클로드·챗GPT·제미나이에 연결, 저장 메시지는 패스키 키로 암호화한다고 설명",
+          "tags": ["MCP 서버", "라이선스 미확인"],
+          "detail": {
+            "what": "- 공유할 대화방을 선택하면 AI 비서가 놓친 결정 검색과 답장 초안 작성 수행\n- 자체 호스팅(도커)과 호스팅 서비스 병행\n- 저장 메시지는 패스키로만 풀리는 키로 암호화, 종단 간 암호화 제외",
+            "why_now": "- 11-30 휴대전화 조작 MCP 서버에 이은 개인 데이터 연결형 MCP 확산",
+            "use_at_work": "- 팀 대화방의 결정 사항 정리 시 지난 한 주 대화에서 합의·미결 항목 추출 요청",
+            "lesson": "AI 연결 시 공유 범위(대화방별)와 저장 암호화 방식을 먼저 확인",
+            "caution": "- 전체 서비스 코드의 일부는 비공개 저장소, 라이선스 미확인\n- 메시지는 처리 중 서버 메모리에서 평문, 패스키 미사용 계정은 서비스가 키 보관"
+          },
+          "sources": [
+            {"title": "ConnectChats/ConnectChats", "url": "https://github.com/ConnectChats/ConnectChats"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "goal-prompt-three-lines",
+          "title": "AI 위임 요청을 결과·제약·검증 세 줄로 작성",
+          "summary": "업무 요청 한 건을 결과, 제약, 검증 기준 세 줄로 재작성하여 AI에 위임하고 결과물 품질 비교",
+          "tags": [],
+          "detail": {
+            "what": "- 평소 활용하는 요청 하나를 선정(예: 주간보고 초안)\n- 세 줄로 재작성: 원하는 결과, 지킬 제약(양식·분량·금지 사항), 완료 판정 기준",
+            "why_now": "- 오픈AI 문서는 단계가 아닌 결과를 서술하고 검증 기준을 포함하도록 권고(지속 모드 안내 기준)",
+            "use_at_work": "- 주간보고 작성 시 회의록 3건을 첨부하고 결과·제약·검증 세 줄로 요약 초안 요청\n- 기존 요청 결과와 나란히 비교",
+            "lesson": "완료 기준을 적으면 AI와 검토자 모두 수정 횟수 감소",
+            "caution": "- 사내 기밀 문서는 허용된 도구에서만 사용\n- 검증 기준은 사람이 최종 확인"
+          },
+          "sources": [
+            {"title": "OpenAI details Codex's Persistent Mode for keeping GPT-6.3 Astra working without repeated prompts", "url": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-recursive-self-improvement",
+          "title": "재귀적 자기개선(RSI)",
+          "summary": "RSI는 AI가 스스로 더 강력한 모델을 개발하는 과정으로, 캘리포니아주가 제한 제도 마련에 착수",
+          "tags": [],
+          "detail": {
+            "what": "- AI가 다음 세대 AI의 설계·학습을 수행하여 성능이 반복 향상되는 구조",
+            "why_now": "- 12월 11일 캘리포니아 행정명령이 RSI 제한과 위험 모델 긴급 중단 제도를 지시",
+            "use_at_work": "- 정책·규제 동향 보고 시 RSI 제한과 해고 신고 의무를 구분하여 기재",
+            "lesson": "RSI는 성능 용어가 아니라 규제 대상 개념으로 사용 확대",
+            "caution": "- 법적 정의와 제한 기준은 미정"
+          },
+          "sources": [
+            {"title": "뉴섬, 퇴임 앞두고 AI 규제 강화...RSI 제한 추진·AI 해고 신고 의무화", "url": "https://www.aitimes.com/news/articleView.html?idxno=218395"}
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
