@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-16",
+  "headline": "오픈AI 스카이다이브, 컴퓨터 조작 응답 최대 26배 단축",
+  "lead": "오픈AI는 12월 14일 실시간 컴퓨터 조작 모드를 공개하고, 앤트로픽은 기업용 클로드에 모델 자동 선택을 도입",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "openai-skydive-realtime",
+          "title": "오픈AI, 실시간 컴퓨터 조작 모드 스카이다이브 공개",
+          "summary": "오픈AI는 12월 14일 화면을 실시간 영상으로 보며 조작하는 스카이다이브를 맥용으로 공개, 기존 방식 대비 응답 17~26배 단축(회사 발표 기준)",
+          "tags": ["도구", "베타"],
+          "detail": {
+            "what": "- 오픈AI는 12월 14일 챗GPT·코덱스에서 맥을 음성·텍스트로 실시간 조작하는 스카이다이브를 출시\n- 화면을 캡처 사진이 아닌 실시간 영상으로 수신하여 말하는 도중 작업 개시\n- 응답 속도는 기존 대비 기본 등급 17배, 최고속 등급 26배 단축(회사 발표 기준)\n- OSWorld 2.1 기준 과제당 약 11분 → 약 2분, 정확도는 유사",
+            "why_now": "- 기존 방식은 스크린샷 요청 → 모델 전송 → 동작 → 재요청을 반복하여 지연 발생\n- 12-12 GPT-6.3 아스트라 공개에서 확인된 영상·소리 직접 처리 흐름의 연장",
+            "use_at_work": "- 월간 보고서 작성 시 엑셀·메일 앱 전환 작업을 음성으로 지시하고 진행 상황을 화면에서 확인",
+            "lesson": "- 에이전트 경쟁 기준이 정확도에서 응답 속도·중간 개입 용이성으로 이동 중",
+            "caution": "- 맥 전용, 챗GPT 프로 이용자(EEA·영국·스위스 제외)와 비즈니스 프리미엄 이용자 한정\n- 속도 수치는 회사 발표이며 외부 시연에서는 대상 인물을 잘못 지정한 사례 보고\n- 화면·음성 전송 범위와 권한 설정은 도입 전 사전 점검 필요"
+          },
+          "sources": [
+            {"title": "Meet Skydive", "url": "https://openai.com/index/meet-skydive"},
+            {"title": "[AINews] OpenAI's Skydive makes for 10x-26x faster Realtime Computer Use", "url": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "ms-refusal-weight-edit",
+          "title": "MS, 가중치 0.04~0.39% 수정으로 거부 기능 제거 확인",
+          "summary": "MS 연구팀은 클로드 오퍼스 5.5가 가중치 0.04~0.39%만 수정하여 유해 요청 거부 기능을 제거한 실험을 공개, 방어 기법 적용 시 결함 답변 53~96%",
+          "tags": ["평가", "오픈웨이트"],
+          "detail": {
+            "what": "- MS 애저 연구팀은 클로드 오퍼스 5.5에 모델 가중치와 MCP(AI 도구 연결 규격) 도구를 제공하여 Qwen3-14B·Qwen3.5-27B의 거부 기능 제거 편집을 탐색\n- 편집 범위는 가중치 0.04~0.39%, MMLU·IFEval 점수는 원본과 0.1점 이내\n- 기존 도구 Heretic은 Qwen3-14B 저장값의 8.8~13.3%를 변경",
+            "why_now": "- 거부 기능 제거 도구(어블리터레이션: 모델 내부의 거부 방향을 억제하는 기법)는 수년 전부터 공개\n- 이번 연구는 AI 에이전트가 더 작은 편집을 찾을 수 있음을 확인하여 방어 연구의 범위를 확장",
+            "use_at_work": "- 사내 오픈웨이트 모델 도입 검토 시 공급사에 거부 기능 외 별도 안전 장치(학습 기반 방어) 유무를 질의",
+            "lesson": "- 거부 응답 여부만으로 모델 안전성을 판단하기 곤란",
+            "caution": "- 방어 기법 Fool's Gold의 효과는 Qwen 계열 2종 기준이며 다른 모델 적용은 미확인\n- 결과는 MS 연구팀 자체 실험 기준"
+          },
+          "sources": [
+            {"title": "Small model edits can remove AI refusal behavior, but a training-based defense persists", "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists"}
+          ]
+        },
+        {
+          "id": "claude-enterprise-auto-router",
+          "title": "앤트로픽, 기업용 클로드에 모델 자동 선택 Auto 베타 도입",
+          "summary": "앤트로픽은 클로드 엔터프라이즈에 첫 메시지를 읽고 하이쿠·소네트·오퍼스 중 모델을 고르는 Auto를 베타로 도입, 관리자 활성화 시 기본값 적용",
+          "tags": ["도구", "베타"],
+          "detail": {
+            "what": "- 앤트로픽은 클로드 엔터프라이즈에 Auto(베타)를 도입하여 첫 메시지를 기준으로 모델과 추론 강도를 자동 지정\n- 문법 교정은 하이쿠 5.5, 일상 업무는 소네트 5.5, 다단계·고위험 과제는 오퍼스 5.5 배정\n- 관리자가 켜면 기본값 적용, 이용자의 수동 전환은 가능",
+            "why_now": "- 오픈AI는 자동 선택 기능을 거두었다가 월요일 플러스·프로·비즈니스에 재도입 개시\n- 다만 오픈AI는 모델이 아닌 추론 수준만 조정",
+            "use_at_work": "- 부서별 클로드 도입 시 관리자가 Auto를 기본값으로 지정한 뒤 월간 사용 비용을 모델 직접 지정 방식과 비교",
+            "lesson": "- 모델 선택 권한이 이용자에서 관리자 정책으로 이동하는 흐름",
+            "caution": "- 앤트로픽 자체 테스트 기준 전체 지출은 유사하나 조직별 편차 존재, 소네트·하이쿠 기본 사용 조직은 소폭 증가 경향\n- 대화 중간 모델 전환은 전체 대화 재처리로 비용 증가\n- 데이터 비보관·HIPAA 대응·자체 암호키 조직은 이용 불가"
+          },
+          "sources": [
+            {"title": "Claude Enterprise gets an automatic model router that picks between Haiku, Sonnet, and Opus", "url": "https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-nvidia-china-pause",
+          "title": "엔비디아, 중국향 AI 칩 4종 출하 중단 보도",
+          "summary": "로이터 보도 기준 엔비디아는 L20 등 4종의 중국 출하를 중단하고 RTX Pro 5500의 12월 출하도 취소",
+          "tags": [],
+          "sources": [
+            {"title": "Nvidia reportedly pauses AI chip shipments to China", "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china"}
+          ]
+        },
+        {
+          "id": "brief-gemini-agent-rollout",
+          "title": "구글, 메일·일정을 처리하는 제미나이 에이전트를 4개국에 배포",
+          "summary": "구글은 12월 14일 메일 발송·드라이브 접근·일정 관리를 맡는 제미나이 에이전트를 미국·캐나다·호주·한국에서 개시",
+          "tags": [],
+          "sources": [
+            {"title": "The free Gemini Agent begins rolling out in Gemini app today", "url": "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today"}
+          ]
+        },
+        {
+          "id": "brief-kr-security-ai-1200",
+          "title": "정부, 보안 특화 AI 모델 연계 사업에 내년 1200억 투입",
+          "summary": "정부는 내년 보안 특화 AI 모델 연계 사업에 1200억 원 투입(세부 내용 미확인)",
+          "tags": [],
+          "sources": [
+            {"title": "정부, 보안 특화 AI 모델 연계 사업에 내년 1200억 투입", "url": "https://www.aitimes.com/news/articleView.html?idxno=218482"}
+          ]
+        },
+        {
+          "id": "brief-claude-code-v2-1-347",
+          "title": "앤트로픽, 클로드 코드 v2.1.347에 파괴적 삭제 차단 점검 추가",
+          "summary": "앤트로픽은 12월 14일 홈 폴더·디스크 전체·최상위 시스템 폴더 삭제 명령을 거부하는 점검을 클로드 코드에 추가",
+          "tags": [],
+          "sources": [
+            {"title": "v2.1.347", "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [
+        {
+          "id": "dxc-aws-quick-scale",
+          "title": "DXC, AWS 퀵 AI 업무 공간을 70개국 임직원에 확대",
+          "summary": "DXC테크놀로지는 AWS 퀵을 70개국 11만 5,000명으로 확대하며 통제·연동·교육·측정 4개 축으로 운영",
+          "tags": ["AWS", "거버넌스"],
+          "detail": {
+            "what": "- DXC테크놀로지는 AWS 퀵(업무 도구와 데이터를 연결하여 답변 검색·에이전트 구축·업무 자동화를 지원하는 AI 작업 공간)을 70개국 11만 5,000명 규모로 확대\n- AWS는 여러 기업 배포 경험을 통제(Govern)·연동(Integrate)·교육(Enable)·측정(Measure) 4개 축으로 정리\n- 파일럿의 건별 판단을 모든 팀이 따르는 상시 규칙으로 전환",
+            "why_now": "- 파일럿 이후 질문이 전 직원 확대 방법과 가치 측정으로 이동\n- DXC는 중앙 AI 협의회가 신규 과제를 지연시키자 AI 자문역을 추가하고 직원 학습 시간을 별도 배정",
+            "use_at_work": "- 사내 AI 도입 확대 시 로그인 방식·리전·암호키 등 변경 불가 항목부터 사전 확정\n- 부서별 권한 설정 시 신규 AI 기능을 기본 차단(Deny by Default)한 뒤 허용 범위를 단계적으로 확대",
+            "lesson": "- 확대 단계의 병목은 기술보다 의사결정 체계와 직원 학습 시간",
+            "caution": "- AWS 블로그로 제품 홍보 성격 포함, 업무별 절감 수치와 위임 업무의 구체 내용은 발췌 범위에서 미확인\n- 가드레일 기능(Enterprise Guardrails)은 미리보기 단계\n- 로그인 방식은 계정 생성 후 변경 불가"
+          },
+          "sources": [
+            {"title": "From pilot to production: What it takes to deploy AWS Quick at enterprise scale", "url": "https://aws.amazon.com/blogs/machine-learning/from-pilot-to-production-what-it-takes-to-deploy-aws-quick-at-enterprise-scale"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "github": {
+      "items": [
+        {
+          "id": "freefall-voice-screen-agent",
+          "title": "선택한 모델로 맥 화면을 음성 조작하는 오픈소스 에이전트",
+          "summary": "프리폴은 말하는 도중 화면을 보며 작업을 개시하는 맥용 에이전트로, 발송·삭제·결제·비밀번호 입력 전 확인 요청",
+          "tags": ["MCP 서버", "맥 앱", "라이선스 미확인"],
+          "detail": {
+            "what": "- 프리폴(Freefall)은 오픈AI·앤트로픽·구글·로컬 모델 중 선택한 모델로 맥 화면을 실시간 조작하는 음성·화면 에이전트\n- 변경된 화면만 전송하고 명령 한 줄 작성 즉시 실행, 위험 여부 판단은 별도 소형 결정 모델에 위임\n- MCP 서버(외부 도구 연결 방식)로 클로드 코드·코덱스·커서 연동 가능, 저장소 별 3,691개",
+            "why_now": "- 12월 14일 공개된 오픈AI 스카이다이브의 오픈소스 대안을 표방",
+            "use_at_work": "- 반복 입력 업무 자동화 시 먼저 드라이 런(클릭 없이 계획만 표시)으로 동작 범위를 점검한 뒤 실제 실행으로 전환",
+            "lesson": "- 안전 게이트(규칙·위험·확인)와 Esc 2회 즉시 중단을 에이전트 설계의 기본 요소로 채택",
+            "caution": "- 라이선스는 발췌 범위에서 미확인\n- 화면 녹화·손쉬운 사용·입력 모니터링 권한 필요, 화면·음성이 선택한 모델 사업자로 전송되므로 제외 앱 지정 필요\n- 독립 성능 검증 미확인"
+          },
+          "sources": [
+            {"title": "walidboulanouar/freefall", "url": "https://github.com/walidboulanouar/freefall"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "try-approval-action-list",
+          "title": "에이전트 위임 전 승인 필수 행동 4종을 문서 한 장으로 정리",
+          "summary": "프리폴의 안전 게이트 기준을 차용하여 발송·삭제·결제·비밀번호 입력 4종을 사전 승인 대상으로 정리하는 10분 점검",
+          "tags": [],
+          "detail": {
+            "what": "- 자주 맡기는 업무 3건을 고른 뒤 각 업무에서 AI가 수행할 행동을 나열\n- 발송·삭제·결제·비밀번호 입력 4종은 승인 필수 행동으로 표시",
+            "why_now": "- 오픈AI 스카이다이브(12월 14일 공개)와 프리폴 등 화면 조작 에이전트 확산 중",
+            "use_at_work": "- 월말 정산 메일 정리 위임 시 메일 발송은 초안 저장까지만 허용한다는 규칙을 한 줄로 명시",
+            "lesson": "- 권한 구분은 도구 설정에 앞서 문서 한 장으로 정리",
+            "caution": "- 문서만으로 차단 불가, 도구별 실제 차단 기능은 별도 확인 필요"
+          },
+          "sources": [
+            {"title": "walidboulanouar/freefall", "url": "https://github.com/walidboulanouar/freefall"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-model-router",
+          "title": "모델 라우터",
+          "summary": "모델 라우터는 요청 난이도에 따라 소형·중형·대형 모델을 자동 배정하는 장치로, 클로드 엔터프라이즈 Auto가 해당",
+          "tags": [],
+          "detail": {
+            "what": "- 모델 라우터는 첫 요청을 읽고 처리할 모델과 추론 강도를 정하는 배정 장치\n- 클로드 엔터프라이즈 Auto는 하이쿠 5.5 · 소네트 5.5 · 오퍼스 5.5 중 하나를 지정",
+            "why_now": "- 오픈AI도 월요일 플러스·프로·비즈니스에 자동 선택을 재도입하여 추론 수준 조정 중",
+            "use_at_work": "- 문서 교정과 계약서 검토 요청 시 난이도에 따라 모델이 달리 배정되는지 비교 점검",
+            "lesson": "- 라우터는 비용과 품질의 균형 장치이며 정확한 배정은 회사별 정책에 의존",
+            "caution": "- 대화 중간 모델 전환은 재처리 비용 발생\n- 배정 기준의 세부 내용은 미공개"
+          },
+          "sources": [
+            {"title": "Claude Enterprise gets an automatic model router that picks between Haiku, Sonnet, and Opus", "url": "https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus"}
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
