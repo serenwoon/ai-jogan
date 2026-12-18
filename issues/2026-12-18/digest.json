@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-18",
+  "headline": "앤트로픽, 생물학 가설 카탈로그와 연구비 1억 달러 공개",
+  "lead": "앤트로픽은 클로드 에이전트가 도출한 생물학 가설 카탈로그와 연구비 최대 1억 달러를 공개, 미스트랄은 오픈웨이트 모델 2종을 공개",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "claude-conjectures-catalog",
+          "title": "앤트로픽, 에이전트 도출 생물학 가설 카탈로그와 연구비 공개",
+          "summary": "앤트로픽은 클로드 에이전트 팀이 공개 유전체 데이터에서 도출한 후보 발견 수만 건 중 수백 건을 카탈로그로 공개, 연구비 최대 1억 달러 지원",
+          "tags": ["연구", "에이전트"],
+          "detail": {
+            "what": "- 앤트로픽은 12월 17일 클로드 에이전트 팀이 공개 유전체·단백질 구조 데이터에서 도출한 후보 발견 수만 건 중 수백 건을 클로드 컨젝처스(Claude Conjectures)로 공개\n- 컨젝처스는 강한 근거가 있으나 실험으로 미확인된 주장. 항목별로 주장·근거·중요성·후속 연구안 수록\n- 자체 실험에서 4건에 예비 근거 확인, 연구비는 최대 1억 달러",
+            "why_now": "- 에이전트의 역할이 주어진 과제 수행에서 가설 탐색으로 확장\n- 회사 발표 기준 연구진이 평소 1년에 손꼽을 만한 수준의 아이디어를 두 달간 다수 확보",
+            "use_at_work": "- 시장·경쟁사 조사 시 에이전트 초안 작성 후 다른 에이전트에 근거 인용·반박 검토를 별도 단계로 지시\n- 조사 결과 보고 시 확인된 사실과 가설을 구분하여 표기",
+            "lesson": "- 에이전트 산출물은 생성 → 상호 비판 → 재현 시도 → 사람 선별 순으로 거르는 구조. 최종 판단은 사람이 보유",
+            "caution": "- 컨젝처스는 실험 미확인 가설이며 확정된 발견이 아님\n- 모든 성과는 회사 발표 기준이며 외부 검증 미확인"
+          },
+          "sources": [{"title": "Introducing Claude Conjectures", "url": "https://www.anthropic.com/conjectures"}]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "mistral-5-nano-flash",
+          "title": "미스트랄, 오픈웨이트 모델 미스트랄 5 나노·플래시 프리뷰 공개",
+          "summary": "미스트랄은 12월 17일 95B(활성 7B) 나노와 422B(활성 24B) 플래시를 오픈웨이트(가중치를 내려받아 쓰는 공개 방식)로 공개, 플래시는 AA 지수 40.4",
+          "tags": ["모델", "오픈웨이트", "API"],
+          "detail": {
+            "what": "- 미스트랄은 12월 17일 엔비디아와 공동 개발한 미스트랄 5 나노·플래시를 프리뷰로 공개\n- 나노는 95B(활성 7B)로 단일 엔비디아 호퍼 GPU 구동 가능, 플래시는 422B(활성 24B)로 AA 지능 지수 40.4\n- 자체 코딩 평가(비공개 PR 200건) 해결률: 데브스트랄 2 6% → 미스트랄 라지 4 60% → 플래시 77%\n- 100만 토큰당 가격: 플래시 입력 0.21달러·출력 0.60달러, 나노 입력 0.105달러·출력 0.30달러",
+            "why_now": "- 12-17 딥시크 V4.1 플래시 개정판에 이은 오픈 모델 경쟁 지속\n- 회사 발표 기준 플래시는 딥시크·GLM·큐원 최신 모델과 동급이며 더 작은 크기",
+            "use_at_work": "- 사내 문서 요약을 외부 반출 없이 처리해야 할 때 자체 서버에서 나노를 시험하여 현행 유료 모델과 요약 품질 비교",
+            "lesson": "- 모델 선정 기준은 크기보다 업무 과제 통과율과 토큰당 단가의 조합. 자사 업무 샘플로 직접 비교 필요",
+            "caution": "- 프리뷰 단계이며 성능 수치는 미스트랄 자체 평가 기준, 외부 검증 미확인\n- 라이선스는 수정 MIT: 호스팅 업체·수익이 큰 기업은 무료 이용 제외, 도입 전 약관 확인 필요"
+          },
+          "sources": [{"title": "Mistral 5. Nano and Flash", "url": "https://mistral.ai/news/mistral-5"}]
+        },
+        {
+          "id": "user-attention-misalignment",
+          "title": "연구팀, 답변 중간에 쏠리는 이용자 관심을 40,375턴으로 분석",
+          "summary": "연구팀은 40,375턴 대화에서 후속 질문의 절반 가까이가 답변 끝 이전을 겨냥함을 확인, 핵심 선배치 시 모의 실험 기준 대화 최대 42% 단축",
+          "tags": ["논문", "평가"],
+          "detail": {
+            "what": "- 연구팀은 이용자의 다음 관심 지점을 예측하는 과제를 정의하고 실제 대화 40,375턴 벤치마크 구축\n- 후속 질문이 답변 끝 이전을 겨냥한 비율은 절반 가까이, 그 뒤 새 내용에 대한 반응은 1% 미만\n- 평가한 모델 전부 해당 구간 첫 예측 적중률 46% 미만\n- 예측한 핵심을 문구 변경 없이 앞에 배치한 모의 이용자 실험에서 대화 길이 최대 42% 감소",
+            "why_now": "- 모델 경쟁이 정확도에서 대화 설계 이슈로 확장 중\n- 일반 성능이 높아도 예측 정확도가 비례하지 않음을 확인",
+            "use_at_work": "- 보고서 요약 요청 시 첫 문장에 결론과 질문한 답을 쓰도록 지시문에 명시하여 읽는 시간 단축",
+            "lesson": "- 답변 품질은 내용만큼 배치 순서에 좌우. 결론 선배치 규칙을 지시문에 반영",
+            "caution": "- 대화 단축 수치는 모의 이용자 실험 기준이며 실제 업무 환경 재현 미확인\n- 논문 페이지 요약 기준, 논문 전문 미검토"
+          },
+          "sources": [{"title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction", "url": "https://huggingface.co/papers/2612.11568"}]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-thinking-machines-inkling",
+          "title": "싱킹 머신스, 실시간 AI 모델 잉클링 인터랙션 제한 공개",
+          "summary": "싱킹 머신스는 약 4,100억 매개변수 모델의 미국 한정 무료 웹 데모를 공개, 개발자는 대기 명단 등록 필요",
+          "tags": [],
+          "sources": [{"title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it", "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it"}]
+        },
+        {
+          "id": "brief-copilot-fusion-routing",
+          "title": "깃허브, 코파일럿 퓨전의 과제별 모델 자동 선택 방식 설명",
+          "summary": "깃허브는 퓨전의 모델 선택 방식 3종(단일·단계 승격·교차 검토)을 설명, 추가 요금 없이 호출 모델 단가 적용",
+          "tags": [],
+          "sources": [{"title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day", "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day"}]
+        },
+        {
+          "id": "brief-claude-code-2-1-352",
+          "title": "앤트로픽, 클로드 코드 v2.1.352에 스택 단위 코드 리뷰 추가",
+          "summary": "앤트로픽은 12월 17일 브랜치 묶음을 한 번에 검토하는 /code-review --stack과 MCP 도구 매개변수별 거부·확인 규칙을 추가",
+          "tags": [],
+          "sources": [{"title": "v2.1.352", "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"}]
+        },
+        {
+          "id": "brief-claude-voice-dictation-kr",
+          "title": "앤트로픽, 클로드에 PC 전반 음성 글 작성·편집 기능 추가",
+          "summary": "AI타임스 보도 기준 클로드가 PC 전반에서 음성으로 글을 작성·편집하는 범용 음성 입력 도구로 확장, 세부 사양 미확인",
+          "tags": [],
+          "sources": [{"title": "클로드, PC 전반서 음성으로 글 작성·편집...범용 AI 음성 입력 도구로", "url": "https://www.aitimes.com/news/articleView.html?idxno=218582"}]
+        },
+        {
+          "id": "brief-stolen-nvidia-chips-recovered",
+          "title": "미국서 도난 트럭 2대분 엔비디아 칩 회수",
+          "summary": "AI타임스 보도 기준 도난 트럭 2대에 실린 2700억원 상당 엔비디아 칩 회수, 세부 경위 미확인",
+          "tags": [],
+          "sources": [{"title": "미국서 도난 트럭 2대에 실린 2700억원 상당 엔비디아 칩 회수", "url": "https://www.aitimes.com/news/articleView.html?idxno=218581"}]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [],
+      "empty_note": "오늘은 새 사례 없음"
+    },
+    "github": {
+      "items": [
+        {
+          "id": "ontology-anything-sourced-extraction",
+          "title": "문서·표·음성에서 출처가 붙은 지식 구조를 추출하는 오픈소스 도구",
+          "summary": "ontology-anything은 파일에서 개체·관계를 추출하고 원문 인용이 일치하지 않는 항목을 보류 목록으로 분리하는 Apache-2.0 도구",
+          "tags": ["Apache-2.0", "CLI", "스킬"],
+          "detail": {
+            "what": "- 파일·폴더·URL을 입력받아 개체와 관계를 출처 위치(PDF 쪽수, 시트 셀 등)와 함께 추출하는 러스트 기반 CLI·서버\n- 추출 전략 17종, 출력 형식 7종 제공, 코딩 에이전트용 스킬 설치 가능\n- 저장소 별 1,184개, 하루 91개 증가",
+            "why_now": "- 12-17 로컬 문서 검색·인용 MCP 서버 소개의 후속 흐름\n- 이번에는 추출 결과를 원문 인용으로 점검하는 검증 단계에 초점",
+            "use_at_work": "- 계약서·회의록 묶음에서 담당자·기한·금액 관계를 정리할 때 항목별 원문 쪽수가 붙은 표로 추출하여 검수",
+            "lesson": "- 모델이 추출한 사실의 인용이 원문과 일치하는지 코드로 점검하고, 불일치는 삭제 대신 보류로 분리하는 설계",
+            "caution": "- 정확도 수치(개체 F1 0.889 등)는 저장소 자체 기재이며 외부 검증 미확인\n- 추출에 모델을 호출하므로 기밀 문서는 사내 모델 사용 여부 점검 필요"
+          },
+          "sources": [{"title": "gogoymh/ontology-anything", "url": "https://github.com/gogoymh/ontology-anything"}]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "try-answer-first-instruction",
+          "title": "AI 답변 첫 문장에 결론을 두는 지시문 전후 비교",
+          "summary": "지난주 요약 요청 한 건에 결론 선배치 지시를 추가하여 두 답변의 읽는 시간 비교",
+          "tags": [],
+          "detail": {
+            "what": "- 1~3분: 최근 AI에 맡긴 요약 요청 한 건을 골라 현행 답변 저장\n- 3~7분: 같은 요청에 「첫 문장에 결론과 질문에 대한 답을 쓰고, 근거는 그 뒤에 배치」 추가 후 재요청\n- 7~10분: 두 답변에서 필요한 내용을 찾기까지 읽은 줄 수 비교",
+            "why_now": "- 오늘 소개한 논문은 후속 질문의 절반 가까이가 답변 끝 이전을 겨냥함을 확인",
+            "use_at_work": "- 주간보고 초안 요청 시 결론 한 줄을 맨 앞에 두도록 지시하여 팀장 검토 시간 단축",
+            "lesson": "- 같은 내용도 배치 순서에 따라 읽는 부담이 달라짐. 지시문에 순서 규칙 고정",
+            "caution": "- 한 건 비교는 참고용이며 일반화 곤란\n- 기밀 문서는 사내 승인 도구에서만 실행"
+          },
+          "sources": [{"title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction", "url": "https://huggingface.co/papers/2612.11568"}]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-embedding",
+          "title": "임베딩(Embedding)",
+          "summary": "임베딩은 문장·이미지를 숫자 목록(벡터)으로 바꿔 의미가 가까운 자료를 찾게 하는 방식",
+          "tags": [],
+          "detail": {
+            "what": "- 글·이미지 등 서로 다른 자료를 같은 숫자 공간에 배치하여 의미가 가까울수록 가까운 위치에 놓는 방식\n- 구글의 의료용 임베딩 모델은 텍스트·이미지를 768차원 공간에 투영",
+            "why_now": "- 구글은 12월 17일 의료용 임베딩 모델을 공개\n- 12-17 로컬 문서 검색 MCP 서버 소개와 같은 검색 흐름",
+            "use_at_work": "- 사내 규정집 검색 시 낱말이 달라도 의미가 비슷한 조항을 찾는 검색 구축에 활용",
+            "lesson": "- 검색 품질은 검색 방식과 함께 임베딩 모델 선정에 좌우",
+            "caution": "- 원문 사례는 의료 특화 모델이며 일반 사무 문서 성능은 미확인\n- 숫자 변환본도 원문 정보를 담으므로 보안 등급은 원문과 동일 적용"
+          },
+          "sources": [{"title": "Introducing EmbeddingGemma for Biomedicine", "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed"}]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
