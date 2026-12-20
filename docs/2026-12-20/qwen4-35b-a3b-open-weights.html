@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>큐웬 팀, 100만 토큰 문맥의 Qwen4-35B-A3B를 허깅페이스에 공개 — AI 조간 12/20(일)</title>
+<meta name="description" content="큐웬 팀은 선형·희소 어텐션 혼합 구조로 100만 토큰 문맥을 지원하는 Qwen4-35B-A3B를 허깅페이스에 공개(좋아요 10,750)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="큐웬 팀, 100만 토큰 문맥의 Qwen4-35B-A3B를 허깅페이스에 공개">
+<meta property="og:description" content="큐웬 팀은 선형·희소 어텐션 혼합 구조로 100만 토큰 문맥을 지원하는 Qwen4-35B-A3B를 허깅페이스에 공개(좋아요 10,750)">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2026-12-20/qwen4-35b-a3b-open-weights.html">
+<meta property="og:image" content="https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Qwen/Qwen4-35B-A3B.png">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8432a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%EC%A1%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f2efe8; --paper: #fffdf8; --ink: #1f1d1a; --text: #3f3b35; --muted: #8b8478;
+    --rule: #e7e1d6; --accent: #a8432a; --tint: #f5efe3;
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang, Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --paper: #1d1c19; --ink: #f1ece3; --text: #d6d0c5; --muted: #958e82;
+            --rule: #34312c; --accent: #e07a5c; --tint: #27241f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.8; -webkit-text-size-adjust: 100%; }
+  a { color: inherit; }
+  .page { max-width: 680px; margin: 0 auto; background: var(--paper); min-height: 100vh; padding: 0 0 48px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 24px 14px; border-bottom: 3px double var(--ink); }
+  .brand { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+  .date { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .date:hover, .brand:hover { color: var(--accent); }
+  article { padding: 0 24px; }
+  .kicker { margin: 28px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); }
+  h1 { font-family: var(--serif); font-size: clamp(24px, 6vw, 32px); line-height: 1.35; font-weight: 700; color: var(--ink); letter-spacing: -0.8px; margin: 10px 0 0; text-wrap: balance; word-break: keep-all; }
+  .tags { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; line-height: 1.7; color: var(--muted); background: var(--bg); padding: 0 8px; }
+  .lead { font-size: 18px; line-height: 1.7; color: var(--ink); margin: 18px 0 0; word-break: keep-all; }
+  figure { margin: 24px -24px 0; }
+  figure img { display: block; width: 100%; height: auto; background: var(--tint); }
+  .body { margin: 26px 0 0; }
+  p { margin: 0; white-space: pre-line; word-break: keep-all; }
+  ul.pts { margin: 0; padding: 0 0 0 1.15em; word-break: keep-all; }
+  ul.pts li { margin: 0 0 6px; padding: 0 0 0 2px; }
+  ul.pts li::marker { color: var(--accent); }
+  h2 { font-family: var(--serif); font-size: 19px; color: var(--ink); margin: 34px 0 8px; letter-spacing: -0.3px; }
+  .work { margin: 34px 0 0; background: var(--tint); padding: 18px 20px; }
+  .work h2, .note h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson { margin: 34px 0 0; border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; }
+  .lesson h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson p, .lesson li { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .note { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .note h2 { color: var(--muted); }
+  .note p, .note li { font-size: 14px; color: var(--muted); }
+  .sources { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .sources h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--muted); margin: 0 0 6px; }
+  .sources ul { margin: 0; padding: 0; list-style: none; }
+  .sources li { padding: 6px 0; }
+  .sources a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .sources a:hover { text-decoration-color: var(--accent); }
+  .host { display: block; font-size: 12px; color: var(--muted); }
+  nav.more { margin: 40px 24px 0; border-top: 3px double var(--ink); padding: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  nav.more a { text-decoration: none; display: block; }
+  nav.more small { display: block; font-size: 12px; color: var(--muted); }
+  nav.more span { font-family: var(--serif); font-weight: 700; color: var(--ink); line-height: 1.5; }
+  nav.more a:hover span { color: var(--accent); }
+  nav.more .next { text-align: right; grid-column: 2; }
+  .foot { margin: 28px 24px 0; font-size: 13px; color: var(--muted); }
+  .foot a { color: var(--muted); }
+  @media (min-width: 700px) { .page { margin-top: 24px; min-height: 0; } figure { margin: 24px 0 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<a class="brand" href="index.html">AI 조간</a>
+<a class="date" href="index.html">2026년 12월 20일 일요일</a>
+</header>
+<article>
+<div class="kicker">기술·모델 동향</div>
+<h1>큐웬 팀, 100만 토큰 문맥의 Qwen4-35B-A3B를 허깅페이스에 공개</h1>
+<div class="tags"><span class="tag">모델</span><span class="tag">오픈웨이트</span></div><p class="lead">큐웬 팀은 선형·희소 어텐션 혼합 구조로 100만 토큰 문맥을 지원하는 Qwen4-35B-A3B를 허깅페이스에 공개(좋아요 10,750)</p>
+<figure><img src="https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Qwen/Qwen4-35B-A3B.png" alt="큐웬 팀, 100만 토큰 문맥의 Qwen4-35B-A3B를 허깅페이스에 공개" loading="lazy" referrerpolicy="no-referrer"></figure>
+<div class="body">
+<ul class="pts"><li>큐웬 팀은 Qwen4 오픈 시리즈의 35B-A3B 모델을 허깅페이스에 공개(12월 3일 등록)</li><li>선형 어텐션과 희소 어텐션(필요한 부분만 골라 읽는 방식)을 혼합하여 기본 100만 토큰 문맥 지원</li><li>12월 7일 MTP(여러 토큰을 한 번에 예측하여 생성 속도를 높이는 모듈) 갱신, 본체 가중치는 불변</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>12-18 미스트랄 5 프리뷰에 이은 오픈웨이트(가중치를 내려받아 쓰는 공개 방식) 공개 흐름</li><li>래시카 정리 기준 하반기 공개 모델은 일부 전체 어텐션 혼합형과 전체 어텐션 제거형이 50:50, 긴 문맥의 비용 절감 추세</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><ul class="pts"><li>수백 쪽 계약서·회의록 묶음 요약 시 긴 문맥 모델을 사내 서버에서 구동하는 안을 IT 부서와 검토</li><li>모델 선정 시 문맥 길이와 구동 비용을 함께 비교</li></ul></section>
+<section class="lesson"><h2>시사점</h2><p>긴 문서 처리 성능은 모델 크기보다 어텐션 구조 설계에서 차이가 나는 추세 파악 필요</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>확보한 본문 범위에서 라이선스와 벤치마크 점수 미확인</li><li>이전 판 대비 속도·메모리 개선 폭도 수치 미확인, 이용 전 모델 카드 확인 필요</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen/Qwen4-35B-A3B</a><span class="host">huggingface.co</span></li>
+<li><a href="https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4">Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap</a><span class="host">magazine.sebastianraschka.com</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="espa-local-trillion-model.html"><small>← 앞 기사</small><span>소비자 기기에서 1.6T 모델을 구동하는 개인 비서 ESPA 제안</span></a><a class="next" href="kelvin-kicad-mcp-editor.html"><small>다음 기사 →</small><span>KiCad 프로젝트를 열어 에이전트가 직접 편집하는 회로 설계 도구</span></a></nav>
+<div class="foot"><a href="index.html">12/20(일) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</div>
+</body>
+</html>

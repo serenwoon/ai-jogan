@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-20",
+  "headline": "앤트로픽, 차기 오퍼스부터 LLM 사전학습 연구 차단",
+  "lead": "앤트로픽은 차기 오퍼스부터 LLM 사전학습 연구를 차단하여 반발 확산, 연구팀은 1.6T 파라미터 모델의 노트북 구동 방식 제시",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "anthropic-ai-research-block",
+          "title": "앤트로픽, 차기 오퍼스부터 LLM 사전학습 연구 차단",
+          "summary": "앤트로픽은 12월 18일 차기 오퍼스부터 LLM 사전학습 연구를 차단하고, 공개 모델의 AI 개발 능력 향상 속도를 제한한다고 발표",
+          "tags": ["정책", "안전장치"],
+          "detail": {
+            "what": "- 앤트로픽은 12월 18일 AI 연구 안전장치 확대를 발표하여 차기 오퍼스 모델부터 LLM 사전학습 연구를 차단\n- 차단 대상: 사전학습 데이터, 토크나이저(문장을 쪼개는 단위), 모델 구조, 옵티마이저(학습 조정 방식) 및 규모 확장(모든 모델 크기)\n- 클로드 페이블 5.2 출시 이후 공개 모델의 학습 방식도 조정하여, 이 분야 성능이 오퍼스 5.5를 크게 넘지 않도록 설정",
+            "why_now": "- 12-12 차기 모델 사전학습 1월 연기에 이은 후속 조치\n- 회사는 컴퓨트 승수(같은 성능에 필요한 칩 수를 줄이는 알고리즘 개선)를 AI가 수 시간 내 찾을 수 있어 확산 위험이 커졌다고 설명(회사 발표 기준)",
+            "use_at_work": "- 문서·보고서·표 작업은 차단 대상 제외(LLM 이외 모델의 코딩·머신러닝 작업도 비대상)\n- 개발 부서가 LLM 학습 관련 업무를 클로드에 위임 시 차단 표시 후 이전 모델로 이어 작업 가능, 대체 경로를 담당자별로 사전 확인",
+            "lesson": "공급사의 이용 제한은 범위가 향후 확대될 수 있어(회사는 강화학습 분야 추가 검토 언급) 핵심 업무는 2개 이상 모델로 이어지게 구성 필요",
+            "caution": "- 회사는 차단이 완벽하지 않아 의도하지 않은 작업이 걸릴 수 있다고 설명(오탐 가능)\n- 사내 연구 모델은 제한 제외(회사 발표 기준), 6월에는 이용자에게 알리지 않고 응답을 약화한 안전장치를 운영한 사실을 회사가 인정"
+          },
+          "sources": [
+            {"title": "Expanding our safeguards on AI research", "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "espa-local-trillion-model",
+          "title": "소비자 기기에서 1.6T 모델을 구동하는 개인 비서 ESPA 제안",
+          "summary": "연구팀은 모델 가중치를 기기 메모리 전 계층에 분산하여 24GB GPU 노트북에서 1.6T 파라미터 모델을 구동하는 ESPA 제안",
+          "tags": ["논문", "기법"],
+          "detail": {
+            "what": "- 연구팀은 가중치를 GPU 메모리에만 두지 않고 기기 전체 메모리 계층에 나누어 두는 방식으로 대형 모델의 로컬 구동을 구현\n- 24GB GPU 노트북에서 1.6T 모델, 12GB 메모리 휴대폰에서 748B 모델 구동(기존 로컬 시스템 대비 각각 2.1배·16배 큰 모델)\n- oMLX 대비 디코딩(답변 생성) 최대 15배 빠름, 후속 질문의 첫 응답 시간 3초 → 0.1초 미만, 모델에 반환되는 검색 텍스트량 6.3배 감소",
+            "why_now": "클라우드 전송에 따른 개인정보 우려로 로컬 구동 수요가 커지는 흐름 위의 연구이며, 허깅페이스 오늘의 논문에서 추천 67 기록",
+            "use_at_work": "- 사내 규정상 외부 전송이 막힌 인사·계약 문서 요약 시 로컬 구동 방식의 도입 가능성을 IT 부서에 문의\n- 개인 데이터 접근을 사용자가 허용한 범위로 제한하는 샌드박스 구성 참고",
+            "lesson": "대형 모델의 로컬 구동 여부는 모델 크기가 아니라 메모리 운용 방식에 좌우되는 추세 파악 필요",
+            "caution": "- 저자 측정 결과이며 제3자 재현은 미확인\n- 기준 시스템 대비 비교로 제시된 수치이며, 절대 처리 속도와 제품 출시 계획은 미확인"
+          },
+          "sources": [
+            {"title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices", "url": "https://huggingface.co/papers/2612.29160"}
+          ]
+        },
+        {
+          "id": "qwen4-35b-a3b-open-weights",
+          "title": "큐웬 팀, 100만 토큰 문맥의 Qwen4-35B-A3B를 허깅페이스에 공개",
+          "summary": "큐웬 팀은 선형·희소 어텐션 혼합 구조로 100만 토큰 문맥을 지원하는 Qwen4-35B-A3B를 허깅페이스에 공개(좋아요 10,750)",
+          "tags": ["모델", "오픈웨이트"],
+          "detail": {
+            "what": "- 큐웬 팀은 Qwen4 오픈 시리즈의 35B-A3B 모델을 허깅페이스에 공개(12월 3일 등록)\n- 선형 어텐션과 희소 어텐션(필요한 부분만 골라 읽는 방식)을 혼합하여 기본 100만 토큰 문맥 지원\n- 12월 7일 MTP(여러 토큰을 한 번에 예측하여 생성 속도를 높이는 모듈) 갱신, 본체 가중치는 불변",
+            "why_now": "- 12-18 미스트랄 5 프리뷰에 이은 오픈웨이트(가중치를 내려받아 쓰는 공개 방식) 공개 흐름\n- 래시카 정리 기준 하반기 공개 모델은 일부 전체 어텐션 혼합형과 전체 어텐션 제거형이 50:50, 긴 문맥의 비용 절감 추세",
+            "use_at_work": "- 수백 쪽 계약서·회의록 묶음 요약 시 긴 문맥 모델을 사내 서버에서 구동하는 안을 IT 부서와 검토\n- 모델 선정 시 문맥 길이와 구동 비용을 함께 비교",
+            "lesson": "긴 문서 처리 성능은 모델 크기보다 어텐션 구조 설계에서 차이가 나는 추세 파악 필요",
+            "caution": "- 확보한 본문 범위에서 라이선스와 벤치마크 점수 미확인\n- 이전 판 대비 속도·메모리 개선 폭도 수치 미확인, 이용 전 모델 카드 확인 필요"
+          },
+          "sources": [
+            {"title": "Qwen/Qwen4-35B-A3B", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"},
+            {"title": "Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap", "url": "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-open-research-backlash",
+          "title": "인터커넥츠, 앤트로픽의 AI 연구 차단을 지식 통제라고 비판",
+          "summary": "인터커넥츠는 12월 19일 차단이 안전보다 지식 통제라고 비판, 머스크 등 업계 반발 보도",
+          "tags": [],
+          "sources": [
+            {"title": "Anthropic’s guardrails against open science will rapidly increase AI risk", "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open"},
+            {"title": "앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발", "url": "https://www.aitimes.com/news/articleView.html?idxno=218649"}
+          ]
+        },
+        {
+          "id": "brief-mitnc-license",
+          "title": "앤트로픽만 제외하는 MIT 변형 라이선스 MITNC-1.0 등장",
+          "summary": "MITNC-1.0은 MIT 조건에서 앤트로픽과 그 수집·학습 체계만 제외하는 소스 공개형 라이선스",
+          "tags": [],
+          "sources": [
+            {"title": "MIT + NO CLAUDE License (MITNC-1.0)", "url": "https://github.com/the-shop/mitnc"}
+          ]
+        },
+        {
+          "id": "brief-faa-smart-whistleblower",
+          "title": "FAA 관제사, AI 도구 SMART의 성급한 도입을 의회에 제보",
+          "summary": "FAA 관제사는 SMART 권고가 현장 전문가 판단과 충돌한다며 의회에 제보, FAA 청장은 AI의 관제 일부 위임 추진",
+          "tags": [],
+          "sources": [
+            {"title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’", "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated"}
+          ]
+        },
+        {
+          "id": "brief-gwangju-autonomous-driving",
+          "title": "국토부, 광주 자율주행 실증차를 내년 1,000대로 확대",
+          "summary": "국토교통부는 12월 17일 로드맵으로 광주에 800대를 추가하고, 신규 운행구역 신청 시 1,500km 추가 검증 요구",
+          "tags": [],
+          "sources": [
+            {"title": "광주 AI 자율주행 실증 확대…무인차 운행구역 바꾸려면 1500km 추가 검증", "url": "https://www.aitimes.com/news/articleView.html?idxno=218588"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [],
+      "empty_note": "오늘은 새 사례 없음"
+    },
+    "github": {
+      "items": [
+        {
+          "id": "kelvin-kicad-mcp-editor",
+          "title": "KiCad 프로젝트를 열어 에이전트가 직접 편집하는 회로 설계 도구",
+          "summary": "Kelvin은 KiCad 10 파일을 Rust로 다시 구현한 편집기로, MCP 서버를 내장하여 에이전트의 설계 수정·검사 지원",
+          "tags": ["GPL-3.0", "MCP 서버", "베타"],
+          "detail": {
+            "what": "- 개발팀은 KiCad 10.0.8을 Rust로 이식한 회로기판(PCB) 편집기 0.2.0 베타를 공개, 별 544개\n- Claude Code·Codex·Cursor 등을 MCP(AI와 도구의 연결 규격) 서버로 연결하며 기본 도구는 4종, 전체 686종\n- 자체 측정 기준 Sonnet 5.5의 8개 기판 작업 토큰 사용량 56.3% 감소, 명령줄 106개 작업의 소요 시간은 KiCad의 중앙값 10.7%",
+            "why_now": "- 12-17 MCP 서버 소개에 이어, 전문 설계 도구가 에이전트 접속 창구를 기본 탑재하는 흐름\n- 12-16 에이전트 위임 전 승인 필수 행동 정리와 같은 맥락의 승인 단계(Review 모드) 보유",
+            "use_at_work": "- 보고서 초안 수정을 AI에 위임 시 변경 건별 승인 후 반영하는 Review 모드 방식을 업무 규칙으로 차용\n- 도구 도입 검토 시 기본 도구 수를 4종으로 줄인 구성 참고",
+            "lesson": "에이전트에 노출하는 도구 수를 줄이면 토큰 비용이 낮아진다는 설계 사례로 메모",
+            "caution": "- 베타이므로 프로젝트 사본으로 열고 제작 전 위반 검사 결과의 KiCad 대조 필요\n- 벤치마크는 개발팀 자체 측정, KiCad를 먼저 실행하여 캐시 영향 가능, 2개 작업은 KiCad가 토큰 적음\n- KiCad 공식 제품 아님, Windows·Linux 빌드는 미서명"
+          },
+          "sources": [
+            {"title": "hridaya423/kelvin", "url": "https://github.com/hridaya423/kelvin"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "record-model-fallback-line",
+          "title": "AI 작업물 첫 줄에 사용 모델과 대체 여부 기록",
+          "summary": "AI 작업물 3건의 첫 줄에 모델명·날짜·차단 또는 이전 모델 전환 여부를 기록하여 모델 변경 시 재현 가능성 점검",
+          "tags": [],
+          "detail": {
+            "what": "- 최근 AI로 작성한 문서 3건을 열어 첫 줄에 「모델명, 날짜, 차단 또는 이전 모델 전환 여부」 기입\n- 같은 칸을 다음 작업의 작성 틀에 고정(소요 약 10분)",
+            "why_now": "앤트로픽은 차단 적용 시 이용자에게 표시하고 이전 모델로 이어 작업하게 한다고 발표(회사 발표 기준), 모델 변경이 결과물에 미치는 영향 점검 필요",
+            "use_at_work": "- 월간 보고서 작성 시 사용 모델을 적어 두어 결과가 달라졌을 때 원인 구분\n- 팀 공유 문서 폴더의 AI 작성본에 같은 첫 줄을 요구",
+            "lesson": "AI 결과물은 사용 모델을 함께 남겨야 변경 시 비교 가능",
+            "caution": "기록 칸에 고객명·내부 코드명 등 비공개 정보 기재 제외"
+          },
+          "sources": [
+            {"title": "Expanding our safeguards on AI research", "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-compute-multiplier",
+          "title": "컴퓨트 승수(compute multiplier)",
+          "summary": "컴퓨트 승수는 알고리즘 개선으로 같은 성능에 필요한 칩 수를 줄이는 효과, 절반 감축 3개를 합치면 8분의 1로 감소",
+          "tags": [],
+          "detail": {
+            "what": "- 컴퓨트 승수는 더 많은 칩을 투입하지 않고 알고리즘 개선만으로 같은 성능을 내게 하는 배수 효과\n- 중간 규모 승수는 모델 학습에 필요한 칩 수를 절반으로 감축, 절반 감축 3개가 겹치면 8분의 1로 감소",
+            "why_now": "앤트로픽은 승수가 아이디어라서 논문·유출·이직으로 퍼지면 회수 불가라고 설명하며, 차기 오퍼스부터 관련 연구를 차단(회사 발표 기준)",
+            "use_at_work": "- AI 도입 비용 보고 시 모델 단가 하락이 칩 증설이 아니라 알고리즘 개선에서 오는 점을 한 줄로 설명\n- 공급사 가격표 변경 시 개선 요인을 질의",
+            "lesson": "AI 비용 하락의 큰 몫은 칩이 아니라 알고리즘이며, 칩과 달리 통제가 어렵다는 점 메모",
+            "caution": "- 사람이 1년 넘게 찾던 승수를 최신 AI가 수 시간에 찾을 수 있다는 주장은 회사 발표 기준이며 독립 검증 미확인\n- 규제 목적의 연구 차단이 적절한지는 업계 반발로 논쟁 중"
+          },
+          "sources": [
+            {"title": "Expanding our safeguards on AI research", "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"}
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
