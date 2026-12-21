@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구글 리서치, 다중 에이전트 코젠틱으로 연구 수준 증명 발굴 — AI 조간 12/21(월)</title>
+<meta name="description" content="구글 리서치는 12월 18일 제미나이 기반 다중 에이전트 코젠틱(Cogentic)의 수론·게임이론·학습이론 증명 성과를 공유">
+<meta property="og:type" content="article">
+<meta property="og:title" content="구글 리서치, 다중 에이전트 코젠틱으로 연구 수준 증명 발굴">
+<meta property="og:description" content="구글 리서치는 12월 18일 제미나이 기반 다중 에이전트 코젠틱(Cogentic)의 수론·게임이론·학습이론 증명 성과를 공유">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2026-12-21/cogentic-proof-discovery.html">
+<meta property="og:image" content="https://storage.googleapis.com/gweb-research2023-media/images/HO_previewImage1.width-800.format-jpeg.jpg">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8432a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%EC%A1%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f2efe8; --paper: #fffdf8; --ink: #1f1d1a; --text: #3f3b35; --muted: #8b8478;
+    --rule: #e7e1d6; --accent: #a8432a; --tint: #f5efe3;
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang, Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --paper: #1d1c19; --ink: #f1ece3; --text: #d6d0c5; --muted: #958e82;
+            --rule: #34312c; --accent: #e07a5c; --tint: #27241f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.8; -webkit-text-size-adjust: 100%; }
+  a { color: inherit; }
+  .page { max-width: 680px; margin: 0 auto; background: var(--paper); min-height: 100vh; padding: 0 0 48px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 24px 14px; border-bottom: 3px double var(--ink); }
+  .brand { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+  .date { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .date:hover, .brand:hover { color: var(--accent); }
+  article { padding: 0 24px; }
+  .kicker { margin: 28px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); }
+  h1 { font-family: var(--serif); font-size: clamp(24px, 6vw, 32px); line-height: 1.35; font-weight: 700; color: var(--ink); letter-spacing: -0.8px; margin: 10px 0 0; text-wrap: balance; word-break: keep-all; }
+  .tags { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; line-height: 1.7; color: var(--muted); background: var(--bg); padding: 0 8px; }
+  .lead { font-size: 18px; line-height: 1.7; color: var(--ink); margin: 18px 0 0; word-break: keep-all; }
+  figure { margin: 24px -24px 0; }
+  figure img { display: block; width: 100%; height: auto; background: var(--tint); }
+  .body { margin: 26px 0 0; }
+  p { margin: 0; white-space: pre-line; word-break: keep-all; }
+  ul.pts { margin: 0; padding: 0 0 0 1.15em; word-break: keep-all; }
+  ul.pts li { margin: 0 0 6px; padding: 0 0 0 2px; }
+  ul.pts li::marker { color: var(--accent); }
+  h2 { font-family: var(--serif); font-size: 19px; color: var(--ink); margin: 34px 0 8px; letter-spacing: -0.3px; }
+  .work { margin: 34px 0 0; background: var(--tint); padding: 18px 20px; }
+  .work h2, .note h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson { margin: 34px 0 0; border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; }
+  .lesson h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson p, .lesson li { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .note { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .note h2 { color: var(--muted); }
+  .note p, .note li { font-size: 14px; color: var(--muted); }
+  .sources { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .sources h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--muted); margin: 0 0 6px; }
+  .sources ul { margin: 0; padding: 0; list-style: none; }
+  .sources li { padding: 6px 0; }
+  .sources a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .sources a:hover { text-decoration-color: var(--accent); }
+  .host { display: block; font-size: 12px; color: var(--muted); }
+  nav.more { margin: 40px 24px 0; border-top: 3px double var(--ink); padding: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  nav.more a { text-decoration: none; display: block; }
+  nav.more small { display: block; font-size: 12px; color: var(--muted); }
+  nav.more span { font-family: var(--serif); font-weight: 700; color: var(--ink); line-height: 1.5; }
+  nav.more a:hover span { color: var(--accent); }
+  nav.more .next { text-align: right; grid-column: 2; }
+  .foot { margin: 28px 24px 0; font-size: 13px; color: var(--muted); }
+  .foot a { color: var(--muted); }
+  @media (min-width: 700px) { .page { margin-top: 24px; min-height: 0; } figure { margin: 24px 0 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<a class="brand" href="index.html">AI 조간</a>
+<a class="date" href="index.html">2026년 12월 21일 월요일</a>
+</header>
+<article>
+<div class="kicker">기술·모델 동향</div>
+<h1>구글 리서치, 다중 에이전트 코젠틱으로 연구 수준 증명 발굴</h1>
+<div class="tags"><span class="tag">기법</span></div><p class="lead">구글 리서치는 12월 18일 제미나이 기반 다중 에이전트 코젠틱(Cogentic)의 수론·게임이론·학습이론 증명 성과를 공유</p>
+<figure><img src="https://storage.googleapis.com/gweb-research2023-media/images/HO_previewImage1.width-800.format-jpeg.jpg" alt="구글 리서치, 다중 에이전트 코젠틱으로 연구 수준 증명 발굴" loading="lazy" referrerpolicy="no-referrer"></figure>
+<div class="body">
+<ul class="pts"><li>구글 리서치 코젠틱 팀은 12월 18일 제미나이 4 아르곤·카본·네온 기반 다중 에이전트 시스템의 증명 성과 공개</li><li>문제 진술만으로 역할이 나뉜 에이전트들이 증명을 발견·점검·정제·형식화</li><li>결과는 전문가 검증 또는 Lean 4(증명 검증 프로그램) 기반 전 과정 기계 검증을 거쳤다고 회사 발표</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>단일 응답의 통찰이 아니라 가설 병렬 탐색·반례 점검·실패 기록의 장기 반복 작업을 연구 집단 방식으로 분업</li><li>12-11 수학 난제 해결 속도 집계 흐름의 연장</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><p>- 장문 보고서 검토 시 작성·반론·형식 점검 에이전트를 분리하고 실패한 시도를 기록 파일에 누적하도록 지시</p></section>
+<section class="lesson"><h2>시사점</h2><p>- 역할 분담, 실패 기록, 외부 검증 세 요소가 장시간 에이전트 작업의 신뢰 기반</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>개별 문제와 수치는 원문 표에 미수록되어 미확인</li><li>회사 발표 기준 성과이며 독립 검증 범위 미확인</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://research.google/blog/mathematical-proof-discovery-with-gemini">Mathematical proof discovery with Gemini</a><span class="host">research.google</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="gpt-live-1-2-video.html"><small>← 앞 기사</small><span>오픈AI, 영상까지 처리하는 GPT-Live-1.2를 API로 제공</span></a><a class="next" href="shift-competing-patches.html"><small>다음 기사 →</small><span>경쟁 패치와 독립 테스트로 버그를 검증하는 코딩 에이전트 도구</span></a></nav>
+<div class="foot"><a href="index.html">12/21(월) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</div>
+</body>
+</html>

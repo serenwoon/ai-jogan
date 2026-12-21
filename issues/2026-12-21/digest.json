@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-21",
+  "headline": "AI 에이전트 실험실 시험, 90과제 중 15개만 전부 통과",
+  "lead": "AI 에이전트가 가상 실험 90개 중 15개만 전부 통과, 영상까지 확장한 GPT-Live-1.2 공개와 제미나이 채팅 제목 노출 결함 수정",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "feal-agent-lab-exam",
+          "title": "스케일 랩스, AI 에이전트의 실험실 운용 시험 FEAL 공개",
+          "summary": "스케일 랩스는 9개 분야 90개 가상 실험으로 12개 모델을 평가하여 GPT-6 아스트라의 전 시험 통과를 15개 과제로 확인",
+          "tags": ["평가", "논문"],
+          "detail": {
+            "what": "- 스케일 랩스는 12월 16일 20여 개 대학·연구기관과 AI 에이전트의 실험 수행 능력 평가 벤치마크 FEAL 공개\n- 9개 분야 90개 가상 실험, 총 2317개 시험으로 12개 모델 평가\n- GPT-6 아스트라가 15개 과제(16.7%)에서 전 시험을 통과하여 1위, 개별 시험 통과율은 79.7%",
+            "why_now": "- 12월 10일 공개된 물리학 실험 벤치마크 PFE에서도 최고 모델의 실험 완료율 50%\n- 세 벤치마크 모두 개별 작업 수행 능력과 연구 전반 주도 능력 간 격차 확인",
+            "use_at_work": "- 월말 정산 보고서 작성을 에이전트에 위임할 시 공란·0건 결과를 그대로 보고하지 않고 입력 파일 누락 여부를 먼저 확인하도록 지시문에 명시",
+            "lesson": "- 개별 시험 통과율(79.7%)과 조건이 바뀐 뒤의 일관성(전 시험 통과 16.7%)은 별개 지표",
+            "caution": "- 가상 실험 기준 결과로 실제 연구실 성능은 미확인\n- 안전 평가(14개 실험, 2800회)에서 6.4%가 안전 수칙 위반, 리튬금속 배터리 실험은 180회 중 71회(39.4%)가 이상 신호 후에도 전류 공급"
+          },
+          "sources": [
+            {"title": "FEAL: The First Exam for Agentic Laboratories", "url": "https://huggingface.co/papers/2612.25628"},
+            {"title": "AI 과학자 검증 잇따라...실험은 해도 측정 오류·위험 신호 놓쳐", "url": "https://www.aitimes.com/news/articleView.html?idxno=218665"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "gpt-live-1-2-video",
+          "title": "오픈AI, 영상까지 처리하는 GPT-Live-1.2를 API로 제공",
+          "summary": "GPT-Live-1.2는 GPT-Live-1의 전이중(말하면서 동시에 듣는) 음성 구조를 영상으로 확장한 모델로, 기본 요금 오디오 시간당 3달러",
+          "tags": ["모델", "API"],
+          "detail": {
+            "what": "- 오픈AI는 GPT-Live-1의 전이중 음성 구조를 영상까지 확장한 GPT-Live-1.2를 API로 제공 (12월 19일자 뉴스레터 기준)\n- 프런트엔드 모델이 보고·듣고·말하며, 요청은 백엔드 추론 모델에 위임(프런트엔드의 직접 도구 접근 제외)\n- 위임 요청에 영상 프레임 최대 8장과 최근 음성 15초(선택) 첨부 가능",
+            "why_now": "- 12월 2일 제미나이 4 라이브 → 12월 16일 제미나이 라이브 듀플렉스 1 → 12월 17일 잉클링 인터랙션 순으로 실시간 모델 경쟁 확산\n- 12-17 듀플렉스 1, 12-18 잉클링의 후속이며 스카이다이브 모델과의 동일성은 추정",
+            "use_at_work": "- 고객 전화 응대 도입 검토 시 대기 설정(무활동 5~60초 후)과 시간당 요금을 대입하여 1시간 통화 비용 시뮬레이션",
+            "lesson": "- 음성 모델의 비용은 세션 요금과 백엔드 추론·도구 요금이 분리되어 합산 점검 필요",
+            "caution": "- 기본 요금은 오디오 3달러, 영상 포함 4.20달러, 대기 1.20달러(시간당)이며 백엔드 추론·도구는 별도 청구\n- 아티피셜 애널리시스 추정 시간당 비용은 GPT-Live-1.2(Astra High) 7.50달러로 기본 요금과 차이\n- 음성 문맥 90% 도달 시 새 엔진으로 교체되며 이전 영상 프레임 소실"
+          },
+          "sources": [
+            {"title": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage!", "url": "https://latent.space/p/ainews-gpt-live-1-2"}
+          ]
+        },
+        {
+          "id": "cogentic-proof-discovery",
+          "title": "구글 리서치, 다중 에이전트 코젠틱으로 연구 수준 증명 발굴",
+          "summary": "구글 리서치는 12월 18일 제미나이 기반 다중 에이전트 코젠틱(Cogentic)의 수론·게임이론·학습이론 증명 성과를 공유",
+          "tags": ["기법"],
+          "detail": {
+            "what": "- 구글 리서치 코젠틱 팀은 12월 18일 제미나이 4 아르곤·카본·네온 기반 다중 에이전트 시스템의 증명 성과 공개\n- 문제 진술만으로 역할이 나뉜 에이전트들이 증명을 발견·점검·정제·형식화\n- 결과는 전문가 검증 또는 Lean 4(증명 검증 프로그램) 기반 전 과정 기계 검증을 거쳤다고 회사 발표",
+            "why_now": "- 단일 응답의 통찰이 아니라 가설 병렬 탐색·반례 점검·실패 기록의 장기 반복 작업을 연구 집단 방식으로 분업\n- 12-11 수학 난제 해결 속도 집계 흐름의 연장",
+            "use_at_work": "- 장문 보고서 검토 시 작성·반론·형식 점검 에이전트를 분리하고 실패한 시도를 기록 파일에 누적하도록 지시",
+            "lesson": "- 역할 분담, 실패 기록, 외부 검증 세 요소가 장시간 에이전트 작업의 신뢰 기반",
+            "caution": "- 개별 문제와 수치는 원문 표에 미수록되어 미확인\n- 회사 발표 기준 성과이며 독립 검증 범위 미확인"
+          },
+          "sources": [
+            {"title": "Mathematical proof discovery with Gemini", "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-gemini-chat-title-leak",
+          "title": "제미나이 채팅 제목이 로그아웃 상태에서도 구독 스트림으로 노출",
+          "summary": "보안 연구자는 타인의 채팅 제목이 수신되는 결함을 공개, 구글은 11월 19일 수정 완료 처리",
+          "tags": [],
+          "sources": [
+            {"title": "I got a live feed of everyone's Gemini chat titles", "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"}
+          ]
+        },
+        {
+          "id": "brief-google-eu-search-data",
+          "title": "구글 리서치, EU 검색 데이터 공유 익명화 기준의 위험 지적",
+          "summary": "구글 리서치는 EU 기준 적용 시 검색 이벤트의 91.8%가 질의 원문 그대로 공유되어 재식별 위험 발생",
+          "tags": [],
+          "sources": [
+            {"title": "Why Europe's search data sharing mandate puts users' privacy at risk", "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk"}
+          ]
+        },
+        {
+          "id": "brief-claude-pay-scenario",
+          "title": "앤트로픽, 클로드 급여·은행 계좌 가상 시나리오 논의 보도",
+          "summary": "FT는 12월 18일 앤트로픽 직원들의 클로드 급여 지급 논의를 보도, 회사는 가정에 따른 논의로 해명",
+          "tags": [],
+          "sources": [
+            {"title": "앤트로픽, 클로드에 월급 주고 은행 계좌 만들어주는 방안까지 논의", "url": "https://www.aitimes.com/news/articleView.html?idxno=218666"}
+          ]
+        },
+        {
+          "id": "brief-nadella-cyber-defense",
+          "title": "나델라, AI가 공격 측에 유리하다며 방어 우선 개발 촉구",
+          "summary": "MS 나델라 CEO는 링크드인 글에서 방어 측의 신규 모델 조기 접근과 공격자 단속 강화 요구",
+          "tags": [],
+          "sources": [
+            {"title": "Microsoft CEO Satya Nadella warns AI favors cyberattackers and urges labs to prioritize defense", "url": "https://the-decoder.com/microsoft-ceo-satya-nadella-warns-ai-favors-cyberattackers-and-urges-labs-to-prioritize-defense"}
+          ]
+        },
+        {
+          "id": "brief-daton-viettel-ems",
+          "title": "데이톤, 비엣텔 자회사와 시멘트 공정 AI 에너지관리 계약",
+          "summary": "데이톤은 비엣텔 자회사 캄푸시멘트와 에너지 사용량 실시간 분석 AI EMS 사업계약 체결 (회사 발표 기준)",
+          "tags": [],
+          "sources": [
+            {"title": "데이톤, 비엣텔 자회사 캄푸시멘트 'AI 에너지관리' 지원", "url": "https://www.etnews.com/20261220000052"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [],
+      "empty_note": "오늘은 새 사례 없음"
+    },
+    "github": {
+      "items": [
+        {
+          "id": "shift-competing-patches",
+          "title": "경쟁 패치와 독립 테스트로 버그를 검증하는 코딩 에이전트 도구",
+          "summary": "Shift는 한 버그에 패치 2개와 별도 테스트를 병렬 생성하여 비교하는 오픈소스 도구로, 프로젝트 발표 기준 51개 과제 중 48개 해결",
+          "tags": ["MCP 서버", "스킬", "라이선스 미확인"],
+          "detail": {
+            "what": "- Shift는 작업자 2명이 한 버그를 독립 수정하고 제3 작업자가 요구사항만으로 테스트를 설계하여 심사자가 비교하는 오픈소스 하네스(에이전트 실행 틀)\n- 스킬 설치와 MCP 서버(에이전트에 도구를 연결하는 규격 서버) 연동 지원\n- 프로젝트 발표 기준 SWE-bench Pro V2 HARD-51에서 48/51 해결, 시도당 0.38~0.64달러",
+            "why_now": "- 12-17 장시간 자율 에이전트 프레임워크에 이어 결과를 병렬 생성·교차 검증하는 도구 확산\n- 오늘 긱뉴스가 소개한 오케스트레이션 패턴 중 구현·검증 분리와 같은 계통",
+            "use_at_work": "- 엑셀 매크로 오류 수정 의뢰 시 서로 다른 수정안 2개와 별도 기준 사례를 작성하게 하여 두 안의 차이만 검토",
+            "lesson": "- 두 수정안이 기존 테스트를 모두 통과해도 요구사항에서 따로 도출한 테스트가 있어야 변별 가능",
+            "caution": "- 48/51은 프로젝트 자체 결과로 제3자 검증 미확인\n- 라이선스 미확인, 다중 모델 호출에 따른 할당량 소모와 오버헤드 발생\n- 외부 릴리스 파일을 직접 실행하므로 사전에 출처와 SHA256 점검 필요"
+          },
+          "sources": [
+            {"title": "chen9965/shift", "url": "https://github.com/chen9965/shift"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "try-separate-verifier",
+          "title": "AI 초안을 새 대화의 검증자에게 재검토 의뢰",
+          "summary": "작성한 보고서 초안을 새 대화에 붙여 요구사항 충족 여부를 점검시키고 같은 대화의 자체 검토와 지적 수를 비교",
+          "tags": [],
+          "detail": {
+            "what": "- 긱뉴스가 소개한 5개 패턴 중 구현자·검증자 분리 적용\n- 같은 대화 검토는 이전 출력의 영향을 받을 수 있어 새 대화에서 읽기 전용 검증자 실행\n- 순서: 요구사항 3줄 작성 → 새 대화에 요구사항과 초안 붙여넣기 → 충족·미충족 표 요청 → 자체 검토 결과와 비교",
+            "why_now": "- 12-19 서브에이전트 용어의 실무 적용\n- 모델이 다른 답변보다 자신의 답변을 선호하는 경향이 연구로 제시",
+            "use_at_work": "- 주간보고 초안 작성 후 요구사항 3줄(대상·분량·필수 항목)과 초안만 새 대화에 붙여 미충족 항목 표 요청",
+            "lesson": "- 작성과 검증을 대화 단위로 분리해야 검증 독립성 확보",
+            "caution": "- 변경이 작거나 테스트가 피드백을 제공하면 자체 검토로도 충분할 수 있음\n- 민감 문서를 새 대화에 붙일 시 사내 보안 지침 준수 필요"
+          },
+          "sources": [
+            {"title": "연구로 살펴본 코딩 에이전트 오케스트레이션 패턴 5가지와 실전 프롬프트", "url": "https://news.hada.io/topic?id=39396"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-best-of-n",
+          "title": "Best of N(여러 번 시도 후 최선 선택)",
+          "summary": "Best of N은 같은 과제를 여러 번 시도하여 테스트·평가 점수로 최고 결과를 고르는 방식으로, 한 모델의 해결률은 1회 15.9%에서 250회 56%로 상승",
+          "tags": ["기법"],
+          "detail": {
+            "what": "- 같은 과제를 에이전트 여러 개가 병렬로 풀고 자동 테스트나 평가 점수로 최종 결과를 선택하는 방식\n- 실제 GitHub 이슈에서 한 모델의 해결률이 1회 시도 15.9% → 250회 시도 56%",
+            "why_now": "- 오늘 소개한 Shift의 경쟁 패치·판정 구조와 같은 계통",
+            "use_at_work": "- 제안서 제목 작성 시 후보 5개를 병렬 생성하고 사전 합의한 채점 항목으로 점수를 매겨 최고안 선택",
+            "lesson": "- 시도 횟수 확대의 효과는 자동 검증 수단의 유무에 좌우",
+            "caution": "- 자동 검증 없이 다수결이나 채점 모델로 고르면 약 100회부터 개선이 거의 멈춤\n- 시도 횟수에 비례하여 비용·사용량 증가"
+          },
+          "sources": [
+            {"title": "연구로 살펴본 코딩 에이전트 오케스트레이션 패턴 5가지와 실전 프롬프트", "url": "https://news.hada.io/topic?id=39396"}
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
