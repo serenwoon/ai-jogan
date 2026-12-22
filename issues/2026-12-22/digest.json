@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-22",
+  "headline": "앤트로픽, 오퍼스·소네트 5.6을 단가 동결로 출시",
+  "lead": "앤트로픽은 오퍼스·소네트 5.6을 이전과 같은 토큰 단가로 출시하고, 오픈AI는 미공개 모델 GPT-에이다를 보이저 프로그램으로 선공개",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "opus-sonnet-5-6-launch",
+          "title": "앤트로픽, 오퍼스·소네트 5.6을 토큰 단가 동결로 출시",
+          "summary": "앤트로픽은 12월 21일 오퍼스·소네트 5.6을 이전 판과 같은 토큰 단가로 출시하여 외부 평가 지능지수 65점으로 1위 확보",
+          "tags": ["모델", "API"],
+          "detail": {
+            "what": "- 앤트로픽은 12월 21일 오퍼스 5.6과 소네트 5.6을 출시, 토큰 단가는 이전 판과 동일 유지\n- 오퍼스 5.6은 아티피셜 애널리시스 지능지수 65점으로 1위, 이전 판 55점 대비 10점 상승\n- 소네트 5.6은 문서 540쪽 시험에서 심어 둔 오류 94% 식별(소네트 5.5는 65%), 회사 발표 기준",
+            "why_now": "- 12-20 차기 오퍼스 사전학습 연구 차단 소식의 후속으로, 해당 제한에 대한 개발자 반발 속에 출시\n- 12월 21일 클로드 코드 v2.1.354 릴리스 노트에서 두 모델 ID 추가 확인",
+            "use_at_work": "- 계약서·보고서 검토 시 원본에 오류를 심은 사본으로 소네트 5.6의 식별 수를 사전 점검\n- 무료 요금제의 기본 모델이 소네트 5.6으로 교체(더 디코더 기준)",
+            "lesson": "- 토큰 단가가 아닌 과제당 비용으로 모델 비교 필요: 외부 평가에서 오퍼스 5.6은 Fable 5.2와 같은 성능을 과제당 비용 약 10%로 달성",
+            "caution": "- 성능 수치 다수는 회사 발표 기준, 외부 검증은 지능지수 등 일부 한정\n- 기본 오퍼스는 데이터 보존 요구(제로 보존 확인 조직 제외), 엔터프라이즈는 관리자 허용 전까지 비활성(클로드 코드 릴리스 노트 기준)"
+          },
+          "sources": [
+            {
+              "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 with improved computer use and spatial reasoning",
+              "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning"
+            },
+            {
+              "title": "Claude Code v2.1.354",
+              "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "openai-voyager-gpt-ada",
+          "title": "오픈AI, 차세대 모델 선공개 프로그램 보이저 개시",
+          "summary": "오픈AI는 미공개 모델 GPT-에이다를 기업·연구기관에 먼저 제공하는 보이저 개시, 64비트 CPU 설계 통과작 처리량은 기준 코어 대비 5.0배",
+          "tags": ["모델", "베타"],
+          "detail": {
+            "what": "- 오픈AI는 12월 21일 기업·연구기관에 신규 역량을 사전 제공하는 보이저 프로그램을 개시, 첫 모델은 GPT-에이다\n- 64비트 RISC-V CPU 코어 설계 평가(최고 추론 설정)에서 설계 90%가 세 기준을 모두 충족\n- 통과 설계의 평균 추정 처리량은 기준 코어의 5.0배(GPT-6.3 아스트라 2.1배)",
+            "why_now": "- 12-12 공개된 GPT-6.3 아스트라의 후속 모델을 일반 공개 전 선별 파트너에 제공하는 단계\n- 칩 설계 평가 GDPx에서 GPT-에이다 37.1점, Claude Fable 5.2는 15.6점",
+            "use_at_work": "- 사내 AI 도입 보고서 작성 시 선공개 프로그램 신청 여부를 별도 검토 항목으로 추가하여 대상 업무와 검증 기준을 사전 정리",
+            "lesson": "- 최상위 모델이 일반 공개 전 일부 파트너에 먼저 제공되는 구조 확대, 공개 모델과 내부 모델 간 격차 존재 가능",
+            "caution": "- 모든 수치는 오픈AI 자체 평가(회사 발표 기준), 외부 재현 미확인\n- 일반 공개 시점·가격 미확인"
+          },
+          "sources": [
+            {
+              "title": "Introducing OpenAI Voyager",
+              "url": "https://openai.com/index/voyager"
+            }
+          ]
+        },
+        {
+          "id": "liquid-lfm3-dflash2",
+          "title": "리퀴드 AI, 노트북·폰 구동 LFM3의 생성 속도 최대 4.5배 향상",
+          "summary": "리퀴드 AI는 보조 초안 모델로 LFM3-1.7B 생성 속도를 애플 M5 맥스에서 초당 1,353토큰(3.4배), 갤럭시 S26 울트라에서 178토큰(4.5배)으로 향상",
+          "tags": ["기법", "오픈웨이트"],
+          "detail": {
+            "what": "- 리퀴드 AI는 12월 21일 LFM3-1.7B·LFM3-VL-2B용 초안 모델 DFlash2 2종을 허깅페이스에 공개\n- 작은 초안 모델이 다음 토큰 15개를 한 번에 추측하고 본 모델이 일괄 검증하는 방식, 출력은 본 모델 단독과 동일\n- 애플 M5 맥스 초당 1,353토큰(기존 400), 갤럭시 S26 울트라 초당 178토큰(기존 40)",
+            "why_now": "- 12-09 로컬 모델 분담 활용 소개의 후속으로, 기기 내 구동 속도를 개선하는 단계",
+            "use_at_work": "- 사내 문서를 외부로 전송할 수 없는 환경에서 기기 내 모델 도입 검토 시 응답 속도 비교 기준으로 활용",
+            "lesson": "- 모델 교체 없이 보조 모델 추가만으로 속도 향상, 출력 동일 보장이 핵심 조건",
+            "caution": "- 속도는 회사 자체 엔진 측정값, 4비트 모델과 최신 칩(M5·A19 이상 등) 한정\n- 저사양 칩(M4 등)은 별도 DSpark 초안 모델 제공\n- 설치 명령 실행이 필요하여 비개발자 직접 적용 곤란"
+          },
+          "sources": [
+            {
+              "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+              "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-claude-constitution-v2",
+          "title": "앤트로픽, 클로드 헌법 개정판 v2 공개",
+          "summary": "앤트로픽은 12월 21일 클로드 헌법 v2를 CC0 라이선스로 공개하여 다중 에이전트 협업 규범을 신설",
+          "tags": [],
+          "sources": [
+            {
+              "title": "Updating Claude’s constitution",
+              "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+            }
+          ]
+        },
+        {
+          "id": "brief-skills-sh-malicious-skills",
+          "title": "JFrog, 스킬 디렉터리 skills.sh의 악성 스킬 약 9,100건 적발",
+          "summary": "JFrog는 12월 21일 윈도 정보 탈취 악성코드를 설치하는 스킬 약 9,100건과 인기 순위 조작 정황 공개",
+          "tags": [],
+          "sources": [
+            {
+              "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+              "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer"
+            }
+          ]
+        },
+        {
+          "id": "brief-gpt-62-cyber",
+          "title": "오픈AI, 보안 특화 GPT-6.2 사이버 출시",
+          "summary": "AI타임스 보도(제목 기준)에 따르면 오픈AI가 보안 특화 모델 GPT-6.2 사이버를 출시, 구글·앤트로픽보다 선행",
+          "tags": [],
+          "sources": [
+            {
+              "title": "오픈AI, 보안 특화 'GPT-6.2 사이버' 출시...구글·앤트로픽 앞서",
+              "url": "https://www.aitimes.com/news/articleView.html?idxno=218734"
+            }
+          ]
+        },
+        {
+          "id": "brief-agent-security-adoption-2pct",
+          "title": "국내 AI 에이전트 전용 보안 도입률 2%, 대규모 장애 우려",
+          "summary": "전자신문은 AI 에이전트 전용 보안 도입률이 2%에 그쳐 대규모 장애 우려가 제기됐다고 보도(제목 기준)",
+          "tags": [],
+          "sources": [
+            {
+              "title": "“AI 에이전트 전용 보안 도입률 2%…대규모 장애 우려”",
+              "url": "https://www.etnews.com/20261222000209"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [],
+      "empty_note": "오늘은 새 사례 없음"
+    },
+    "github": {
+      "items": [
+        {
+          "id": "geminidock-mcp-delegation",
+          "title": "맥용 제미나이 앱을 백그라운드 서브에이전트로 연결하는 MCP 도구",
+          "summary": "geminidock은 맥용 제미나이 앱을 창 없이 호출하는 오픈소스로, 테스트 작성·문서 보완 과제를 위임하고 결과를 파일로 회수",
+          "tags": ["MIT", "MCP 서버"],
+          "detail": {
+            "what": "- 맥의 제미나이 앱(작업 모드)을 접근성 API로 조작하여 코드·테스트·문서 과제를 백그라운드로 위임\n- 클로드 코드·코덱스·커서에서 MCP 도구 3종(dispatch, followup, status)으로 호출, 결과는 result.md로 회수\n- 애플 실리콘·macOS 15 이상 한정, 윈도 미지원(별 957개)",
+            "why_now": "- 12-19 서브에이전트 용어 소개 이후, 서로 다른 회사의 에이전트에 일을 나누는 도구가 등장하는 흐름",
+            "use_at_work": "- 자료 조사 시 주력 에이전트의 사용량 절감을 위해 폴더 단위 읽기·정리 과제를 제미나이 앱에 분담",
+            "lesson": "- 분담 기준표 제시: 단일 파일 수정·테스트·문서는 위임, 대규모 구조 변경·인증 명령은 주력 에이전트 유지",
+            "caution": "- 접근성 권한 부여 필요, 개인 계정 정상 한도 내 사용 조건 명시\n- 실행 확인 카드를 자동 클릭하는 구조로 보안 점검 필요\n- 설치 스크립트 실행 전 코드 검토 필요"
+          },
+          "sources": [
+            {
+              "title": "hejingzhouai/geminidock",
+              "url": "https://github.com/hejingzhouai/geminidock"
+            }
+          ]
+        },
+        {
+          "id": "pretrain-index-knowledge-base",
+          "title": "사전학습 기법 354건을 출처와 함께 정리한 에이전트용 지식 저장소",
+          "summary": "pretrain-index는 사전학습 기법 명세 354건과 연결 1,450건을 마크다운·MCP 서버로 제공하며 근거를 T1~T5 등급으로 구분",
+          "tags": ["CC0", "MCP 서버"],
+          "detail": {
+            "what": "- 사전학습(모델을 처음 훈련하는 단계) 기법 명세 354건, 기법 간 연결 1,450건, 1차 출처 1,104건을 마크다운으로 정리\n- REST API와 MCP 서버(stdio·HTTP)를 제공하여 기법 검색과 조합 충돌 점검 가능\n- 근거를 T1(반복 검증 실험)부터 T5(미검증 가설)까지 5등급으로 구분",
+            "why_now": "- 12-20 앤트로픽의 사전학습 연구 차단 논란 속에서 공개 지식 정리 수요가 확대되는 흐름으로 추정",
+            "use_at_work": "- 보고서 작성 시 근거 등급 표기(확인·사례·가설)를 차용하여 주장별 신뢰도를 구분",
+            "lesson": "- 출처 필수·등급 표기를 스키마로 강제하는 방식, 사내 문서 품질 관리에 이식 가능",
+            "caution": "- AI 보조로 작성한 코퍼스로, 오류·구식 판단 가능성을 저장소가 직접 명시\n- 저장소 전체 라이선스는 미확인, CC0는 초기 코퍼스 기준"
+          },
+          "sources": [
+            {
+              "title": "Sudhendra/pretrain-index",
+              "url": "https://github.com/Sudhendra/pretrain-index"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "try-planted-errors-check",
+          "title": "문서 검토를 맡길 AI에 심어 둔 오류 5곳의 식별 수 점검",
+          "summary": "검토를 마친 문서 한 건에 오류 5곳을 심어 AI에 검토를 위임하고 식별 수를 대조(10분)",
+          "tags": [],
+          "detail": {
+            "what": "- 검토를 마친 문서 한 건에 숫자·날짜·고유명사 오류 5곳을 심은 사본 작성\n- AI에 사본 검토를 요청하고 지적 목록을 심은 목록과 대조",
+            "why_now": "- 소네트 5.6은 문서 540쪽 시험에서 심어 둔 오류 94% 식별(회사 발표 기준), 자기 문서에서의 재현 여부 점검 필요",
+            "use_at_work": "- 월간 보고서 제출 전 오류 5곳 사본으로 식별률을 측정하여 AI 검토 단계 도입 여부 판단",
+            "lesson": "- 식별 수 기록을 3회 누적하면 모델별 검토 신뢰도 비교 가능",
+            "caution": "- 심은 오류 외 오검출 건수도 함께 기록\n- 기밀 문서는 사내 허용 범위의 사본·요금제에서만 실행"
+          },
+          "sources": [
+            {
+              "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 with improved computer use and spatial reasoning",
+              "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-speculative-decoding",
+          "title": "투기적 디코딩(speculative decoding)",
+          "summary": "작은 초안 모델이 다음 토큰을 먼저 추측하고 큰 모델이 일괄 검증하여, 출력은 동일하게 두고 생성 속도를 향상",
+          "tags": [],
+          "detail": {
+            "what": "- 작은 모델이 여러 토큰을 먼저 추측하고 큰 모델이 한 번에 검증하는 방식\n- 큰 모델과 일치하는 구간까지만 채택, 불일치 지점부터 재생성\n- 리퀴드 AI 사례: 초안 15토큰 동시 추측, 초당 400토큰 → 1,353토큰(애플 M5 맥스)",
+            "why_now": "- 노트북·폰에서 구동하는 소형 모델의 속도 개선 수단으로 적용 확대",
+            "use_at_work": "- 사내 로컬 모델 도입 검토 시 투기적 디코딩 지원 여부와 속도 비교를 점검 항목에 포함",
+            "lesson": "- 결과 동일 보장이 핵심으로, 품질 저하를 감수하는 경량화와 구분 필요",
+            "caution": "- 속도 향상 폭은 칩·모델·설정별 상이, 위 수치는 회사 측정 기준"
+          },
+          "sources": [
+            {
+              "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+              "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
