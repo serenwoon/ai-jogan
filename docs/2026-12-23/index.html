@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 조간 12/23(수) — 구글 딥마인드, 에이전트 행동 사전 감독 공개</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8432a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%EC%A1%B0%3C/text%3E%3C/svg%3E">
+<style>
+  body { margin: 0; background: #f2efe8; }
+  a:hover { opacity: .75; }
+</style></head>
+<body style="margin:0;padding:0;background:#f2efe8;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f2efe8" style="background:#f2efe8;">
+<tr><td align="center" style="padding:20px 10px 28px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fffdf8" style="max-width:600px;background:#fffdf8;text-align:left;">
+
+<tr><td style="padding:28px 24px 0;">
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;color:#8b8478;letter-spacing:0.5px;">2026년 12월 23일 수요일 · 3분 읽기</div>
+<div style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:34px;line-height:1.2;font-weight:700;color:#1f1d1a;letter-spacing:-1px;margin:6px 0 0;">AI 조간</div>
+<div style="border-top:3px double #1f1d1a;margin:14px 0 0;font-size:0;line-height:0;">&nbsp;</div>
+</td></tr>
+
+<tr><td style="padding:16px 24px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="border-left:3px solid #a8432a;padding:2px 0 2px 14px;">
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">오늘의 요지</div>
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.65;font-weight:600;color:#1f1d1a;margin:4px 0 0;">딥마인드는 실행 전 감독 에이전트로 공격 성공 4배 감소(회사 발표 기준), 앤트로픽은 오퍼스 5.6 데이터를 30일 보관</div>
+</td></tr>
+</table>
+</td></tr>
+
+<tr><td style="padding:20px 24px 4px;">
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">오늘의 한 줄</div>
+<a href="deepmind-security-oversight.html" style="text-decoration:none;"><img src="https://lh3.googleusercontent.com/ZhM8IQLqznSEvNgPz5cIS2Y8XdnM8v8VvXVpNyuyVQPm0uEnw4t1nJL6CN2Z2lkL4lRbnvCu7PaHQ789CKLIU87IINwXApI9c25vTQCgracm9nPIrw=w1200-h630-n-nu-rw" alt="구글 딥마인드, 에이전트 행동을 실행 전 점검하는 감독 에이전트 공개" width="552" style="display:block;width:100%;max-width:552px;height:auto;border:0;margin:12px 0 0;"></a><div style="margin:14px 0 0;"><a href="deepmind-security-oversight.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:23px;line-height:1.4;font-weight:700;color:#1f1d1a;text-decoration:none;letter-spacing:-0.5px;">구글 딥마인드, 에이전트 행동을 실행 전 점검하는 감독 에이전트 공개</a></div>
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;margin:10px 0 0;">딥마인드는 12월 22일 규칙 코드와 선별적 AI 판단을 결합한 감독 에이전트를 공개하여, AI 단독 감시 대비 공격 성공 4배 감소(회사 발표 기준)</div>
+<div style="margin:10px 0 0;"><a href="deepmind-security-oversight.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td></tr>
+
+<tr><td style="padding:28px 24px 0;">
+<div style="border-top:1px solid #e7e1d6;padding:16px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">기술·모델 동향</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;">
+<tr>
+<td valign="top" style="padding:0;">
+<a href="chatgpt-finance-astra.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">오픈AI, 금융 업무용 ChatGPT에 GPT-6.3 아스트라와 종목 선별 도구 적용</a>
+<div style="margin:6px 0 0;"><span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">도구</span> · <span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">평가</span></div><div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">오픈AI는 금융 전용 ChatGPT를 개편하여 내부 투자은행 과제 56건에서 50.9%를 기록, Claude Fable 5.2(46.8%) 대비 과제당 비용 약 70% 절감</div>
+<div style="margin:8px 0 0;"><a href="chatgpt-finance-astra.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td>
+<td valign="top" width="104" style="width:104px;padding:4px 0 0 14px;"><a href="chatgpt-finance-astra.html" style="text-decoration:none;"><img src="https://images.ctfassets.net/kftzwdyauwt9/7grEDs8TbEn0oohKk5BL6v/557f45a869cbd24edbaeea72e960d4c0/chatgpt-financial-services-updates-social.png?w=1600&amp;h=900&amp;fit=fill" alt="오픈AI, 금융 업무용 ChatGPT에 GPT-6.3 아스트라와 종목 선별 도구 적용" width="104" style="display:block;width:104px;height:auto;border:0;"></a></td></tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;">
+<tr>
+<td valign="top" style="padding:0;">
+<a href="cyberplayground-audit-benchmark.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">연구팀, 저장소 단위 보안 취약점 탐색 평가 CyberPlayground 공개</a>
+<div style="margin:6px 0 0;"><span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">논문</span> · <span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">평가</span></div><div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">연구팀은 합성 취약점 501건 평가를 공개, 최고 모델의 검증 재현율 61.7%, 대형 저장소 열람 비율 3.7%</div>
+<div style="margin:8px 0 0;"><a href="cyberplayground-audit-benchmark.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td>
+<td valign="top" width="104" style="width:104px;padding:4px 0 0 14px;"><a href="cyberplayground-audit-benchmark.html" style="text-decoration:none;"><img src="https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.18102/gradient.png" alt="연구팀, 저장소 단위 보안 취약점 탐색 평가 CyberPlayground 공개" width="104" style="display:block;width:104px;height:auto;border:0;"></a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:28px 24px 0;">
+<div style="border-top:1px solid #e7e1d6;padding:16px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">단신</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 0;">
+<tr>
+<td valign="top" width="14" style="width:14px;padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#a8432a;">·</td>
+<td valign="top" style="padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#3f3b35;"><a href="https://claude.com/changelog/claude-opus-5-6-data-retention" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;font-weight:700;color:#1f1d1a;text-decoration:none;">앤트로픽, 오퍼스 5.6을 30일 데이터 보관 조건으로 제공</a><br>앤트로픽은 오퍼스 5.6 셀프서비스 이용 데이터를 30일 보관 후 삭제하며 기업은 무보관(ZDR) 신청 가능</td>
+</tr>
+<tr>
+<td valign="top" width="14" style="width:14px;padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#a8432a;">·</td>
+<td valign="top" style="padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#3f3b35;"><a href="https://news.ycombinator.com/item?id=51016411" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;font-weight:700;color:#1f1d1a;text-decoration:none;">클라우드플레어, AI 책임 페이지에서 LLM 자체 미학습 문구 삭제</a><br>12월 8일 게시된 LLM 자체 미학습 문구가 12월 15일 보관본에서 삭제, 회사 해명 미확인</td>
+</tr>
+<tr>
+<td valign="top" width="14" style="width:14px;padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#a8432a;">·</td>
+<td valign="top" style="padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#3f3b35;"><a href="https://www.aitimes.com/news/articleView.html?idxno=218748" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;font-weight:700;color:#1f1d1a;text-decoration:none;">아마존, 외부 AI 비서에 상품 검색·추천 첫 허용</a><br>아마존은 12월 21일(현지) 개인용 AI 비서 인스팅트에 상품 검색·추천을 허용하되 결제는 자사 앱·웹으로 한정</td>
+</tr>
+<tr>
+<td valign="top" width="14" style="width:14px;padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#a8432a;">·</td>
+<td valign="top" style="padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#3f3b35;"><a href="https://mistral.ai/news/mistral-discovery" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;font-weight:700;color:#1f1d1a;text-decoration:none;">미스트랄, 과학 연구 전담팀 미스트랄 디스커버리 신설</a><br>미스트랄은 약 12명 규모의 과학 연구팀을 신설하고 CNRS·CERN 등과 협력, 성능 우위는 회사 발표 기준</td>
+</tr>
+</table>
+</td></tr>
+
+<tr><td style="padding:28px 24px 0;">
+<div style="border-top:1px solid #e7e1d6;padding:16px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">업무 자동화 사례</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;">
+<tr>
+<td valign="top" style="padding:0;">
+<a href="zuora-incident-triage-agent.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">주오라, 장애 경보 분류 에이전트를 공개 모델로 이전하고 재현율 향상</a>
+<div style="margin:6px 0 0;"><span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">AWS</span> · <span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">에이전트</span></div><div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">주오라는 장애 경보 분류 에이전트를 운영 기록으로 개선하여 P2 장애 재현율을 운영 환경 평가 기준 45.3%에서 93.3%로 향상</div>
+<div style="margin:8px 0 0;"><a href="zuora-incident-triage-agent.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td>
+<td valign="top" width="104" style="width:104px;padding:4px 0 0 14px;"><a href="zuora-incident-triage-agent.html" style="text-decoration:none;"><img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/21/ML-22462-featured-image-1121x630.png" alt="주오라, 장애 경보 분류 에이전트를 공개 모델로 이전하고 재현율 향상" width="104" style="display:block;width:104px;height:auto;border:0;"></a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:28px 24px 0;">
+<div style="border-top:1px solid #e7e1d6;padding:16px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">깃허브·스킬 픽</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;">
+<tr>
+<td valign="top" style="padding:0;">
+<a href="deskdive-desktop-agent.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">모델을 골라 PC 화면을 조작하는 리눅스·맥·윈도용 오픈소스 에이전트</a>
+<div style="margin:6px 0 0;"><span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">MIT OR Apache-2.0</span> · <span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">MCP 서버</span></div><div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">DeskDive는 10~14MB 단일 실행 파일로 화면 관찰·조작을 지원하며, 물리 입력 시 즉시 정지하고 위험 행동은 로컬 확인 후 실행</div>
+<div style="margin:8px 0 0;"><a href="deskdive-desktop-agent.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td>
+<td valign="top" width="104" style="width:104px;padding:4px 0 0 14px;"><a href="deskdive-desktop-agent.html" style="text-decoration:none;"><img src="https://repository-images.githubusercontent.com/1497571407/1ad4db74-9852-45a5-86de-d559464eee0a" alt="모델을 골라 PC 화면을 조작하는 리눅스·맥·윈도용 오픈소스 에이전트" width="104" style="display:block;width:104px;height:auto;border:0;"></a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:28px 24px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5efe3" style="background:#f5efe3;">
+<tr><td style="padding:18px 18px 16px;">
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">10분 따라 하기</div>
+<div style="margin:8px 0 0;"><a href="try-repeat-review-three-times.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">같은 문서 검토를 AI에 3회 반복 의뢰하여 지적 사항 합집합 확인</a></div>
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">새 대화에서 같은 검토를 3회 요청하여 합친 지적 건수를 1회분과 비교, 연구는 취약점 42~47% 추가 확인</div>
+<div style="margin:8px 0 0;"><a href="try-repeat-review-three-times.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td></tr>
+</table>
+</td></tr>
+
+<tr><td style="padding:28px 24px 0;">
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">1분 용어</div>
+<div style="margin:8px 0 0;"><a href="term-prompt-injection.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:19px;line-height:1.4;font-weight:700;color:#1f1d1a;text-decoration:none;">프롬프트 인젝션(prompt injection)</a></div>
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">프롬프트 인젝션은 웹 페이지·문서에 숨긴 지시로 에이전트가 권한을 오용하여 정보를 유출하거나 코드를 실행하도록 유도하는 공격</div>
+<div style="margin:8px 0 0;"><a href="term-prompt-injection.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td></tr>
+
+
+<tr><td style="padding:32px 24px 26px;">
+<div style="border-top:1px solid #e7e1d6;padding:14px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;line-height:1.7;color:#8b8478;">
+<a href="../index.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#1f1d1a;text-decoration:none;">지난 호 모두 보기 →</a><br>
+기사 고르기와 요약은 Claude가 했습니다. 숫자는 원문에서 한 번 더 확인하세요.
+</div>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>
