@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-24",
+  "headline": "앤트로픽 클로드 5.6, JSON 출력 보장 철회 보도",
+  "lead": "클로드 5.6의 JSON 출력 보장 철회 보도, 최대 147개 에이전트가 스스로 조직하여 3시간 만에 풀이기를 구축한 연구 공개",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "claude-56-structured-output",
+          "title": "앤트로픽, 클로드 5.6에서 JSON 출력 보장 철회 보도",
+          "summary": "매체 보도 기준 앤트로픽은 5.5 이후 모델에서 JSON 스키마 준수를 미보장하고, 실패한 응답도 과금",
+          "tags": ["API", "과금"],
+          "detail": {
+            "what": "- 매체 보도 기준 앤트로픽은 구조화 출력(정해진 형식으로 답하는 기능) 문서를 수정하여 클로드 5.5 이후 모델의 출력이 스키마와 불일치할 가능성을 경고\n- 실패 시 API는 요청 성공으로 표시하고 응답 안에 schema_enforcement_failed 표지를 삽입\n- 실패 응답도 과금, 출력 상한(max_tokens)을 약 2배로 확대하도록 권고",
+            "why_now": "- 12-22 오퍼스·소네트 5.6 출시(토큰 단가 동결)의 후속 이슈\n- 클로드 5.5, 파블 5.2, 미소스 프리뷰는 영향 제외, 별칭·기본값으로는 신규 모델에 자동 전환되지 않음(명시적 선택 시에만 전환)",
+            "use_at_work": "- 요약·분류 결과를 표나 양식에 자동 입력하는 업무 흐름 운용 시 5.6 전환 전에 출력 형식 오류 점검 단계를 추가\n- 사내 자동화 담당자에게 사용 중인 모델 버전의 고정 여부 확인 요청",
+            "lesson": "- 모델 판올림은 성능뿐 아니라 출력 형식 보장과 과금 조건의 변경을 동반할 수 있어 전환 전 확인 필요",
+            "caution": "- 기술 매체 보도에 근거하며 앤트로픽 원문 문서의 직접 확인은 미확인\n- 플랫폼별 동작 차이 보도(베드록은 요청 거부, OpenAI 호환 설정은 길이 한도 도달로 오표시)"
+          },
+          "sources": [
+            {
+              "title": "Anthropic announces Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+              "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "smat-self-managing-agent-teams",
+          "title": "MS 연구팀, 스스로 조직하는 에이전트 팀 SMAT 제안",
+          "summary": "연구팀은 팀원 전원에게 조직 권한을 부여한 SMAT로 ProgramBench에서 32개 에이전트 팀을 8.9점 상회, 비용은 43% 절감",
+          "tags": ["논문", "기법"],
+          "detail": {
+            "what": "- 연구팀은 역할·인원을 사전에 고정하거나 지휘자 1개가 정하는 기존 방식 대신, 팀원 전원이 합류·중단·재개·퇴장과 공유 메모 수정을 결정하는 SMAT를 제안\n- ProgramBench 기준 32개 에이전트 팀 대비 8.9점 우위, 비용 43% 절감\n- 최대 147개 활성 에이전트로 3시간 만에 SMT 풀이기(논리식 만족 여부를 판정하는 프로그램)를 구축하여 SMT-COMP 2026 5개 트랙 우승작 상회(연구팀 자체 평가)",
+            "why_now": "- 12-21 코젠틱 다중 에이전트 연구, 12-17 장시간 자율 에이전트 팀 프레임워크 픽과 같은 줄기\n- 이전은 설계자·지휘자가 조직을 결정, 이번은 팀원이 조직을 수시로 변경",
+            "use_at_work": "- 대규모 자료 조사·정리 위임 시 역할 분담표를 고정하지 않고, 중간 점검 시점별로 담당 재배정을 허용하는 방식 검토\n- 공유 메모 파일을 두고 낡은 항목의 수정·삭제 권한자를 명시",
+            "lesson": "- 에이전트 수 확대보다 조직 방식과 공유 메모 관리가 성과를 좌우한다는 가설 제시",
+            "caution": "- 결과는 연구팀 자체 평가 기준이며 독립 재현 미확인\n- 모든 팀원이 공유 메모를 삭제할 수 있어 책임 소재가 불분명하다는 지적 존재(커뮤니티 댓글)"
+          },
+          "sources": [
+            {
+              "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+              "url": "https://huggingface.co/papers/2612.34628"
+            }
+          ]
+        },
+        {
+          "id": "workx-hybrid-desktop-agent",
+          "title": "WorkX, 로컬·클라우드 혼합 추론으로 클라우드 토큰 42.61% 절감",
+          "summary": "연구팀은 턴별로 모델을 선택하는 데스크톱 에이전트 WorkX로 클라우드 토큰 42.61%·예상 요금 38.05%를 절감, 종합 점수는 95.53 → 86.44",
+          "tags": ["논문", "기법"],
+          "detail": {
+            "what": "- 연구팀은 매 턴 추론 난이도와 예상 도구 사용에 따라 PC 내부 모델과 클라우드 모델 중 하나를 고르는 데스크톱 에이전트 WorkX를 제안\n- 시뮬레이션 대화 9건 비교: 클라우드 토큰 42.61% 감소, 예상 API 요금 38.05% 감소, 종합 점수 95.53 → 86.44\n- 기기 내 디코딩 속도: LFM3-1.7B 2.83배, MiniCPM-V-4.7-35B-A3B 3.40배(BF16 기준 대비)",
+            "why_now": "- 12-22 리퀴드 AI의 LFM3 속도 향상 소식과 같은 온디바이스 흐름\n- 클라우드 전용 대비 비용·개인정보 노출을 낮추는 대신 점수 일부를 양보하는 절충안",
+            "use_at_work": "- 민감 문서 요약 시 로컬 모델로 1차 처리하고 복잡한 판단만 클라우드로 보내는 이중 운용 방식 검토\n- 도입 검토 시 허용 가능한 점수 하락 범위를 사내 업무 샘플로 사전 측정",
+            "lesson": "- 비용·개인정보 절감은 품질 하락과 교환 관계, 허용 하락폭의 사전 정의 필요",
+            "caution": "- 시뮬레이션 대화 9건 기준이라 실제 업무 일반화는 미확인\n- 종합 점수의 산식 등 상세는 확인한 본문 범위에서 미확인"
+          },
+          "sources": [
+            {
+              "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+              "url": "https://huggingface.co/papers/2612.36899"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-skhynix-ai-fund",
+          "title": "SK하이닉스, 내년 AI·반도체 펀드에 최대 100억달러 출자 결정",
+          "summary": "SK하이닉스는 12월 23일 이사회에서 2027년 1~12월 최대 100억달러(약 13조4000억원) 출자를 결정, 운용사는 협의 중",
+          "tags": [],
+          "sources": [
+            {
+              "title": "SK하이닉스, 내년 AI·반도체 펀드에 13조 쏜다…미국 HYAICO와 별개",
+              "url": "https://www.aitimes.com/news/articleView.html?idxno=218826"
+            }
+          ]
+        },
+        {
+          "id": "brief-zenon-kosdaq",
+          "title": "제논, 코스닥 상장 첫날 공모가 대비 약 145% 상승",
+          "summary": "기업용 AX 플랫폼 제노스를 공급하는 제논은 12월 24일 공모가 8000원으로 상장, 오전 11시 기준 1만9590원 거래",
+          "tags": [],
+          "sources": [
+            {
+              "title": "제논, 24일 코스닥 상장...\"실적과 수익으로 AI 경쟁력 입증할 것\"",
+              "url": "https://www.aitimes.com/news/articleView.html?idxno=218825"
+            }
+          ]
+        },
+        {
+          "id": "brief-altman-federal-agency",
+          "title": "올트먼, AI 안전 전담 연방 기관 신설 제안",
+          "summary": "샘 올트먼 오픈AI CEO는 최상위 연구소만 대상으로 능력 한도와 안전 근거 요건을 부과하는 연방 기관 신설을 X에서 제안",
+          "tags": [],
+          "sources": [
+            {
+              "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+              "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government"
+            }
+          ]
+        },
+        {
+          "id": "brief-openai-gpt-ada-animation",
+          "title": "오픈AI, 보이저 참여 모델 GPT-에이다의 애니메이션 제작 시연",
+          "summary": "오픈AI는 3D 도구를 다루는 GPT-에이다로 요소별 편집이 가능한 애니메이션 제작 사례를 공개",
+          "tags": [],
+          "sources": [
+            {
+              "title": "Animating worlds",
+              "url": "https://openai.com/index/animating-worlds"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [
+        {
+          "id": "github-qubot-learning-loops",
+          "title": "깃허브, 사내 분석 에이전트에 야간·주간 자동 학습 루프 적용",
+          "summary": "깃허브는 사람이 쓴 질의 이력을 야간에 정리하는 자동화를 적용하여 어려운 질문의 정확도를 약 20%포인트 향상",
+          "tags": ["데이터 분석", "자동 학습"],
+          "detail": {
+            "what": "- 깃허브는 사내 데이터 분석 에이전트 큐봇(Qubot)에 요청 사이에 돌아가는 학습 자동화 2종을 적용\n- 야간: 사람이 쓴 질의 이력에서 반복 패턴을 걸러 의도별로 검색 가능한 질의 라이브러리 구축, 어려운 질문 정확도 약 20%포인트 상승(응답 시간 증가 미미)\n- 주간: 세션 기록에서 반복 오류·사용자 정정을 식별하여 풀 리퀘스트(코드 변경 제안)로 개선안 제출",
+            "why_now": "- 12-23 주오라 장애 경보 에이전트 사례처럼 운영 기록을 에이전트 개선에 활용하는 흐름\n- 사람이 기록을 읽고 수정하던 방식에서, 증거가 충분히 쌓인 시점에만 자동 실행하는 방식으로 이동",
+            "use_at_work": "- 월간 보고서 질의 요청 시 과거 승인된 질의·문서 사례를 검색하도록 사례 모음 구축\n- 담당자 문의 기록을 주 1회 검토하여 반복 질문 항목을 안내 문서에 반영",
+            "lesson": "- 학습 결과물은 실행 가능·일반화 가능·비자명 3원칙으로 거르고, 기준 미달 항목은 잡음으로 제외",
+            "caution": "- 약 20%포인트 개선은 깃허브 자체 오프라인 평가 기준\n- 개선안 승인 절차의 상세는 확인한 본문 범위에서 미확인, 타사 재현 여부도 미확인"
+          },
+          "sources": [
+            {
+              "title": "What if your data analytics agent can learn in between requests?",
+              "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "github": {
+      "items": [
+        {
+          "id": "explainer-video-skill",
+          "title": "프롬프트 하나로 유튜브 스타일 설명 영상을 구축하는 스킬",
+          "summary": "doorlessai/explainer-video는 3D·캔버스 템플릿 132종으로 1080p MP4를 로컬 렌더링, 영상 생성 API 비용 0원 표방",
+          "tags": ["스킬", "라이선스 미확인"],
+          "detail": {
+            "what": "- 에이전트용 스킬 explainer-video는 Three.js·WebGL·Canvas 기반 템플릿 132종(유튜브 채널 스타일 100종 이상 포함)을 제공\n- 프롬프트 1건으로 해설·자막·효과음을 포함한 1080p MP4를 로컬에서 렌더링\n- 클로드 코드, 코덱스, 구글 안티그래비티 및 커서에서 npx skills add 명령으로 설치",
+            "why_now": "- 별 5,855개(하루 418개 증가)로 급상승 중\n- 영상 생성 모델 대신 코드로 장면을 구성하는 방식이 확산, 글자·숫자 왜곡 방지가 저장소 측 근거",
+            "use_at_work": "- 사내 교육용 20초 안내 영상 제작 시 프롬프트 1건으로 시범 제작\n- 분기 실적 발표 자료 작성 시 핵심 수치를 시각 해설 영상 초안으로 변환 의뢰",
+            "lesson": "- 수치·글자가 중요한 영상은 생성 모델보다 코드 기반 렌더링이 안정적이라는 저장소 주장을 소규모 시범으로 검증 필요",
+            "caution": "- 라이선스는 확인한 본문 범위에서 미확인\n- 설치 시 외부 스크립트를 실행하므로 코드 점검 필요, 문서에 후원사 광고 포함\n- 유튜브 채널 스타일 모방에 따른 저작권·상표 이슈 점검 필요"
+          },
+          "sources": [
+            {
+              "title": "doorlessai/explainer-video",
+              "url": "https://github.com/doorlessai/explainer-video"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "ai-standing-instructions-three-lines",
+          "title": "AI 상시 지침 3줄을 작성하여 문서 초안에 적용",
+          "summary": "영국 심판소 지침 사례를 참고하여 근거 조작 금지·출처 표기·미확인 표시 3줄을 AI에 부여하고 지침 유무별 초안 비교",
+          "tags": [],
+          "detail": {
+            "what": "- 영국 고용심판소 소장은 AI 작성 신청서의 존재하지 않는 근거 인용, 법 오기, 문서 오설명을 지적하고 18쪽 지침과 예시 프롬프트·상시 지침 문서를 공개\n- 10분 실습: 상시 지침 3줄 작성 (1) 근거 없는 인용 금지, (2) 출처 문서 표기, (3) 불확실한 항목에 미확인 표시",
+            "why_now": "- 12-22 심어 둔 오류 식별 점검, 12-12 검색어 기록 점검에 이은 AI 결과 검증 실습\n- 이번은 사후 점검 대신 사전 지침으로 오류를 줄이는 단계",
+            "use_at_work": "- 보고서 초안 의뢰 시 상시 지침 3줄을 대화 첫머리에 붙여 입력\n- 같은 자료로 지침 유무별 2회 의뢰하여 근거 없는 인용·미확인 표시 건수를 대조",
+            "lesson": "- 검토 가능한 분량을 넘는 AI 산출물이 문제의 핵심, 입력 측 지침은 일부 완화책이며 최종 검토는 사람 몫",
+            "caution": "- 지침 3줄은 예시 초안이며 영국 문서의 실제 문구는 미확인\n- 지침만으로 허위 인용 제거는 불가, 최종 사실 확인은 사람이 수행"
+          },
+          "sources": [
+            {
+              "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+              "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-on-device-inference",
+          "title": "온디바이스(on-device) 추론",
+          "summary": "온디바이스 추론은 클라우드 서버 대신 사용자 PC·폰 안에서 AI 모델을 구동하는 방식, WorkX는 클라우드와 턴별로 병행",
+          "tags": [],
+          "detail": {
+            "what": "- 외부 서버가 아닌 내 기기 안에서 모델이 답을 계산하는 방식\n- 입력 자료가 기기 밖으로 나가지 않아 개인정보 노출 위험 감소, 대신 모델 크기·발열 등 기기 제약 존재",
+            "why_now": "- 12-22 노트북·폰 구동 LFM3 소식에 이어, 오늘 WorkX가 로컬·클라우드 병행 방식을 제안",
+            "use_at_work": "- 외부 전송 금지 문서의 요약 의뢰 시 로컬 모델, 공개 가능한 자료는 클라우드 모델로 구분하여 요청",
+            "lesson": "- 도입 판단 기준은 정확도와 함께 자료 반출 여부·비용·기기 사양",
+            "caution": "- 클라우드 단독 대비 혼합 방식 실험에서 종합 점수 하락 확인, 로컬 단독 품질은 미확인\n- 기기 사양별 속도 차이 미확인"
+          },
+          "sources": [
+            {
+              "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+              "url": "https://huggingface.co/papers/2612.36899"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
