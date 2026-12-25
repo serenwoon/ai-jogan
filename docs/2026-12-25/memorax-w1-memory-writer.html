@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연구팀, 에이전트 기억 작성 전용 모델 MemoraX W1 제안 — AI 조간 12/25(금)</title>
+<meta name="description" content="연구팀은 기억 작성 전용 모델로 기억 토큰을 52.1% 절감하나 오프라인 QA 평균 점수는 3.13점 하락">
+<meta property="og:type" content="article">
+<meta property="og:title" content="연구팀, 에이전트 기억 작성 전용 모델 MemoraX W1 제안">
+<meta property="og:description" content="연구팀은 기억 작성 전용 모델로 기억 토큰을 52.1% 절감하나 오프라인 QA 평균 점수는 3.13점 하락">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2026-12-25/memorax-w1-memory-writer.html">
+<meta property="og:image" content="https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.37536/gradient.png">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8432a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%EC%A1%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f2efe8; --paper: #fffdf8; --ink: #1f1d1a; --text: #3f3b35; --muted: #8b8478;
+    --rule: #e7e1d6; --accent: #a8432a; --tint: #f5efe3;
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang, Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --paper: #1d1c19; --ink: #f1ece3; --text: #d6d0c5; --muted: #958e82;
+            --rule: #34312c; --accent: #e07a5c; --tint: #27241f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.8; -webkit-text-size-adjust: 100%; }
+  a { color: inherit; }
+  .page { max-width: 680px; margin: 0 auto; background: var(--paper); min-height: 100vh; padding: 0 0 48px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 24px 14px; border-bottom: 3px double var(--ink); }
+  .brand { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+  .date { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .date:hover, .brand:hover { color: var(--accent); }
+  article { padding: 0 24px; }
+  .kicker { margin: 28px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); }
+  h1 { font-family: var(--serif); font-size: clamp(24px, 6vw, 32px); line-height: 1.35; font-weight: 700; color: var(--ink); letter-spacing: -0.8px; margin: 10px 0 0; text-wrap: balance; word-break: keep-all; }
+  .tags { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; line-height: 1.7; color: var(--muted); background: var(--bg); padding: 0 8px; }
+  .lead { font-size: 18px; line-height: 1.7; color: var(--ink); margin: 18px 0 0; word-break: keep-all; }
+  figure { margin: 24px -24px 0; }
+  figure img { display: block; width: 100%; height: auto; background: var(--tint); }
+  .body { margin: 26px 0 0; }
+  p { margin: 0; white-space: pre-line; word-break: keep-all; }
+  ul.pts { margin: 0; padding: 0 0 0 1.15em; word-break: keep-all; }
+  ul.pts li { margin: 0 0 6px; padding: 0 0 0 2px; }
+  ul.pts li::marker { color: var(--accent); }
+  h2 { font-family: var(--serif); font-size: 19px; color: var(--ink); margin: 34px 0 8px; letter-spacing: -0.3px; }
+  .work { margin: 34px 0 0; background: var(--tint); padding: 18px 20px; }
+  .work h2, .note h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson { margin: 34px 0 0; border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; }
+  .lesson h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson p, .lesson li { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .note { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .note h2 { color: var(--muted); }
+  .note p, .note li { font-size: 14px; color: var(--muted); }
+  .sources { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .sources h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--muted); margin: 0 0 6px; }
+  .sources ul { margin: 0; padding: 0; list-style: none; }
+  .sources li { padding: 6px 0; }
+  .sources a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .sources a:hover { text-decoration-color: var(--accent); }
+  .host { display: block; font-size: 12px; color: var(--muted); }
+  nav.more { margin: 40px 24px 0; border-top: 3px double var(--ink); padding: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  nav.more a { text-decoration: none; display: block; }
+  nav.more small { display: block; font-size: 12px; color: var(--muted); }
+  nav.more span { font-family: var(--serif); font-weight: 700; color: var(--ink); line-height: 1.5; }
+  nav.more a:hover span { color: var(--accent); }
+  nav.more .next { text-align: right; grid-column: 2; }
+  .foot { margin: 28px 24px 0; font-size: 13px; color: var(--muted); }
+  .foot a { color: var(--muted); }
+  @media (min-width: 700px) { .page { margin-top: 24px; min-height: 0; } figure { margin: 24px 0 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<a class="brand" href="index.html">AI 조간</a>
+<a class="date" href="index.html">2026년 12월 25일 금요일</a>
+</header>
+<article>
+<div class="kicker">기술·모델 동향</div>
+<h1>연구팀, 에이전트 기억 작성 전용 모델 MemoraX W1 제안</h1>
+<div class="tags"><span class="tag">모델</span><span class="tag">논문</span></div><p class="lead">연구팀은 기억 작성 전용 모델로 기억 토큰을 52.1% 절감하나 오프라인 QA 평균 점수는 3.13점 하락</p>
+<figure><img src="https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.37536/gradient.png" alt="연구팀, 에이전트 기억 작성 전용 모델 MemoraX W1 제안" loading="lazy" referrerpolicy="no-referrer"></figure>
+<div class="body">
+<ul class="pts"><li>MemoraX 팀은 12월 24일 Qwen3.5-9B 기반의 기억 작성 전용 모델군 MemoraX W1을 제안</li><li>지도학습 후 강화학습 2단계로 품질형(Quality Writer)과 효율형(Efficient Writer) 2종을 구성</li><li>효율형은 품질형 대비 저장 토큰 52.1% 감소, 평균 오프라인 QA 3.13점 하락</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>에이전트가 장시간 작업하며 무엇을 기억할지가 비용과 정확도를 좌우하는 단계로 이동</li><li>범용 모델에 프롬프트로 맡기던 기억 작성을 학습 대상으로 전환</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><p>장기 프로젝트 지침 정리 시 보관할 정보를 결정·제약·미결 사항 3종으로 구분하여 요약 기억 파일 작성</p></section>
+<section class="lesson"><h2>시사점</h2><p>기억은 많이 저장하는 일이 아니라 질문에 답할 항목만 남기는 일</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>8개 공개 벤치마크 최고점은 팀 발표 기준이며 비공개 벤치마크 포함</li><li>내용이 바뀐 정보의 처리 방식은 원문 미확인</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://huggingface.co/papers/2612.37536">Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents</a><span class="host">huggingface.co</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="websitebench-agent-rebuild.html"><small>← 앞 기사</small><span>연구팀, 웹사이트 복제 평가 WebsiteBench 공개, 최고 통과율 26.1%</span></a><a class="next" href="paywall-expert-skill.html"><small>다음 기사 →</small><span>구독 가격 실험의 적용·보류·철회를 판정하는 클로드 코드 스킬</span></a></nav>
+<div class="foot"><a href="index.html">12/25(금) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</div>
+</body>
+</html>
