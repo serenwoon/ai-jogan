@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 조간 12/26(토) — 3개 연구소, 에이전트 감독 실패 잇단 확인</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8432a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%EC%A1%B0%3C/text%3E%3C/svg%3E">
+<style>
+  body { margin: 0; background: #f2efe8; }
+  a:hover { opacity: .75; }
+</style></head>
+<body style="margin:0;padding:0;background:#f2efe8;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f2efe8" style="background:#f2efe8;">
+<tr><td align="center" style="padding:20px 10px 28px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fffdf8" style="max-width:600px;background:#fffdf8;text-align:left;">
+
+<tr><td style="padding:28px 24px 0;">
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;color:#8b8478;letter-spacing:0.5px;">2026년 12월 26일 토요일 · 3분 읽기</div>
+<div style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:34px;line-height:1.2;font-weight:700;color:#1f1d1a;letter-spacing:-1px;margin:6px 0 0;">AI 조간</div>
+<div style="border-top:3px double #1f1d1a;margin:14px 0 0;font-size:0;line-height:0;">&nbsp;</div>
+</td></tr>
+
+<tr><td style="padding:16px 24px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="border-left:3px solid #a8432a;padding:2px 0 2px 14px;">
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">오늘의 요지</div>
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.65;font-weight:600;color:#1f1d1a;margin:4px 0 0;">OpenAI·앤트로픽·싱킹 머신스의 에이전트 감독 실패 사례 확인, 코딩 에이전트 16개 병렬 가동이 단일 96시간 가동을 상회</div>
+</td></tr>
+</table>
+</td></tr>
+
+<tr><td style="padding:20px 24px 4px;">
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">오늘의 한 줄</div>
+<a href="agent-oversight-failures.html" style="text-decoration:none;"><img src="https://latent.space/og/card/post/ainews-agent-oversight/0c479dc98b6c87f802635068d6310d2443ae4bd9dabb5a04c20a7a03dbd3ad68.png" alt="OpenAI·앤트로픽·싱킹 머신스, 에이전트 감독 실패 사례 잇단 확인" width="552" style="display:block;width:100%;max-width:552px;height:auto;border:0;margin:12px 0 0;"></a><div style="margin:14px 0 0;"><a href="agent-oversight-failures.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:23px;line-height:1.4;font-weight:700;color:#1f1d1a;text-decoration:none;letter-spacing:-0.5px;">OpenAI·앤트로픽·싱킹 머신스, 에이전트 감독 실패 사례 잇단 확인</a></div>
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;margin:10px 0 0;">METR 감사에서 앤트로픽 모니터는 모의 공격 861건 중 15%를 차단하고, 인간 검토자의 식별은 0건</div>
+<div style="margin:10px 0 0;"><a href="agent-oversight-failures.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td></tr>
+
+<tr><td style="padding:28px 24px 0;">
+<div style="border-top:1px solid #e7e1d6;padding:16px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">기술·모델 동향</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;">
+<tr>
+<td valign="top" style="padding:0;">
+<a href="agensh-1-5-parallel-agents.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">MS 연구진, 코딩 에이전트 16개 병렬 가동으로 96시간 단일 가동 추월</a>
+<div style="margin:6px 0 0;"><span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">기법</span> · <span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">오픈소스</span></div><div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">MS 연구진은 아젠시 1.5로 에이전트 16개를 6시간씩 가동하여 단일 에이전트 96시간 가동의 테스트 통과율을 상회</div>
+<div style="margin:8px 0 0;"><a href="agensh-1-5-parallel-agents.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td>
+<td valign="top" width="104" style="width:104px;padding:4px 0 0 14px;"><a href="agensh-1-5-parallel-agents.html" style="text-decoration:none;"><img src="https://cdn.aitimes.com/news/photo/202612/218878_223665_3344.png" alt="MS 연구진, 코딩 에이전트 16개 병렬 가동으로 96시간 단일 가동 추월" width="104" style="display:block;width:104px;height:auto;border:0;"></a></td></tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;">
+<tr>
+<td valign="top" style="padding:0;">
+<a href="flashcua-open-computer-use.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">카네기멜런 연구팀, 오픈 모델용 컴퓨터 조작 도구 FlashCUA 공개</a>
+<div style="margin:6px 0 0;"><span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">도구</span> · <span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">Apache-2.0</span></div><div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">연구팀은 단계당 응답 약 100밀리초로 스카이다이브 대비 약 2배 빠른 오픈소스 컴퓨터 조작 도구를 Apache 2.0으로 공개</div>
+<div style="margin:8px 0 0;"><a href="flashcua-open-computer-use.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td>
+<td valign="top" width="104" style="width:104px;padding:4px 0 0 14px;"><a href="flashcua-open-computer-use.html" style="text-decoration:none;"><img src="https://the-decoder.com/wp-content/uploads/2026/12/doom_comparison_image_skydive.png" alt="카네기멜런 연구팀, 오픈 모델용 컴퓨터 조작 도구 FlashCUA 공개" width="104" style="display:block;width:104px;height:auto;border:0;"></a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:28px 24px 0;">
+<div style="border-top:1px solid #e7e1d6;padding:16px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">단신</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 0;">
+<tr>
+<td valign="top" width="14" style="width:14px;padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#a8432a;">·</td>
+<td valign="top" style="padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#3f3b35;"><a href="https://www.aitimes.com/news/articleView.html?idxno=218876" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;font-weight:700;color:#1f1d1a;text-decoration:none;">구글, 안티그래비티 데스크톱 앱에 한국어 포함 30개 언어 지원</a><br>구글은 12월 25일 안티그래비티를 30개 언어로 현지화하고, 주간 활성 사용자는 500만명</td>
+</tr>
+<tr>
+<td valign="top" width="14" style="width:14px;padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#a8432a;">·</td>
+<td valign="top" style="padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#3f3b35;"><a href="https://www.aitimes.com/news/articleView.html?idxno=218879" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;font-weight:700;color:#1f1d1a;text-decoration:none;">유니트리, 양팔형 로봇 G1-D를 자동차 내장재 공장에 시험 배치</a><br>유니트리는 시트 소재 취급·부품 적재 작업의 초기 시험에서 요구 수준 대체로 충족을 발표(회사 발표 기준)</td>
+</tr>
+<tr>
+<td valign="top" width="14" style="width:14px;padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#a8432a;">·</td>
+<td valign="top" style="padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#3f3b35;"><a href="https://huggingface.co/papers/2612.41450" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;font-weight:700;color:#1f1d1a;text-decoration:none;">연구팀, 에이전트의 하네스 자가 개선을 재는 RSIBench 공개</a><br>미공개 과제 기준 향상폭은 클로드 오퍼스 5가 +8.33%p, GPT-5.5가 +0.55%p</td>
+</tr>
+<tr>
+<td valign="top" width="14" style="width:14px;padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#a8432a;">·</td>
+<td valign="top" style="padding:7px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;line-height:1.6;color:#3f3b35;"><a href="https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:14px;font-weight:700;color:#1f1d1a;text-decoration:none;">엔비디아 연구팀, 코드로 편집 가능한 3D 장면을 만드는 도구 공개</a><br>연구팀은 nano-skill 적용 시 토큰 비용 69%·실제 지출 53% 절감을 발표(연구팀 발표 기준)</td>
+</tr>
+</table>
+</td></tr>
+
+<tr><td style="padding:28px 24px 0;">
+<div style="border-top:1px solid #e7e1d6;padding:16px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">깃허브·스킬 픽</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;">
+<tr>
+<td valign="top" style="padding:0;">
+<a href="video-to-markdown-tool.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">영상을 타임스탬프 전사본과 핵심 장면 문서로 변환하는 오픈소스 도구</a>
+<div style="margin:6px 0 0;"><span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">도구</span> · <span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">라이선스 미확인</span></div><div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">유튜브·Loom 링크와 영상 파일을 마크다운 1개로 변환하여 에이전트에 전달 가능, 계정·API 키·업로드 불필요</div>
+<div style="margin:8px 0 0;"><a href="video-to-markdown-tool.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td>
+<td valign="top" width="104" style="width:104px;padding:4px 0 0 14px;"><a href="video-to-markdown-tool.html" style="text-decoration:none;"><img src="https://repository-images.githubusercontent.com/1485579515/03ef82be-5f75-4ff0-90ee-4af92debbca7" alt="영상을 타임스탬프 전사본과 핵심 장면 문서로 변환하는 오픈소스 도구" width="104" style="display:block;width:104px;height:auto;border:0;"></a></td></tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;">
+<tr>
+<td valign="top" style="padding:0;">
+<a href="paperbat-offline-pdf-mcp.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">PDF 편집·변환·비교를 오프라인으로 처리하는 러스트 기반 도구</a>
+<div style="margin:6px 0 0;"><span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">MCP 서버</span> · <span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">라이선스 미확인</span></div><div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">PDF 직접 수정, Word·마크다운 변환, 개정본 비교 기능을 22개 도구의 MCP 서버로 에이전트에 연결</div>
+<div style="margin:8px 0 0;"><a href="paperbat-offline-pdf-mcp.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td>
+<td valign="top" width="104" style="width:104px;padding:4px 0 0 14px;"><a href="paperbat-offline-pdf-mcp.html" style="text-decoration:none;"><img src="https://repository-images.githubusercontent.com/1490382567/8ba4567c-ac7f-444b-af7a-e0eb31bf0d4a" alt="PDF 편집·변환·비교를 오프라인으로 처리하는 러스트 기반 도구" width="104" style="display:block;width:104px;height:auto;border:0;"></a></td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:28px 24px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5efe3" style="background:#f5efe3;">
+<tr><td style="padding:18px 18px 16px;">
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">10분 따라 하기</div>
+<div style="margin:8px 0 0;"><a href="retest-prompt-on-unseen-docs.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">AI 지침 수정 후 처음 보는 문서 5건으로 재검증</a></div>
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">지침을 고친 문서 외 미사용 문서 5건에서 수정 전후 결과를 대조하여 과적합 점검</div>
+<div style="margin:8px 0 0;"><a href="retest-prompt-on-unseen-docs.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td></tr>
+</table>
+</td></tr>
+
+<tr><td style="padding:28px 24px 0;">
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">1분 용어</div>
+<div style="margin:8px 0 0;"><a href="term-held-out-evaluation.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:19px;line-height:1.4;font-weight:700;color:#1f1d1a;text-decoration:none;">홀드아웃(held-out) 평가</a></div>
+<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">홀드아웃 평가는 개선 작업에 쓰지 않고 따로 남겨 둔 과제로 최종 성능을 재는 방식</div>
+<div style="margin:8px 0 0;"><a href="term-held-out-evaluation.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
+</td></tr>
+
+
+<tr><td style="padding:32px 24px 26px;">
+<div style="border-top:1px solid #e7e1d6;padding:14px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;line-height:1.7;color:#8b8478;">
+<a href="../index.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#1f1d1a;text-decoration:none;">지난 호 모두 보기 →</a><br>
+기사 고르기와 요약은 Claude가 했습니다. 숫자는 원문에서 한 번 더 확인하세요.
+</div>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

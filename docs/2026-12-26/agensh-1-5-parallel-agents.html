@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS 연구진, 코딩 에이전트 16개 병렬 가동으로 96시간 단일 가동 추월 — AI 조간 12/26(토)</title>
+<meta name="description" content="MS 연구진은 아젠시 1.5로 에이전트 16개를 6시간씩 가동하여 단일 에이전트 96시간 가동의 테스트 통과율을 상회">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MS 연구진, 코딩 에이전트 16개 병렬 가동으로 96시간 단일 가동 추월">
+<meta property="og:description" content="MS 연구진은 아젠시 1.5로 에이전트 16개를 6시간씩 가동하여 단일 에이전트 96시간 가동의 테스트 통과율을 상회">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2026-12-26/agensh-1-5-parallel-agents.html">
+<meta property="og:image" content="https://cdn.aitimes.com/news/photo/202612/218878_223665_3344.png">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8432a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%EC%A1%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f2efe8; --paper: #fffdf8; --ink: #1f1d1a; --text: #3f3b35; --muted: #8b8478;
+    --rule: #e7e1d6; --accent: #a8432a; --tint: #f5efe3;
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Malgun Gothic", sans-serif;
+    --serif: "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo, Batang, Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161513; --paper: #1d1c19; --ink: #f1ece3; --text: #d6d0c5; --muted: #958e82;
+            --rule: #34312c; --accent: #e07a5c; --tint: #27241f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.8; -webkit-text-size-adjust: 100%; }
+  a { color: inherit; }
+  .page { max-width: 680px; margin: 0 auto; background: var(--paper); min-height: 100vh; padding: 0 0 48px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 24px 14px; border-bottom: 3px double var(--ink); }
+  .brand { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.5px; }
+  .date { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .date:hover, .brand:hover { color: var(--accent); }
+  article { padding: 0 24px; }
+  .kicker { margin: 28px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); }
+  h1 { font-family: var(--serif); font-size: clamp(24px, 6vw, 32px); line-height: 1.35; font-weight: 700; color: var(--ink); letter-spacing: -0.8px; margin: 10px 0 0; text-wrap: balance; word-break: keep-all; }
+  .tags { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; line-height: 1.7; color: var(--muted); background: var(--bg); padding: 0 8px; }
+  .lead { font-size: 18px; line-height: 1.7; color: var(--ink); margin: 18px 0 0; word-break: keep-all; }
+  figure { margin: 24px -24px 0; }
+  figure img { display: block; width: 100%; height: auto; background: var(--tint); }
+  .body { margin: 26px 0 0; }
+  p { margin: 0; white-space: pre-line; word-break: keep-all; }
+  ul.pts { margin: 0; padding: 0 0 0 1.15em; word-break: keep-all; }
+  ul.pts li { margin: 0 0 6px; padding: 0 0 0 2px; }
+  ul.pts li::marker { color: var(--accent); }
+  h2 { font-family: var(--serif); font-size: 19px; color: var(--ink); margin: 34px 0 8px; letter-spacing: -0.3px; }
+  .work { margin: 34px 0 0; background: var(--tint); padding: 18px 20px; }
+  .work h2, .note h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson { margin: 34px 0 0; border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; }
+  .lesson h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--accent); margin: 0 0 6px; }
+  .lesson p, .lesson li { font-family: var(--serif); font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .note { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .note h2 { color: var(--muted); }
+  .note p, .note li { font-size: 14px; color: var(--muted); }
+  .sources { margin: 34px 0 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+  .sources h2 { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; color: var(--muted); margin: 0 0 6px; }
+  .sources ul { margin: 0; padding: 0; list-style: none; }
+  .sources li { padding: 6px 0; }
+  .sources a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .sources a:hover { text-decoration-color: var(--accent); }
+  .host { display: block; font-size: 12px; color: var(--muted); }
+  nav.more { margin: 40px 24px 0; border-top: 3px double var(--ink); padding: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  nav.more a { text-decoration: none; display: block; }
+  nav.more small { display: block; font-size: 12px; color: var(--muted); }
+  nav.more span { font-family: var(--serif); font-weight: 700; color: var(--ink); line-height: 1.5; }
+  nav.more a:hover span { color: var(--accent); }
+  nav.more .next { text-align: right; grid-column: 2; }
+  .foot { margin: 28px 24px 0; font-size: 13px; color: var(--muted); }
+  .foot a { color: var(--muted); }
+  @media (min-width: 700px) { .page { margin-top: 24px; min-height: 0; } figure { margin: 24px 0 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<a class="brand" href="index.html">AI 조간</a>
+<a class="date" href="index.html">2026년 12월 26일 토요일</a>
+</header>
+<article>
+<div class="kicker">기술·모델 동향</div>
+<h1>MS 연구진, 코딩 에이전트 16개 병렬 가동으로 96시간 단일 가동 추월</h1>
+<div class="tags"><span class="tag">기법</span><span class="tag">오픈소스</span></div><p class="lead">MS 연구진은 아젠시 1.5로 에이전트 16개를 6시간씩 가동하여 단일 에이전트 96시간 가동의 테스트 통과율을 상회</p>
+<figure><img src="https://cdn.aitimes.com/news/photo/202612/218878_223665_3344.png" alt="MS 연구진, 코딩 에이전트 16개 병렬 가동으로 96시간 단일 가동 추월" loading="lazy" referrerpolicy="no-referrer"></figure>
+<div class="body">
+<ul class="pts"><li>MS 연구진은 중앙 관리자 없이 여러 코딩 에이전트가 작업을 나누는 프레임워크 아젠시 1.5 공개(오픈소스)</li><li>에이전트가 담당 작업을 마치면 핵심 정보를 공유하고 세션을 종료 → 새 에이전트가 남은 작업을 이어받는 방식</li><li>오퍼스 5.5 기준 평균 통과율 75.7%(1.0판 75.0%), 과제당 비용 2542달러 → 2140달러(약 16% 감소)</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>이전 판은 에이전트가 끝까지 같은 세션을 유지하여 다른 미완료 작업을 놓치는 한계</li><li>12-17 장시간 자율 에이전트 팀 프레임워크 픽의 연장선</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><p>- 대형 문서 작업 시 한 AI에 장시간 맡기지 않고 장별 담당을 나누어 병렬 의뢰한 뒤 마지막에 통합 검토</p></section>
+<section class="lesson"><h2>시사점</h2><p>총 투입 시간이 같아도 작업 분담 방식에 따라 결과가 달라지므로, 위임 단위 설계가 성능 변수</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>제한된 벤치마크 실험이며 일부 과제에서는 단일 에이전트가 우세</li><li>GPT-6.1 솔은 통과율 43.9% → 53.1%이나 비용 408달러 → 670달러(약 64% 증가)</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://www.aitimes.com/news/articleView.html?idxno=218878">MS, 코딩 에이전트 16개로 96시간 작업 성능 6시간 만에 추월</a><span class="host">aitimes.com</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="agent-oversight-failures.html"><small>← 앞 기사</small><span>OpenAI·앤트로픽·싱킹 머신스, 에이전트 감독 실패 사례 잇단 확인</span></a><a class="next" href="flashcua-open-computer-use.html"><small>다음 기사 →</small><span>카네기멜런 연구팀, 오픈 모델용 컴퓨터 조작 도구 FlashCUA 공개</span></a></nav>
+<div class="foot"><a href="index.html">12/26(토) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</div>
+</body>
+</html>
