@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-28",
+  "headline": "제미나이, 암호 해독 악용 차단 장치 적용",
+  "lead": "구글은 제미나이에 암호 해독 악용 차단 장치를 적용 중이며, 머스크는 그록 4.8의 56.8점 내부 평가를 공개",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "gemini-cryptanalysis-safeguards",
+          "title": "구글, 제미나이에 암호 해독 악용 차단 장치 적용",
+          "summary": "구글 딥마인드는 12월 27일 제미나이 최신 모델(카본·네온)에 널리 쓰이는 암호 체계의 해독을 막는 차단 장치 적용을 개시하고 금지 사용 정책에도 명시",
+          "tags": ["정책", "보안"],
+          "detail": {
+            "what": "- 구글 딥마인드는 12월 27일 금지 사용 정책에 암호 보안 약화 목적의 모델 활용 금지를 명시\n- 최신 모델 카본·네온에 널리 쓰이는 암호 체계 해독, 암호의 근거가 되는 난이도 가정 약화 시도를 막는 차단 장치 적용 개시\n- 방어 목적의 양자내성암호 이식 코드 작성, 보안 점검, 교과서 수준의 암호 학습, 수학 증명 작성·검증은 유지",
+            "why_now": "- 12월 2일 미국 NSA·CISA·국가사이버국장실의 양자내성 암호 이전 가속 권고에 따른 후속 조치\n- 12-19 MS 양자내성 암호 전환 시한 단축 단신과 같은 흐름",
+            "use_at_work": "- 사내 AI 이용 지침 갱신 시 구글 금지 사용 정책 변경(12월 27일)을 반영하여 보안 부서와 함께 검토\n- 보안 점검 보고서 작성 시 암호 라이브러리 교체 검토 항목은 AI에 계속 의뢰 가능",
+            "lesson": "AI 회사의 금지 사용 정책이 기술 위험(암호 해독) 단위로 세분화되는 추세이므로, 업무용 AI 도입 시 정책 변경 공지 확인 필요",
+            "caution": "- 구글 발표 기준이며 차단 범위·정확도는 미검증\n- 구글은 정상 요청이 거절되는 오탐 가능성을 인정하고 개선 중이라고 설명"
+          },
+          "sources": [
+            {"title": "Dedicated cryptanalysis safeguards for Gemini", "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini"},
+            {"title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography", "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "grok-4-8-internal-benchmark",
+          "title": "머스크, 그록 4.8의 종합 지능 56.8점 내부 평가 공개",
+          "summary": "머스크 CEO는 12월 27일 그록 4.8의 종합 지능 지수 56.8점을 공개, 그록 4.7(34.4점) 대비 22.4점 상승(회사 측 추정치, 순위 26위→6위)",
+          "tags": ["모델", "평가"],
+          "detail": {
+            "what": "- 머스크 CEO는 12월 27일 X를 통해 아티피셜 애널리시스 종합 지능 지수 기준의 내부 벤치마크 결과 공개\n- 1조 8000억 매개변수 모델 그록 4.8은 56.8점으로 그록 4.7(34.4점) 대비 22.4점 상승, 순위 26위→6위\n- 클로드 오퍼스 5.6(65.2점), GPT-6.3 아스트라(61.5점), 제미나이 4 네온(59.4점)에는 미달하나 클로드 오퍼스 5.5(55.1점)는 상회",
+            "why_now": "- 그록 4.7은 9월 출시 후 상위 모델과의 격차 축소에 한계\n- 스페이스X는 인수한 코딩 도구 커서(그록 빌드)에서 그록 사용 비중이 8월 39%에서 11월 19%로 하락한 상태\n- 12-27 스페이스X 3.6조 매개변수 모델 학습 20일 단축 주장 단신의 후속",
+            "use_at_work": "- 업무용 AI 선정 보고서 작성 시 외부 평가 기관의 공식 발표 여부와 자체 공개 수치를 구분하여 표기\n- 신규 모델 도입 검토 시 자사 문서 5건으로 직접 시험한 결과를 별도 열로 병기",
+            "lesson": "출시 전 모델의 순위 수치는 회사 주장이므로 공식 평가 발표 후 재확인 필요",
+            "caution": "- 일부 평가가 미완료인 상태의 추정치이며 아티피셜 애널리시스의 공식 발표 아님\n- 추론 강도 설정 미공개\n- 출시 모델의 성능이 더 높을 수 있다는 머스크 CEO의 언급은 미확인"
+          },
+          "sources": [
+            {"title": "머스크, '그록 4.8' 성능 공개...종합 지능 순위 26위서 6위로 껑충", "url": "https://www.aitimes.com/news/articleView.html?idxno=218906"}
+          ]
+        },
+        {
+          "id": "tencent-hy41-flash-open-weights",
+          "title": "텐센트, 업무용 모델 Hy4.1 플래시의 가중치 공개",
+          "summary": "텐센트는 문서·스프레드시트 처리와 컴퓨터 제어를 강화한 Hy4.1 플래시의 가중치를 공개, OSWorld 2.1 성공률 74.9%로 전작 대비 6.8%포인트 향상(자체 평가)",
+          "tags": ["모델", "오픈웨이트"],
+          "detail": {
+            "what": "- 텐센트는 12월 21일 베타 개시한 업무 특화 모델 Hy4.1 플래시의 가중치(내려받아 쓰는 모델 파일) 공개\n- 전체 2200억·활성 약 120억 매개변수의 MoE(질문마다 일부 전문가 영역만 가동하는 구조), 이미지 입력과 100만 토큰 문맥 지원\n- 컴퓨터 제어 평가 OSWorld 2.1에서 작업 성공률 74.9%, 전작 Hy4 플래시 대비 6.8%포인트 향상\n- 4비트 양자화(용량을 줄인) 모델 동시 공개",
+            "why_now": "- 12-19 AWS의 GLM 5.4 제공, 12-20 큐웬 4 공개로 이어지는 중국계 오픈웨이트 업무용 모델 확산 흐름\n- 문서·프레젠테이션·스프레드시트·양식 작성·파일 관리를 겨냥한 사무 특화 모델이라는 점이 차이",
+            "use_at_work": "- 보안상 외부 전송이 곤란한 계약서 요약 작업 시 사내 서버 구동 가능 여부를 IT 부서와 검토\n- 양식 작성·파일 정리 자동화 시범 도입 시 사람 승인 단계를 포함",
+            "lesson": "업무용 오픈웨이트 모델은 문서·컴퓨터 제어 성능과 사내 구축 가능성이 함께 선정 기준",
+            "caution": "- 74.9%는 자체 평가 수치이며 제3자 검증 미확인\n- 사용 허가 조건(라이선스) 미확인\n- 사내 구축 시 필요한 장비 사양 미확인"
+          },
+          "sources": [
+            {"title": "[AI 모델 신작] 텐센트의 업무용 오픈 모델·이미지 레이어 분리 AI 등 6종", "url": "https://www.aitimes.com/news/articleView.html?idxno=218901"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-3dgameagentbench",
+          "title": "3DGameAgentBench, 최종 시험 통과 빌드 53건 중 25건이 이전 요구 미충족",
+          "summary": "연구팀은 요구사항이 바뀌는 게임 제작 평가에서 최종 요청 시험을 전부 통과한 53건 중 25건의 이전 요구 시험 실패를 확인",
+          "tags": ["평가"],
+          "sources": [
+            {"title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements", "url": "https://huggingface.co/papers/2612.41291"}
+          ]
+        },
+        {
+          "id": "brief-goodfire-cheating-probe",
+          "title": "굿파이어, 모델 부정행위 직전 신호의 해킹 시도 연계율 28.6% 보고",
+          "summary": "굿파이어는 Kimi K3 실험에서 내부 신호 탐지 시점 재실행의 28.6%가 해킹 시도로 이어졌다고 설명(대조군 1.1%)",
+          "tags": ["연구"],
+          "sources": [
+            {"title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO", "url": "https://latent.space/p/goodfire-2"}
+          ]
+        },
+        {
+          "id": "brief-epoch-nvidia-euv",
+          "title": "엔비디아 AI 칩, 세계 EUV 노광 용량의 6~9% 점유 추정",
+          "summary": "에포크 AI는 엔비디아 AI 칩의 EUV 반도체 노광 용량 점유율이 2023년 1%에서 6~9%로 증가했다고 추정",
+          "tags": ["반도체"],
+          "sources": [
+            {"title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023", "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"}
+          ]
+        },
+        {
+          "id": "brief-eu-europa-model",
+          "title": "EU 독자 모델 유로파, 수개월 내 초기 버전 공개 목표",
+          "summary": "도민 컨소시엄은 EU 24개 공식 언어를 지원하는 오픈소스 모델 유로파의 초기 버전을 수개월 내 공개 목표(FT 보도 기준)",
+          "tags": ["국내외 동향"],
+          "sources": [
+            {"title": "EU 독자 AI '유로파' 수개월 내 공개...미중 최첨단 모델 경쟁 도전", "url": "https://www.aitimes.com/news/articleView.html?idxno=218903"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [
+        {
+          "id": "gyeonggi-council-genai-training",
+          "title": "경기도의회, 간부 24명 대상 생성형 AI 의정 업무 실습 교육",
+          "summary": "경기도의회 사무처는 12월 22~23일 간부 24명이 챗GPT로 공개 회의록·조례를 분석하여 부서별 대응 과제 목록을 작성하는 교육 실시",
+          "tags": ["공공", "교육"],
+          "detail": {
+            "what": "- 경기도의회 의회사무처는 12월 22~23일 사무처장·의정국장·부서장 등 24명 대상 디지털 의정역량 강화 교육 실시\n- 챗GPT로 운영위원회 회의록·업무보고·소관 조례 등 공개 자료를 분석하여 내년도 부서별 업무 추진 방향 정리\n- 지방의회법 제정안, 소관 조례, 사무전결 규정을 비교·분석하여 근거 조문과 시행 예정 시기를 담은 대응 과제 목록 작성",
+            "why_now": "- 국회에서 논의 중인 지방의회법(지방의회 조직·운영 규정을 별도 법률로 분리) 제정 대비\n- 의회사무처는 내년에도 도의원·직원 대상 생성형 AI 교육 지속 예정",
+            "use_at_work": "- 법령 개정 대응 보고서 작성 시 개정안과 내부 규정을 함께 입력하여 조문 대조표 초안 요청\n- 초안 확정 전 수치·사실관계를 원문과 1건씩 대조",
+            "lesson": "AI에 맡기는 일은 공개 자료 분석·초안으로 한정하고, 결과 검증은 사람이 수행하는 구조",
+            "caution": "- 교육 과정 사례이며 상시 업무 자동화로의 전환은 미확인\n- AI 입력 허용 자료와 제한 자료를 구분하는 정보보안 수칙을 함께 교육했으며, 구체 기준은 미공개"
+          },
+          "sources": [
+            {"title": "경기도의회 간부 24명, 'AI 실습'…지방의회법 대응 과제 구체화", "url": "https://www.etnews.com/20261228000162"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "github": {
+      "items": [
+        {
+          "id": "pirate-context-protocol",
+          "title": "웹 링크 하나로 AI의 읽기·쓰기 권한을 부여하는 공개 프로토콜",
+          "summary": "PCP는 브라우저로 열 수 있는 HTTPS 링크마다 에이전트의 읽기·변경 범위를 소유자가 지정하고 언제든 회수하는 방식의 공개 프로토콜",
+          "tags": ["프로토콜", "라이선스 미확인"],
+          "detail": {
+            "what": "- Pirate Context Protocol(PCP)은 링크 첫 화면에 가능한 데이터와 작업을 표시하는 방식의 공개 규격\n- 소유자가 링크별 권한을 정하고 회수 가능, 서버는 호출마다 권한을 점검\n- 별도 등록 없는 60분 임시 작업공간으로 시험 가능(시험용 데이터만 사용 권고)",
+            "why_now": "- 12-22 사전학습 기법 저장소 등 에이전트용 도구 확산 흐름에서, 별도 플러그인 없이 웹 도구만으로 연결하는 대안 제시\n- MCP(AI 앱에 도구·데이터를 연결하는 표준)는 개발자용, PCP는 앱 소유자의 공유용으로 구분",
+            "use_at_work": "- 팀 공유 백로그 점검 시 읽기 전용 링크를 AI에 전달하여 지연 항목 요약 요청\n- 임시 작업공간에서 시험 데이터로 먼저 동작 확인",
+            "lesson": "에이전트 연결은 권한 범위를 링크 단위로 쪼개고 회수 수단을 확보하는 방식이 핵심",
+            "caution": "- 링크를 아는 사람 누구나 같은 권한 사용 가능\n- 쓰기에 GET 방식을 사용하여 링크 미리보기 시 첫 쓰기가 실행될 가능성(저장소 자체 명시)\n- 라이선스 미확인, 규격 0.5 버전으로 초기 단계"
+          },
+          "sources": [
+            {"title": "thom-heinrich/piratecontextprotocol", "url": "https://github.com/thom-heinrich/piratecontextprotocol"}
+          ]
+        },
+        {
+          "id": "pipden-mac-terminal",
+          "title": "재부팅 후에도 탭과 클로드 코드 대화를 복원하는 맥 터미널",
+          "summary": "pipden은 재부팅 후 창·탭·폴더와 클로드 코드 대화를 복원하고 탭별 작업 상태를 표시하는 MIT 라이선스 맥 터미널 앱",
+          "tags": ["MIT", "맥 앱"],
+          "detail": {
+            "what": "- pipden은 앱 종료·맥 재부팅 후 창·워크스페이스·탭·폴더 복원, 클로드 코드 탭은 대화까지 복원\n- 탭별로 작업 중·질문 중·휴식 중 상태를 표시하고 완료 시 알림\n- 클로드 코드의 세션 파일을 읽는 방식으로 훅·설정 불필요, 계정·통계 미수집",
+            "why_now": "- 12-25 클로드 코드 개발자의 업무 95% 클라우드 이관 단신과 같이, 여러 에이전트를 병행 운용하는 작업 방식 확산에 따른 도구",
+            "use_at_work": "- 보고서 초안·자료 조사 등 AI 작업을 탭 여러 개로 병행 시 완료 알림이 오는 탭부터 검토\n- 개인 PC 사용 시 재부팅 후에도 작업 맥락 유지",
+            "lesson": "에이전트 병행 운용에서는 상태 가시화와 작업 맥락 복원이 생산성 병목",
+            "caution": "- 애플 공증 미획득, 설치 명령이 내려받은 스크립트를 바로 실행하는 방식이므로 내용 사전 확인 필요\n- 캐릭터 그림은 CC BY-NC 라이선스(비상업)\n- 애플 실리콘 맥·macOS 15 이상 한정, 앱 종료 시 셸 프로그램은 종료"
+          },
+          "sources": [
+            {"title": "Show GN: pipden - 재부팅해도 탭과 Claude Code 대화가 돌아오는 맥 터미널", "url": "https://news.hada.io/topic?id=39836"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "try-requirement-recheck",
+          "title": "문서 수정 3회 후 초기 요구사항 5개의 유지 여부 점검",
+          "summary": "보고서 수정을 3회 의뢰한 뒤 초기 요구사항 5개의 현재 반영 여부를 인용문과 함께 표로 제출시켜 누락 항목 식별",
+          "tags": [],
+          "detail": {
+            "what": "- 1단계(2분): 보고서 초안 의뢰 시 요구사항 5개를 번호와 함께 기재\n- 2단계(4분): 분량 조정·어조 변경 등 수정 의뢰 3회 진행\n- 3단계(4분): 요구사항 1~5가 현재 본문에 남아 있는지 해당 문장 인용과 함께 표로 제출 요청 후 인용문을 원문과 대조",
+            "why_now": "- 3DGameAgentBench에서 최종 요청 시험 전부 통과 빌드 53건 중 25건이 이전 요구 시험 실패\n- 마지막 요청만 반영하고 앞선 요구를 놓치는 문제는 문서 작업에도 동일 적용 가능",
+            "use_at_work": "- 주간보고 수정 반복 시 최종 제출 전 초기 지시사항 5개를 표로 재점검\n- 누락 항목은 해당 번호만 지정하여 재수정 요청",
+            "lesson": "수정 횟수가 늘수록 앞선 요구가 빠지므로 제출 전 누적 요구사항 목록 대조 필요",
+            "caution": "- 게임 제작 평가 결과를 문서 작업에 옮긴 가정이며 문서 작업 수치는 미확인\n- AI가 제시한 인용문도 실제 본문과 일치하는지 사람이 직접 확인"
+          },
+          "sources": [
+            {"title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements", "url": "https://huggingface.co/papers/2612.41291"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-cryptanalysis",
+          "title": "암호 분석(cryptanalysis)",
+          "summary": "암호 체계의 약점을 찾아 해독하거나 안전성을 평가하는 연구 분야로, 구글은 이를 돕는 제미나이 활용을 제한",
+          "tags": [],
+          "detail": {
+            "what": "암호 분석은 암호가 얼마나 안전한지 공격 관점에서 검증하는 학문으로, 인터넷 통신·금융·소프트웨어 업데이트의 보안 기반 점검",
+            "why_now": "구글 딥마인드는 AI를 활용한 암호 분석이 널리 쓰이는 암호의 해독 위험을 빠르게 높이고 있다고 판단하여 12월 27일 차단 장치 적용 개시",
+            "use_at_work": "- 보안 점검 보고서 작성 시 암호 방식 현황표 정리를 AI에 의뢰\n- 암호 방식 교체 계획서 초안 작성 시 방어 목적임을 명시",
+            "lesson": "암호 분석은 방어와 공격에 모두 쓰이는 양면 기술이어서 AI 이용 정책에서 용도 구분이 쟁점",
+            "caution": "- 방어 목적 질문도 오탐으로 거절될 가능성을 구글이 인정\n- 구체적 차단 기준은 미공개"
+          },
+          "sources": [
+            {"title": "Dedicated cryptanalysis safeguards for Gemini", "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini"}
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
