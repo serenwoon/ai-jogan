@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-29",
+  "headline": "앤트로픽, 클로드 데스크톱 기기 점검 시험 종료",
+  "lead": "앤트로픽은 클로드 데스크톱의 기기 정보 수집 시험을 종료하고 데이터 삭제를 발표, 업무 에이전트는 사용자별 권한 통제로 이동",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "claude-desktop-device-test-removed",
+          "title": "앤트로픽, 클로드 데스크톱의 기기 점검 시험을 종료",
+          "summary": "앤트로픽은 12월 15~27일 일부 개인 계정에서 실시한 기기 점검 시험을 종료하고, 수집 정보 삭제와 코드 제거를 발표",
+          "tags": ["개인정보", "데스크톱"],
+          "detail": {
+            "what": "- 앤트로픽은 12월 15일부터 27일까지 클로드 데스크톱의 무료·프로·맥스·울트라 계정 중 10% 미만에서 사기 방지용 기기 점검을 실시\n- 수집 항목: 기기 식별자(해시 처리), 프로세서·메모리 등 하드웨어, 운영체제·디스크 암호화·백신 상태, VPN·프록시 여부, 시간대·언어·국가\n- 회사 발표 기준 대화·문서·입력 내용은 미수집",
+            "why_now": "- 회사는 계정 대량 생성과 재판매 급증에 대응한 시험이라고 설명\n- 외부 분석가는 점검 모듈 Umber Finch가 시스템 조회 153건, 보고 필드 136개를 수집했다고 주장하여 논란 확산 → 시험 종료",
+            "use_at_work": "- 업무 PC에서 개인 계정으로 클로드 데스크톱을 활용하는 직원 확인 시 앱 최신 버전으로 업데이트 점검\n- 팀·엔터프라이즈 계정은 시험 대상 제외, 업무용·개인 계정의 분리 사용 기준을 사내 공지",
+            "lesson": "AI 앱의 기기 정보 수집 범위는 약관과 별도로 점검 필요",
+            "caution": "- 수집·삭제 범위는 회사 발표 기준이며 외부 검증 미확인\n- 회사는 코드가 시험 요건보다 넓어 미수집 데이터에 접근할 수 있었다고 인정\n- 모바일 앱의 관련 코드는 향후 업데이트에서 제거 예정"
+          },
+          "sources": [
+            {"title": "Removing a fraud prevention test from Claude", "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"},
+            {"title": "Anthropic faces criticism over hidden data collection in Claude apps", "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "senior-swe-bench",
+          "title": "연구팀, 모호한 지시 기준의 코딩 에이전트 평가 공개",
+          "summary": "연구팀은 지시문을 짧게 준 평가로 18개 모델을 점검하여 최고 정답률 60.7%, 코드 품질 반영 시 최고 34.6%로 하락 확인",
+          "tags": ["평가", "논문"],
+          "detail": {
+            "what": "- 연구팀은 ICLR 2027 게재 평가 Senior SWE-bench를 공개(과제 설명문 길이 중앙값이 기존 SWE-Bench Pro의 26%)\n- 18개 모델의 46개 설정을 95개 과제로 측정: 기능 정답률 최고 60.7%, 코드 품질까지 반영 시 최고 34.6%\n- 설계 힌트를 추가하면 정답률은 평균 24.6%p 상승, 코드 품질은 2.3%p 상승에 그침",
+            "why_now": "기존 SWE-bench 계열 평가는 파일명·원인 힌트를 포함하여 실제 업무보다 쉬운 조건이라는 문제의식에서 출발",
+            "use_at_work": "- AI에 보고서 초안 작성 의뢰 시 목적·독자·분량·금지 사항을 4줄로 명시\n- 지시가 짧을수록 겨우 동작하는 수준의 결과가 증가할 수 있어 검수 기준을 사전 전달",
+            "lesson": "연구팀 해석: 지시 상세도는 동작 여부를, 모델 자체는 코드 품질을 좌우",
+            "caution": "- 품질 채점에 AI 심판 2종을 활용하여 편향 가능성 존재(엔지니어 4명이 119건 교차 검토)\n- 3회 연속 성공 기준 시 최고 종합 점수는 23.3%로 하락\n- 코딩 평가 결과이며 사무 문서 작업에는 직접 적용 불가"
+          },
+          "sources": [
+            {"title": "Vague prompts are holding your AI coding agent back, new benchmark shows", "url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows"}
+          ]
+        },
+        {
+          "id": "perplexity-pacing-limits",
+          "title": "연구자들, 퍼플렉시티 기반 AI 개발 속도 제한안의 허점 지적",
+          "summary": "오픈AI의 퍼플렉시티 기반 속도 제한 제안에 대해 METR 예비 분석은 GPT-4o와 o1의 점수가 같다며 측정 허점 지적",
+          "tags": ["평가", "정책"],
+          "detail": {
+            "what": "- 오픈AI 수석과학자는 11월 사전학습 손실(퍼플렉시티) 기반의 업계 공동 속도 제한안과 내부 측정치를 공개\n- 퍼플렉시티는 모델의 다음 단어 예측 시 놀라는 정도의 평균(낮을수록 예측 정확)\n- 로그 퍼플렉시티 0.8 미만에서 사이버보안·수학 역량이 출현, 약 0.76에서 미해결 수학 문제 성과 보고",
+            "why_now": "- 12-24 올트먼의 AI 안전 연방 기관 제안, 12-20 앤트로픽 사전학습 연구 차단에 이은 속도 조절 논의\n- 앤트로픽은 2주 이내에 자체 수치 공개",
+            "use_at_work": "모델 도입 검토 보고서 작성 시 벤치마크 점수와 함께 해당 지표가 측정하지 못하는 항목을 한 줄로 병기",
+            "lesson": "단일 지표만으로 모델 역량 판단 곤란(같은 퍼플렉시티에서 추론 성능 차이 확인)",
+            "caution": "- METR 분석은 예비 결과\n- 회사별로 측정 코드베이스와 단위가 달라 수치 직접 비교 불가\n- 기사 본문 후반부 미확인"
+          },
+          "sources": [
+            {"title": "Can a word-guessing game keep AI under control?", "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-mistral-vibe-breach",
+          "title": "미스트랄, 바이브 샌드박스 침해 공지 및 자격증명 교체 권고",
+          "summary": "미스트랄은 11월 3~4일 생성된 일부 샌드박스의 무단 접근을 12월 24일부터 고객에게 공지하고 자격증명 교체를 권고",
+          "tags": [],
+          "sources": [
+            {"title": "Mistral AI discloses breach, asks users to rotate credentials", "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach"}
+          ]
+        },
+        {
+          "id": "brief-kakao-cloud-breach",
+          "title": "카카오클라우드, 관리자 계정 탈취로 개인정보 유출 정황",
+          "summary": "카카오엔터프라이즈는 12월 24일 관리자 계정 탈취를 확인하여 KISA에 신고하고, 이용자에게 비밀번호·액세스 키 교체를 권고",
+          "tags": [],
+          "sources": [
+            {"title": "카카오클라우드, 관리자 계정 탈취로 개인정보 유출 - 액세스 키 등 인증정보도 유출 정황", "url": "https://news.hada.io/topic?id=39913"}
+          ]
+        },
+        {
+          "id": "brief-openai-safety-affidavit",
+          "title": "전직 연구원, 오픈AI의 안전 문제 제기자 승진 불이익 주장",
+          "summary": "전직 연구원은 4개 주 법무장관 소송 진술서에서 불이익을 주장, 오픈AI는 해당 연구원이 10월 1일 승진했다며 부인",
+          "tags": [],
+          "sources": [
+            {"title": "오픈AI, 안전 문제 제기한 연구원에 승진 불이익 의혹...회사 측은 부인", "url": "https://www.aitimes.com/news/articleView.html?idxno=218960"}
+          ]
+        },
+        {
+          "id": "brief-fastapi-mcp",
+          "title": "패스트API, MCP 서버 기능 공식 문서 공개",
+          "summary": "패스트API는 app.mcp() 호출로 MCP 서버를 추가하는 기능을 문서화, 기본 설정은 인증 없이 도구 호출 가능",
+          "tags": [],
+          "sources": [
+            {"title": "FastAPI now supports MCP (powered by FastMCP)", "url": "https://fastapi.tiangolo.com/tutorial/mcp"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [
+        {
+          "id": "wex-mcp-gateway",
+          "title": "WEX, 직원 6,500명과 에이전트용 신원 인증 MCP 게이트웨이 구축",
+          "summary": "WEX는 오크타 신원을 모든 호출에 요구하는 공용 MCP 게이트웨이를 구축하여 직원 약 6,500명과 에이전트의 사내 시스템 접근을 통제",
+          "tags": ["사례", "AWS"],
+          "detail": {
+            "what": "- 결제 기업 WEX는 AWS 프로페셔널 서비스와 아마존 베드록 에이전트코어 기반의 공용 MCP 게이트웨이를 구축\n- 직원 약 6,500명과 에이전트가 지라·깃허브·구글 워크스페이스 등 사내 시스템에 하나의 관문으로 접속\n- 통제: 오크타 신원 필수, 사용자 대리 호출은 본인 권한으로 실행, 도구 호출별 정책(Cedar) 평가를 에이전트 코드 밖에서 수행",
+            "why_now": "에이전트가 질의응답에서 시스템 조작 단계로 이동하며 팀별 개별 연동과 노트북 내 개인 접근 토큰 이슈가 발생하여 공용 통제 지점 필요",
+            "use_at_work": "- AI 비서에 일정·문서 시스템 연결 요청 시 공용 계정이 아닌 본인 권한으로 실행되는지 정보보안팀에 확인\n- 에이전트 도입 신청서에 접근 대상 시스템·권한·기록 보관 항목을 표로 첨부",
+            "lesson": "에이전트 통제는 각 에이전트 내부가 아니라 공용 관문에서 일괄 적용",
+            "caution": "- 도입 효과 수치는 확인한 본문 범위에서 미확인\n- AWS 블로그 글로 제품 홍보 성격 포함\n- 본문 후반부(결과·교훈) 미확인"
+          },
+          "sources": [
+            {"title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore", "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "github": {
+      "items": [
+        {
+          "id": "k-graph-saas-evidence-graph",
+          "title": "문서 속 관계를 그래프로 연결하여 근거를 추적하는 오픈소스",
+          "summary": "k-graph-saas는 PDF·워드·웹 문서의 관계를 그래프로 연결하고 원문 행 번호까지 근거를 추적, 별 1,931개(하루 982 증가)",
+          "tags": ["지식 그래프", "라이선스 미확인"],
+          "detail": {
+            "what": "- 개발자 kris는 상위 프로젝트 Yuxi(MIT) 기반의 자체 호스팅·다중 사용자 지식 그래프 서비스를 공개\n- PDF·워드·PPT·웹 문서에서 개체·관계 추출 → 1~8단계 경로 추적, 원문 행 번호 확인, 마크다운 증거 내보내기\n- 기본 승인 모드에서 명령 실행과 프로젝트 밖 파일 쓰기는 사용자 승인 필요",
+            "why_now": "12-18 출처 부여 지식 구조 추출 도구와 달리 문서 간 관계를 단계별로 대조하여 영향 범위를 확인하는 방식에 초점",
+            "use_at_work": "장애 시 영향 고객 확인처럼 답이 여러 문서에 흩어진 질문 처리 시 서비스 목록 → 인수인계서 → 납품서 순으로 근거 3건 대조",
+            "lesson": "여러 문서에 걸친 질문은 검색 한 번보다 문서 간 관계를 단계별로 대조하는 방식이 근거 추적에 유리(저장소 예제 기준)",
+            "caution": "- 이 저장소의 자체 라이선스 미확인(상위 프로젝트만 MIT로 표기)\n- 기존 데이터의 자동 업그레이드 미제공, 별도 데이터 폴더로 시험 필요\n- 컨테이너 샌드박스는 호스트 커널을 공유하여 단일 테넌트·신뢰 코드 한정\n- 예제 대조는 성능 평가가 아님"
+          },
+          "sources": [
+            {"title": "KrisWuli006/k-graph-saas", "url": "https://github.com/KrisWuli006/k-graph-saas"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "three-step-evidence-table",
+          "title": "여러 문서에 흩어진 답을 3단계 근거표로 AI에 요구",
+          "summary": "문서 3건을 첨부하여 결론 전에 문서명·행 번호가 붙은 3단계 근거표를 요구하고, 근거 없는 칸의 알 수 없음 표기 여부 점검",
+          "tags": [],
+          "detail": {
+            "what": "- 문서 3건(예: 서비스 목록, 인수인계서, 납품서)을 AI에 첨부\n- 지시문: 결론 전에 출발점 → 다음 단계 → 근거(문서명·행 번호) 표를 작성하고, 근거 없는 칸은 알 수 없음으로 표기\n- 소요 시간 10분",
+            "why_now": "저장소 예제는 문서 한 건만으로는 답이 없는 질문을 관계 단위로 대조하는 방식을 시연",
+            "use_at_work": "고객 영향 범위 확인 시 문서 3건으로 근거표를 작성하고, 빈 칸이 있는 단계는 담당자에게 확인 요청",
+            "lesson": "AI 답변은 결론보다 근거표의 빈 칸 점검이 우선",
+            "caution": "- 민감 정보가 담긴 문서는 사내 승인된 AI에서만 처리\n- AI가 행 번호를 임의로 작성할 수 있어 원문과 직접 대조 필요"
+          },
+          "sources": [
+            {"title": "KrisWuli006/k-graph-saas", "url": "https://github.com/KrisWuli006/k-graph-saas"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-on-behalf-of",
+          "title": "대리 실행 권한(on-behalf-of)",
+          "summary": "에이전트가 사용자를 대신하여 시스템을 호출하는 경우 공용 계정이 아닌 해당 사용자 본인의 권한으로 실행하는 방식",
+          "tags": [],
+          "detail": {
+            "what": "- 에이전트가 사람을 대신하여 호출 시 그 사람의 신원·권한을 이어받는 방식\n- WEX는 오크타 신원으로 요청을 식별하고, 대리 호출은 본인 권한으로 실행",
+            "why_now": "에이전트가 질의응답에서 시스템 조작으로 이동하며 누가 호출했는지 추적할 감사 기록 필요 증가",
+            "use_at_work": "AI 비서 도입 검토 시 시스템 기록에 담당자 본인 이름이 남는지 공급사에 질의",
+            "lesson": "규제 산업에서는 공용 서비스 계정 실행이 허용 곤란(WEX 사례)",
+            "caution": "- 제품별 구현 차이 존재, 이 설명은 AWS 사례 기준\n- 본인 권한 상속은 과도한 권한 위험이 있어 최소 권한 설정 필요(일반 원칙)"
+          },
+          "sources": [
+            {"title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore", "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore"}
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
