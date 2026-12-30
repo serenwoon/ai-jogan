@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>텔레그램, 75개 언어 지원 소형 음성 인식 모델 TinyASR 공개 — AI 조간 12/31(목)</title>
+<meta name="description" content="텔레그램은 모델당 압축 30~38MiB, 메모리 약 100MiB의 INT4 음성 인식 모델을 기기 내 구동용으로 공개">
+<meta property="og:type" content="article">
+<meta property="og:title" content="텔레그램, 75개 언어 지원 소형 음성 인식 모델 TinyASR 공개">
+<meta property="og:description" content="텔레그램은 모델당 압축 30~38MiB, 메모리 약 100MiB의 INT4 음성 인식 모델을 기기 내 구동용으로 공개">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2026-12-31/tech-tinyasr.html">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(../font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(../font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(../font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>
+<style>
+main{max-width:760px;margin:auto;padding:26px 20px 0}h1{font-size:clamp(27px,6vw,42px);margin-top:4px}
+.kicker{font-weight:800;color:var(--c);font-size:18px}.lead{font-size:19px;margin:16px 0 22px}.tag{margin-top:10px}
+.body{margin-top:26px}h2{font-size:21px;margin:30px 0 8px;color:var(--c)}p{white-space:pre-line}
+ul.pts{padding-left:1.15em}ul.pts li{margin-bottom:6px}ul.pts li::marker{color:var(--c)}
+.work{background:var(--soft);border-radius:8px;padding:18px 20px;margin-top:22px}.work h2,.lesson h2{margin-top:0}
+.lesson{background:var(--sun);color:#15171c;border-radius:8px;padding:18px 20px;margin-top:22px;font-weight:600;font-size:18px}.lesson h2{color:#15171c}.lesson li::marker{color:#15171c!important}
+.note{color:var(--mut);font-size:15px}.note h2,.sources h2{font-size:17px;color:var(--ink)}
+.sources ul{padding:0;list-style:none}.sources li{padding:6px 0}.host{display:block;font-size:14px;color:var(--mut)}
+nav.more{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:8px solid var(--ink);padding-top:14px;margin-top:40px}nav.more a{text-decoration:none}nav.more small{display:block;font-size:14px;color:var(--mut)}nav.more span{font-weight:800;line-height:1.45}nav.more a:hover span{text-decoration:underline}nav.more .next{text-align:right;grid-column:2}
+</style>
+</head>
+<body>
+<header class="mast slim"><div class="w"><a class="name" href="index.html">AI 조간</a><a class="date" href="index.html">2026년 12월 31일 목요일</a></div></header>
+<main class="tech">
+<article>
+<p class="kicker">기술·모델 동향</p>
+<h1>텔레그램, 75개 언어 지원 소형 음성 인식 모델 TinyASR 공개</h1>
+<p class="tag">모델 · 오픈웨이트</p><p class="lead">텔레그램은 모델당 압축 30~38MiB, 메모리 약 100MiB의 INT4 음성 인식 모델을 기기 내 구동용으로 공개</p>
+<svg class="art" viewBox="0 0 400 220" aria-hidden="true"><g class="l"><path d="M96 60l104 50M96 160l104-50M96 60l104-22M96 160l104 22M200 38l104 72M200 110h104M200 182l104-72M96 110l104-72M96 110l104 72M96 110h104"/></g><g class="c"><circle cx="96" cy="60" r="17"/><circle cx="96" cy="110" r="17"/><circle cx="96" cy="160" r="17"/></g><g class="s"><circle cx="200" cy="38" r="20"/><circle cx="200" cy="110" r="20"/><circle cx="200" cy="182" r="20"/></g><circle class="i" cx="304" cy="110" r="28"/></svg>
+<div class="viz"><p>기기별 실시간 대비 처리 속도(배)</p><div class="row"><span>Z 폴드7</span><i><b style="width:32.5%"></b></i><strong>39배</strong></div><div class="row"><span>크롬</span><i><b style="width:50.0%"></b></i><strong>60배</strong></div><div class="row"><span>M5 프로</span><i><b style="width:100.0%"></b></i><strong>120배</strong></div></div>
+<div class="body">
+<ul class="pts"><li>텔레그램은 허깅페이스에 INT4 양자화(숫자 정밀도를 낮춰 용량 축소) 음성 인식 모델 모음 TinyASR 공개</li><li>75개 언어, 모델당 압축 30~38MiB, 메모리 약 100MiB</li><li>속도는 실시간 대비 갤럭시 Z 폴드7 약 39배, 크롬 약 60배, 애플 M5 프로 약 120배(2차 전체 문맥 처리 기준)</li></ul>
+<h2>배경과 흐름</h2>
+<p>12-22 리퀴드 AI LFM3, 12-24 온디바이스 추론 용어에 이어 기기 안에서 구동하는 모델 확산 흐름</p>
+<h2>작동 원리</h2>
+<ul class="pts"><li>말하는 도중 실시간으로 글자를 띄우고, 문장이 끝나면 전체 문맥으로 다시 읽어 정확도를 높이는 2단계 처리</li><li>구두점, 단어별 시각, 문단 나눔, 말 끝 감지 기능 포함</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><ul class="pts"><li>회의 녹취 전사를 외부 전송 없이 처리해야 할 때 후보로 검토하고 자사 회의 음성 샘플 10건으로 오류율 비교</li><li>모바일·웹 앱 기획 시 용량 40MiB 이내 조건의 오프라인 받아쓰기 기능 검토</li></ul></section>
+<section class="lesson"><h2>시사점</h2><p>음성 인식은 클라우드 호출 없이 기기 안에서 처리하는 선택지가 실무 수준으로 접근 중</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>속도는 제작사 측정 기준이며 한국어 오류율은 확인한 본문 범위에서 미확인</li><li>라이선스 조건 미확인</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://huggingface.co/TelegramMessenger/TinyASR">TelegramMessenger/TinyASR</a><span class="host">huggingface.co</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="tech-llada3-live.html"><small>← 앞 기사</small><span>연구팀, 듣는 동시에 말하는 오픈소스 음성 모델 LLaDA3.0-Live 공개</span></a><a class="next" href="auto-toss-paper-zero-ocr.html"><small>다음 기사 →</small><span>토스뱅크, 서류 입력을 자체 OCR에 위임하고 담당자는 확인만 수행</span></a></nav>
+<div class="foot"><a href="index.html">12/31(목) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</main>
+</body>
+</html>

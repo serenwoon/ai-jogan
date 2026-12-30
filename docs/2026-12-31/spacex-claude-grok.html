@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpaceX, 클로드 응답으로 그록을 학습시킨 정황 보도 — AI 조간 12/31(목)</title>
+<meta name="description" content="NYT는 12월 30일 SpaceX가 접속 차단을 우회하여 클로드 응답 10만건을 수집한 뒤 프로젝트를 중단한 정황 보도">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SpaceX, 클로드 응답으로 그록을 학습시킨 정황 보도">
+<meta property="og:description" content="NYT는 12월 30일 SpaceX가 접속 차단을 우회하여 클로드 응답 10만건을 수집한 뒤 프로젝트를 중단한 정황 보도">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2026-12-31/spacex-claude-grok.html">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(../font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(../font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(../font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>
+<style>
+main{max-width:760px;margin:auto;padding:26px 20px 0}h1{font-size:clamp(27px,6vw,42px);margin-top:4px}
+.kicker{font-weight:800;color:var(--c);font-size:18px}.lead{font-size:19px;margin:16px 0 22px}.tag{margin-top:10px}
+.body{margin-top:26px}h2{font-size:21px;margin:30px 0 8px;color:var(--c)}p{white-space:pre-line}
+ul.pts{padding-left:1.15em}ul.pts li{margin-bottom:6px}ul.pts li::marker{color:var(--c)}
+.work{background:var(--soft);border-radius:8px;padding:18px 20px;margin-top:22px}.work h2,.lesson h2{margin-top:0}
+.lesson{background:var(--sun);color:#15171c;border-radius:8px;padding:18px 20px;margin-top:22px;font-weight:600;font-size:18px}.lesson h2{color:#15171c}.lesson li::marker{color:#15171c!important}
+.note{color:var(--mut);font-size:15px}.note h2,.sources h2{font-size:17px;color:var(--ink)}
+.sources ul{padding:0;list-style:none}.sources li{padding:6px 0}.host{display:block;font-size:14px;color:var(--mut)}
+nav.more{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:8px solid var(--ink);padding-top:14px;margin-top:40px}nav.more a{text-decoration:none}nav.more small{display:block;font-size:14px;color:var(--mut)}nav.more span{font-weight:800;line-height:1.45}nav.more a:hover span{text-decoration:underline}nav.more .next{text-align:right;grid-column:2}
+</style>
+</head>
+<body>
+<header class="mast slim"><div class="w"><a class="name" href="index.html">AI 조간</a><a class="date" href="index.html">2026년 12월 31일 목요일</a></div></header>
+<main class="one_line">
+<article>
+<p class="kicker">오늘의 한 줄</p>
+<h1>SpaceX, 클로드 응답으로 그록을 학습시킨 정황 보도</h1>
+<p class="tag">보안 · 계약</p><p class="lead">NYT는 12월 30일 SpaceX가 접속 차단을 우회하여 클로드 응답 10만건을 수집한 뒤 프로젝트를 중단한 정황 보도</p>
+<svg class="art" viewBox="0 0 400 220" aria-hidden="true"><g class="l"><path d="M96 60l104 50M96 160l104-50M96 60l104-22M96 160l104 22M200 38l104 72M200 110h104M200 182l104-72M96 110l104-72M96 110l104 72M96 110h104"/></g><g class="c"><circle cx="96" cy="60" r="17"/><circle cx="96" cy="110" r="17"/><circle cx="96" cy="160" r="17"/></g><g class="s"><circle cx="200" cy="38" r="20"/><circle cx="200" cy="110" r="20"/><circle cx="200" cy="182" r="20"/></g><circle class="i" cx="304" cy="110" r="28"/></svg>
+
+<div class="body">
+<ul class="pts"><li>NYT는 12월 30일(현지시간) 전현직 직원 10여명을 인용하여 SpaceX가 앤트로픽의 접속 차단을 여러 차례 우회하며 클로드 응답을 그록 학습에 활용한 정황 보도</li><li>SpaceX는 1월 차단 후 개인 계정, 다중 모델 코딩 플랫폼 블랙박스 AI 순으로 우회 접근. 클로드의 단계별 코딩 작업 사례 100만건 확보를 계획하나 10만건 수집 후 중단</li><li>이 방식은 증류(다른 모델의 응답을 학습 데이터로 활용하는 기법)로, 주요 AI 기업은 약관으로 금지</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>12-30 구글 제미나이 4 코드 탈취 공지에 이은 흐름: 타사 모델 접근·응답 무단 활용 시도가 AI 기업의 보안 이슈로 부상</li><li>앤트로픽은 올해 딥시크·미니맥스·문샷 AI·알리바바의 무단 증류도 공개</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><ul class="pts"><li>외부 AI 서비스 계약 검토 시 응답 데이터의 재학습 금지·접근 감사 조항 유무 확인</li><li>협력사에 AI 산출물을 전달할 때 모델 학습 활용 가능 여부를 계약서에 명시</li></ul></section>
+<section class="lesson"><h2>시사점</h2><p>AI 응답도 계약상 통제 대상 자산이며, 경쟁·협력이 겹치는 관계에서는 이용 약관과 감사 권한이 분쟁 지점</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>NYT 보도 기준이며 앤트로픽은 공식 입장 미발표</li><li>머스크는 그록이 약 130조개 토큰으로 학습되어 앤트로픽 사례는 극소량이라 반박(활용 의혹 자체의 명시적 부인은 미확인)</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://www.aitimes.com/news/articleView.html?idxno=219036">스페이스X, &#39;클로드&#39;로 그록 몰래 학습...앤트로픽 항의에 중단</a><span class="host">aitimes.com</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a class="next" href="plan-product-model-2027.html"><small>다음 기사 →</small><span>SVPG, 2027년을 제품 모델 확산의 해로 전망</span></a></nav>
+<div class="foot"><a href="index.html">12/31(목) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</main>
+</body>
+</html>

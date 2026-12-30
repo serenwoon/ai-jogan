@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이크로소프트, 코파일럿 개선에 평가 체계와 직무별 기능을 우선 적용 — AI 조간 12/31(목)</title>
+<meta name="description" content="코파일럿 총괄은 7~8개월 전 기준 미달이던 제품을 기초 평가 → 품질 개선 → 직무별 워크플로 순으로 보완했다고 설명">
+<meta property="og:type" content="article">
+<meta property="og:title" content="마이크로소프트, 코파일럿 개선에 평가 체계와 직무별 기능을 우선 적용">
+<meta property="og:description" content="코파일럿 총괄은 7~8개월 전 기준 미달이던 제품을 기초 평가 → 품질 개선 → 직무별 워크플로 순으로 보완했다고 설명">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2026-12-31/plan-copilot-eval-context.html">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(../font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(../font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(../font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>
+<style>
+main{max-width:760px;margin:auto;padding:26px 20px 0}h1{font-size:clamp(27px,6vw,42px);margin-top:4px}
+.kicker{font-weight:800;color:var(--c);font-size:18px}.lead{font-size:19px;margin:16px 0 22px}.tag{margin-top:10px}
+.body{margin-top:26px}h2{font-size:21px;margin:30px 0 8px;color:var(--c)}p{white-space:pre-line}
+ul.pts{padding-left:1.15em}ul.pts li{margin-bottom:6px}ul.pts li::marker{color:var(--c)}
+.work{background:var(--soft);border-radius:8px;padding:18px 20px;margin-top:22px}.work h2,.lesson h2{margin-top:0}
+.lesson{background:var(--sun);color:#15171c;border-radius:8px;padding:18px 20px;margin-top:22px;font-weight:600;font-size:18px}.lesson h2{color:#15171c}.lesson li::marker{color:#15171c!important}
+.note{color:var(--mut);font-size:15px}.note h2,.sources h2{font-size:17px;color:var(--ink)}
+.sources ul{padding:0;list-style:none}.sources li{padding:6px 0}.host{display:block;font-size:14px;color:var(--mut)}
+nav.more{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:8px solid var(--ink);padding-top:14px;margin-top:40px}nav.more a{text-decoration:none}nav.more small{display:block;font-size:14px;color:var(--mut)}nav.more span{font-weight:800;line-height:1.45}nav.more a:hover span{text-decoration:underline}nav.more .next{text-align:right;grid-column:2}
+</style>
+</head>
+<body>
+<header class="mast slim"><div class="w"><a class="name" href="index.html">AI 조간</a><a class="date" href="index.html">2026년 12월 31일 목요일</a></div></header>
+<main class="plan">
+<article>
+<p class="kicker">AI 기획</p>
+<h1>마이크로소프트, 코파일럿 개선에 평가 체계와 직무별 기능을 우선 적용</h1>
+<p class="tag">평가 · 운영</p><p class="lead">코파일럿 총괄은 7~8개월 전 기준 미달이던 제품을 기초 평가 → 품질 개선 → 직무별 워크플로 순으로 보완했다고 설명</p>
+<svg class="art" viewBox="0 0 400 220" aria-hidden="true"><rect class="b l" x="78" y="30" width="146" height="160" rx="6"/><path class="l" d="M100 60h102M100 86h102M100 112h64M100 138h48"/><circle class="s" cx="238" cy="116" r="52"/><path class="l" d="M212 118l18 18 34-38"/><path class="c" d="M272 158l14-14 48 46-15 15z"/></svg>
+
+<div class="body">
+<ul class="pts"><li>12월 28일 공개된 레니 뉴스레터 대담에서 제이콥 앤드리우 코파일럿 총괄 부사장은 코파일럿이 7~8개월 전 기준에 못 미쳤다고 설명</li><li>기초 평가, 품질 개선, 고객별 수정, 재무·영업·인사 직무별 워크플로를 먼저 보완한 뒤 새 형태 실험 재개</li><li>핵심 주장: 업무용 AI는 모델 지능보다 회사 맥락(업무 관계도를 뜻하는 Work IQ)이 중요</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>모델 성능 경쟁 속에서 우수한 모델도 맞는 제품 형태가 있어야 쓸모가 생긴다는 주장(원문 기준)</li><li>클라우드 사내 환경에서 실행하는 코파일럿 코드로 비개발 직군의 앱 제작을 통제하며 허용</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><ul class="pts"><li>사내 AI 비서 도입 검토 시 재무·영업·인사 중 한 직무를 정해 업무 시나리오별 평가표 작성</li><li>비개발 직군에 앱 제작 권한을 줄 때 로컬 PC가 아닌 사내 클라우드 환경에서 실행하도록 조건 수립</li></ul></section>
+<section class="work"><h2>요구사항 문장 예시</h2><ul class="pts"><li>편집자 제안: 업무용 AI 요구사항에 기초 평가와 직무별 평가의 2단계 시험을 포함하고 합격 기준은 착수 전 별도 수립</li><li>편집자 제안: 생성 앱은 사내 클라우드 환경 안에서만 실행</li></ul></section>
+<section class="lesson"><h2>시사점</h2><p>신기능보다 평가 체계와 직무별 품질 보완이 먼저이며, 이 순서가 업무용 AI 제품의 신뢰를 좌우</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>회사 임원의 대담 발언으로 개선 폭 수치 미공개</li><li>자사 제품 홍보 성격 감안</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://www.lennysnewsletter.com/p/how-i-ai-inside-microsofts-bet-on">How I AI: Inside Microsoft’s bet on AI coworkers + Loom’s AI playbook</a><span class="host">lennysnewsletter.com</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="plan-product-model-2027.html"><small>← 앞 기사</small><span>SVPG, 2027년을 제품 모델 확산의 해로 전망</span></a><a class="next" href="plan-nejm-ai-review.html"><small>다음 기사 →</small><span>NEJM AI, 2027년부터 논문 심사에 AI 점검을 표준 적용</span></a></nav>
+<div class="foot"><a href="index.html">12/31(목) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</main>
+</body>
+</html>

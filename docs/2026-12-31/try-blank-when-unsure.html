@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서류 5건 필드 추출 시 확신 없는 값은 공란으로 요구 — AI 조간 12/31(목)</title>
+<meta name="description" content="견적서·영수증 5건에서 3개 필드를 AI에 추출시키고 확신 없는 값은 공란과 사유로 답하도록 지시하여 결과 대조">
+<meta property="og:type" content="article">
+<meta property="og:title" content="서류 5건 필드 추출 시 확신 없는 값은 공란으로 요구">
+<meta property="og:description" content="견적서·영수증 5건에서 3개 필드를 AI에 추출시키고 확신 없는 값은 공란과 사유로 답하도록 지시하여 결과 대조">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2026-12-31/try-blank-when-unsure.html">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(../font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(../font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(../font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>
+<style>
+main{max-width:760px;margin:auto;padding:26px 20px 0}h1{font-size:clamp(27px,6vw,42px);margin-top:4px}
+.kicker{font-weight:800;color:var(--c);font-size:18px}.lead{font-size:19px;margin:16px 0 22px}.tag{margin-top:10px}
+.body{margin-top:26px}h2{font-size:21px;margin:30px 0 8px;color:var(--c)}p{white-space:pre-line}
+ul.pts{padding-left:1.15em}ul.pts li{margin-bottom:6px}ul.pts li::marker{color:var(--c)}
+.work{background:var(--soft);border-radius:8px;padding:18px 20px;margin-top:22px}.work h2,.lesson h2{margin-top:0}
+.lesson{background:var(--sun);color:#15171c;border-radius:8px;padding:18px 20px;margin-top:22px;font-weight:600;font-size:18px}.lesson h2{color:#15171c}.lesson li::marker{color:#15171c!important}
+.note{color:var(--mut);font-size:15px}.note h2,.sources h2{font-size:17px;color:var(--ink)}
+.sources ul{padding:0;list-style:none}.sources li{padding:6px 0}.host{display:block;font-size:14px;color:var(--mut)}
+nav.more{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:8px solid var(--ink);padding-top:14px;margin-top:40px}nav.more a{text-decoration:none}nav.more small{display:block;font-size:14px;color:var(--mut)}nav.more span{font-weight:800;line-height:1.45}nav.more a:hover span{text-decoration:underline}nav.more .next{text-align:right;grid-column:2}
+</style>
+</head>
+<body>
+<header class="mast slim"><div class="w"><a class="name" href="index.html">AI 조간</a><a class="date" href="index.html">2026년 12월 31일 목요일</a></div></header>
+<main class="try_this">
+<article>
+<p class="kicker">10분 따라 하기</p>
+<h1>서류 5건 필드 추출 시 확신 없는 값은 공란으로 요구</h1>
+<p class="lead">견적서·영수증 5건에서 3개 필드를 AI에 추출시키고 확신 없는 값은 공란과 사유로 답하도록 지시하여 결과 대조</p>
+<svg class="art" viewBox="0 0 400 220" aria-hidden="true"><rect class="b l" x="74" y="34" width="160" height="156" rx="6"/><path class="l" d="M126 72h84M126 112h84M126 152h48M92 70l8 8 14-16M92 110l8 8 14-16"/><rect class="s" x="92" y="142" width="20" height="20" rx="3"/><path class="c" d="M304 44l28 20-78 108-28-20z"/><path class="i" d="M226 152l28 20-34 16z"/></svg>
+
+<div class="body">
+<ul class="pts"><li>견적서·영수증 등 서류 5건을 AI에 주고 날짜·금액·상호 3개 필드 추출 요청</li><li>지시문에 확신이 낮은 값은 추측하지 말고 공란과 사유 한 줄로 답하도록 추가</li><li>결과를 원본과 대조하여 오기입·공란·정답 건수 집계</li></ul>
+<h2>배경과 흐름</h2>
+<p>토스뱅크 OCR 사례의 통제(확신 없는 값은 공란, 사람이 직접 입력)를 일상 업무에 적용</p>
+</div>
+<section class="work"><h2>업무 적용</h2><p>월말 정산 시 영수증 입력 전 AI 추출 결과의 공란 항목만 수기 확인하여 점검 범위 축소</p></section>
+<section class="lesson"><h2>시사점</h2><p>AI에는 정답 요구와 함께 모르면 비우는 선택지를 명시</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>개인정보가 포함된 서류는 사내 허용 도구에서만 처리</li><li>5건은 감각 파악용 표본이며 정확도 판단 근거로 부족</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://toss.tech/article/paper-zero-6">페이퍼 제로 #6: 서류를 읽고 옮겨 적는 OCR</a><span class="host">toss.tech</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="github-mobile-runner-mcp.html"><small>← 앞 기사</small><span>안드로이드·아이폰 가상 기기를 한 PC에서 에이전트로 시험하는 도구</span></a><a class="next" href="term-mcp.html"><small>다음 기사 →</small><span>MCP(Model Context Protocol)</span></a></nav>
+<div class="foot"><a href="index.html">12/31(목) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</main>
+</body>
+</html>

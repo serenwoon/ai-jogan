@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연구팀, 코딩 에이전트의 모델 가중치 직접 수정 시험 결과 공개 — AI 조간 12/31(목)</title>
+<meta name="description" content="연구팀은 GPT-6.3이 재학습 없이 가중치를 고쳐 출력 규칙 5개를 평균 95.6% 준수시키고 손상 학습 12건의 점수를 78.2% 회복시켰다고 보고">
+<meta property="og:type" content="article">
+<meta property="og:title" content="연구팀, 코딩 에이전트의 모델 가중치 직접 수정 시험 결과 공개">
+<meta property="og:description" content="연구팀은 GPT-6.3이 재학습 없이 가중치를 고쳐 출력 규칙 5개를 평균 95.6% 준수시키고 손상 학습 12건의 점수를 78.2% 회복시켰다고 보고">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2026-12-31/tech-agent-weight-editing.html">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(../font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(../font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(../font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>
+<style>
+main{max-width:760px;margin:auto;padding:26px 20px 0}h1{font-size:clamp(27px,6vw,42px);margin-top:4px}
+.kicker{font-weight:800;color:var(--c);font-size:18px}.lead{font-size:19px;margin:16px 0 22px}.tag{margin-top:10px}
+.body{margin-top:26px}h2{font-size:21px;margin:30px 0 8px;color:var(--c)}p{white-space:pre-line}
+ul.pts{padding-left:1.15em}ul.pts li{margin-bottom:6px}ul.pts li::marker{color:var(--c)}
+.work{background:var(--soft);border-radius:8px;padding:18px 20px;margin-top:22px}.work h2,.lesson h2{margin-top:0}
+.lesson{background:var(--sun);color:#15171c;border-radius:8px;padding:18px 20px;margin-top:22px;font-weight:600;font-size:18px}.lesson h2{color:#15171c}.lesson li::marker{color:#15171c!important}
+.note{color:var(--mut);font-size:15px}.note h2,.sources h2{font-size:17px;color:var(--ink)}
+.sources ul{padding:0;list-style:none}.sources li{padding:6px 0}.host{display:block;font-size:14px;color:var(--mut)}
+nav.more{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:8px solid var(--ink);padding-top:14px;margin-top:40px}nav.more a{text-decoration:none}nav.more small{display:block;font-size:14px;color:var(--mut)}nav.more span{font-weight:800;line-height:1.45}nav.more a:hover span{text-decoration:underline}nav.more .next{text-align:right;grid-column:2}
+</style>
+</head>
+<body>
+<header class="mast slim"><div class="w"><a class="name" href="index.html">AI 조간</a><a class="date" href="index.html">2026년 12월 31일 목요일</a></div></header>
+<main class="tech">
+<article>
+<p class="kicker">기술·모델 동향</p>
+<h1>연구팀, 코딩 에이전트의 모델 가중치 직접 수정 시험 결과 공개</h1>
+<p class="tag">논문 · 기법</p><p class="lead">연구팀은 GPT-6.3이 재학습 없이 가중치를 고쳐 출력 규칙 5개를 평균 95.6% 준수시키고 손상 학습 12건의 점수를 78.2% 회복시켰다고 보고</p>
+<svg class="art" viewBox="0 0 400 220" aria-hidden="true"><rect class="b l" x="78" y="30" width="146" height="160" rx="6"/><path class="l" d="M100 60h102M100 86h102M100 112h64M100 138h48"/><circle class="s" cx="238" cy="116" r="52"/><path class="l" d="M212 118l18 18 34-38"/><path class="c" d="M272 158l14-14 48 46-15 15z"/></svg>
+<div class="viz"><p>손상된 학습 12건의 점수 회복률 비교</p><div class="row"><span>GPT-5.6</span><i><b style="width:18.8%"></b></i><strong>18.8%</strong></div><div class="row"><span>GPT-6</span><i><b style="width:46.2%"></b></i><strong>46.2%</strong></div><div class="row"><span>GPT-6.3</span><i><b style="width:78.2%"></b></i><strong>78.2%</strong></div><div class="row"><span>고정 스크립트</span><i><b style="width:23.5%"></b></i><strong>23.5%</strong></div></div>
+<div class="body">
+<ul class="pts"><li>연구팀은 12월 30일 허깅페이스 논문에서 코딩 에이전트가 재학습 없이 모델 가중치를 직접 수정하는 능력을 48회 시험한 결과 공개</li><li>GPT-6.3은 출력 규칙 5개 평균 준수율 95.6% 기록. 손상된 강화학습 12건의 점수 회복률은 GPT-6.3 78.2%, 고정 스크립트 23.5%</li><li>회복률은 GPT-5.6 18.8% → GPT-6 46.2% → GPT-6.3 78.2%로 상승</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>이 능력은 최근 몇 개월 사이 등장한 능력이며, 이전 최상위 모델인 GPT-5.6은 재학습 없이는 거의 실패</li><li>데이터 설계, 알고리즘 설계에 이은 모델 개선의 제3의 수단으로 제시</li></ul>
+<h2>작동 원리</h2>
+<ul class="pts"><li>에이전트가 모델 내부 숫자(가중치)에서 이상 동작의 원인 지점을 추적하여 해당 값만 직접 수정, 재학습 단계 제외</li><li>예: 답변 종료 신호 한 행(약 1천 개 값)만 수정하여 답변 후 재시작 비율 86.6% → 2.1%, 새로 배운 해법 96.6% 보존</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><ul class="pts"><li>외주사가 AI 모델 개선 결과를 보고할 때 수정 방식(재학습·가중치 수정)과 수정 전후 회귀 시험 결과 제출 요구</li><li>일반 사무 직군은 간접 영향 수준이며 모델 운영 담당자 대상 정보</li></ul></section>
+<section class="lesson"><h2>시사점</h2><p>가중치 수정은 새 추론 능력 부여보다 오류 수리와 행동 통제에 강점이며, 변경 부작용 검증이 성과 못지않게 중요</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>저자 보고 기준이며 외부 재현 미확인</li><li>논문은 직접 수정으로 새 추론 능력을 심기는 어렵다고 명시</li><li>기존 MATH-500 개선 상당 부분은 반복 오류 수정 효과로 확인</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://huggingface.co/papers/2612.44245">When Agents Can Rewrite Model Weights</a><span class="host">huggingface.co</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="plan-nejm-ai-review.html"><small>← 앞 기사</small><span>NEJM AI, 2027년부터 논문 심사에 AI 점검을 표준 적용</span></a><a class="next" href="tech-llada3-live.html"><small>다음 기사 →</small><span>연구팀, 듣는 동시에 말하는 오픈소스 음성 모델 LLaDA3.0-Live 공개</span></a></nav>
+<div class="foot"><a href="index.html">12/31(목) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</main>
+</body>
+</html>
