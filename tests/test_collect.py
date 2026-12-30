@@ -433,3 +433,17 @@ def test_article_weight_and_repo_limit(tmp_path):
     out, _, _ = run(tmp_path, cfg=cfg, http=FeedsHttp(cfg, feeds))
     kinds = [c["kind"] for c in out["candidates"]]
     assert kinds == ["article", "article", "repo", "hn", "article"]  # 한 바퀴에 기사 둘, 저장소는 1건뿐
+
+
+def test_undated_feed_gives_only_its_first_items(tmp_path):
+    items = "".join(f"<item><title>글 {n}</title><link>https://undated.example/{n}</link></item>" for n in range(5))
+    feed = f'<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>{items}</channel></rss>'.encode()
+    url = "https://feeds.example.com/undated.xml"
+
+    def urls(**extra):
+        cfg = make_cfg(rss=[{"name": "Undated", "url": url, **extra}])
+        out = collect_all(cfg, TODAY, tmp_path / "stars.json", FakeHttp(cfg, feed=feed), now_utc=NOW)
+        return [(c["url"], c["published"]) for c in out["candidates"] if c["source"] == "Undated"]
+
+    assert urls() == []
+    assert urls(undated_take=2) == [("https://undated.example/0", None), ("https://undated.example/1", None)]

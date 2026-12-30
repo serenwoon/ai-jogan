@@ -30,6 +30,33 @@
       ],
       "empty_note": null
     },
+    "plan": {
+      "items": [
+        {
+          "id": "agent-callers",
+          "title": "고객을 대신하는 AI 문의, 본인 확인 절차에서 실패",
+          "summary": "상담 회사는 AI가 건 문의를 분석하여 대리 권한 확인 단계의 실패 사례를 공개",
+          "tags": [
+            "이용자"
+          ],
+          "detail": {
+            "what": "- 상담 회사는 AI가 건 문의를 분석\n- 대리 권한 확인 단계에서 실패 사례 확인",
+            "why_now": "개인용 에이전트의 고객센터 문의 증가",
+            "use_at_work": "이용자 유형에 고객을 대신하는 AI를 추가",
+            "lesson": "대리 권한 확인을 화면 설계 전에 결정",
+            "caution": "상담 회사 자체 분석",
+            "requirement": "대리인 문의 접수 시 위임 여부를 확인하고 확인 불가 시 변경 업무를 제한"
+          },
+          "sources": [
+            {
+              "title": "상담 분석 글",
+              "url": "https://example.net/plan/agent-callers"
+            }
+          ]
+        }
+      ],
+      "empty_note": null
+    },
     "tech": {
       "items": [
         {
@@ -45,7 +72,8 @@
             "why_now": "내 PC에서 구동되는 모델의 성능이 업무 활용 가능 수준에 근접",
             "use_at_work": "사내 문서를 외부로 보내지 않고 요약 초안 작성",
             "lesson": "외부 전송이 곤란한 문서는 소형 모델로 우선 검토",
-            "caution": "평가 수치는 연구팀 발표 기준"
+            "caution": "평가 수치는 연구팀 발표 기준",
+            "how": "입력을 작은 묶음으로 나누어 순서대로 요약"
           },
           "sources": [
             {

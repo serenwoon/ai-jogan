@@ -116,14 +116,14 @@ def test_recent_titles_newest_first_in_corner_order(tmp_path):
     rows = recent_titles(tmp_path, TODAY)
     assert {r[0] for r in rows} == {"2026-10-27", "2026-10-25"}
     assert rows[0] == ("2026-10-27", "one_line", d["corners"]["one_line"]["items"][0]["title"])
-    assert rows[1][1] == "tech" and rows[2][1] == "briefs"
+    assert [r[1] for r in rows[1:4]] == ["plan", "tech", "briefs"]
     assert ("2026-10-25", "term", "이틀 전 용어") in rows
 
 
 def test_old_issue_without_new_corners_is_read(tmp_path):
     from jogan.history import recent_terms, recent_titles
     d = load_digest(FIX / "digest_ok.json")
-    del d["corners"]["tech"], d["corners"]["briefs"], d["lead"]
+    del d["corners"]["plan"], d["corners"]["tech"], d["corners"]["briefs"], d["lead"]
     folder = tmp_path / "2026-10-27"
     folder.mkdir()
     (folder / "digest.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")

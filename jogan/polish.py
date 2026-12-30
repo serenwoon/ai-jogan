@@ -8,7 +8,9 @@ style_notes 는 개조식 문체(명사 끝)에서 벗어난 곳을 세어 실�
 """
 import re
 
-from jogan.digest import CORNERS, DETAIL_KEYS, corner_of
+from jogan.digest import CORNERS, DETAIL_KEYS, OPTIONAL_DETAIL_KEYS, corner_of
+
+_ALL_DETAIL_KEYS = DETAIL_KEYS + OPTIONAL_DETAIL_KEYS
 
 _NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _WORD_RE = re.compile(r"[A-Za-z][A-Za-z0-9+#]{2,}")
@@ -18,8 +20,13 @@ def _item_texts(item: dict) -> list[str]:
     out = [item.get("title"), item.get("summary")]
     detail = item.get("detail")
     if isinstance(detail, dict):
-        out += [detail.get(k) for k in DETAIL_KEYS]
+        out += [detail.get(k) for k in _ALL_DETAIL_KEYS]
     return [t for t in out if isinstance(t, str)]
+
+
+def _optional_keys(item: dict) -> set[str]:
+    detail = item.get("detail")
+    return {k for k in OPTIONAL_DETAIL_KEYS if isinstance(detail, dict) and k in detail}
 
 
 def _numbers(texts: list[str]) -> set[str]:
@@ -64,6 +71,8 @@ def polish_problems(draft: dict, polished: dict) -> list[str]:
                 out.append(f"{where}: 출처가 초안과 다릅니다.")
             if a.get("tags") != b.get("tags"):
                 out.append(f"{where}: 태그가 초안과 다릅니다.")
+            if _optional_keys(a) != _optional_keys(b):
+                out.append(f"{where}: 상세 칸 구성이 초안과 다릅니다.")
             _new_facts(where, _item_texts(b), _item_texts(a), out)
             all_before += _item_texts(b)
     top_after = [t for t in (polished.get("headline"), polished.get("lead")) if isinstance(t, str)]
@@ -113,6 +122,6 @@ def style_notes(d: dict) -> list[str]:
             scan(f"{where} summary", item.get("summary"))
             detail = item.get("detail")
             if isinstance(detail, dict):
-                for key in DETAIL_KEYS:
+                for key in _ALL_DETAIL_KEYS:
                     scan(f"{where} {key}", detail.get(key))
     return notes

@@ -12,8 +12,8 @@ from urllib.parse import urlsplit
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from jogan.dates import korean_date_label
-from jogan.digest import (CORNER_LABELS, CORNERS, DETAIL_KEYS, EMPTY_NOTE, LIGHT_CORNERS, DigestError,
-                          corner_of, load_digest, reading_minutes)
+from jogan.digest import (CORNER_LABELS, CORNERS, DETAIL_KEYS, EMPTY_NOTE, LIGHT_CORNERS,
+                          OPTIONAL_DETAIL_KEYS, DigestError, corner_of, load_digest, reading_minutes)
 from jogan.images import clean_images
 
 TEMPLATES_DIR = Path(__file__).resolve().parents[1] / "templates"
@@ -24,7 +24,9 @@ _WEEKDAY_NAMES = ("월요일", "화요일", "수요일", "목요일", "금요일
 DETAIL_HEADINGS: dict[str, str] = {
     "what": "",
     "why_now": "배경과 흐름",
+    "how": "작동 원리",
     "use_at_work": "업무 적용",
+    "requirement": "요구사항 문장 예시",
     "lesson": "시사점",
     "caution": "유의 사항",
 }
@@ -137,7 +139,7 @@ def _detail_view(digest: dict, site: dict, corner_key: str, item: dict, image: s
                  prev_item: dict | None, next_item: dict | None) -> dict:
     d = date.fromisoformat(digest["date"])
     blocks = {}
-    for key in DETAIL_KEYS:
+    for key in DETAIL_KEYS + OPTIONAL_DETAIL_KEYS:
         text = (item["detail"].get(key) or "").strip()
         if text:
             blocks[key] = {"heading": DETAIL_HEADINGS[key], "text": text, "lines": _lines(text)}

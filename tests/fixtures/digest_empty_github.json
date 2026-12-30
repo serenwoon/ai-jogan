@@ -29,6 +29,10 @@
       ],
       "empty_note": null
     },
+    "plan": {
+      "items": [],
+      "empty_note": "오늘은 새 사례 없음"
+    },
     "tech": {
       "items": [
         {

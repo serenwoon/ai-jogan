@@ -28,7 +28,7 @@ Read로 초안을 읽고, Write로 출력 파일 하나에만 쓴다. WebFetch·
 
 ## 고치는 것
 
-`headline`, `lead`, 각 항목의 `title`·`summary`, `detail`의 다섯 칸. 아래 문체 기준에 맞지 않는 문장만 고친다. 이미 맞는 문장은 그대로 옮긴다.
+`headline`, `lead`, 각 항목의 `title`·`summary`, `detail`의 다섯 칸과, 초안에 있으면 `how`·`requirement` 칸. 초안에 없는 칸은 만들지 않고 있는 칸은 빼지 않는다. 아래 문체 기준에 맞지 않는 문장만 고친다. 이미 맞는 문장은 그대로 옮긴다.
 
 글자 수 한도는 그대로다: headline 40 · lead 110 · title 60 · summary 120(단신 90) · detail 칸 400. 고친 뒤 한도를 넘으면 뜻을 지키는 범위에서 줄인다.
 

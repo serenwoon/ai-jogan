@@ -9,12 +9,13 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-CORNERS: tuple[str, ...] = ("one_line", "tech", "briefs", "automation", "github", "try_this", "term")
+CORNERS: tuple[str, ...] = ("one_line", "plan", "tech", "briefs", "automation", "github", "try_this", "term")
 # 단신 코너. 항목에 detail 이 없고 상세 페이지도 만들지 않는다. 제목이 원문으로 바로 이어진다.
 LIGHT_CORNERS: frozenset[str] = frozenset({"briefs"})
 
 CORNER_LABELS: dict[str, str] = {
     "one_line": "오늘의 한 줄",
+    "plan": "AI 기획",
     "tech": "기술·모델 동향",
     "briefs": "단신",
     "automation": "업무 자동화 사례",
@@ -25,6 +26,8 @@ CORNER_LABELS: dict[str, str] = {
 
 EMPTY_NOTE = "오늘은 새 사례 없음"
 DETAIL_KEYS = ("what", "why_now", "use_at_work", "lesson", "caution")
+# 있으면 싣는 칸. how 는 기술 코너의 작동 원리, requirement 는 기획 코너의 요구사항 문장 예시.
+OPTIONAL_DETAIL_KEYS = ("how", "requirement")
 
 HEADLINE_MAX = 40
 LEAD_MAX = 110
@@ -39,7 +42,8 @@ CHARS_PER_MINUTE = 500
 # 코너별 항목 수 (최소, 최대). 최소가 0인 코너만 비울 수 있다.
 ITEM_COUNTS: dict[str, tuple[int, int]] = {
     "one_line": (1, 1),
-    "tech": (1, 2),
+    "plan": (0, 3),
+    "tech": (1, 3),
     "briefs": (0, 5),
     "automation": (0, 1),
     "github": (0, 2),
@@ -49,7 +53,7 @@ ITEM_COUNTS: dict[str, tuple[int, int]] = {
 
 
 def corner_of(d: dict, key: str) -> dict:
-    """그 코너의 {"items", "empty_note"}. 코너가 없는 옛 호(2026-12 이전에는 tech·briefs 가 없다)는 빈 코너로 본다."""
+    """그 코너의 {"items", "empty_note"}. 코너가 없는 옛 호(2026-12-11 이전에는 tech·briefs, 2026-12-31 이전에는 plan 이 없다)는 빈 코너로 본다."""
     corners = d.get("corners") if isinstance(d, dict) else None
     c = corners.get(key) if isinstance(corners, dict) else None
     if isinstance(c, dict) and isinstance(c.get("items"), list):
@@ -167,6 +171,9 @@ def _check_item(item, where: str, seen_ids: set[str], out: list[str], light: boo
             if key not in detail:
                 out.append(f"{where}: detail.{key}이(가) 없습니다.")
             else:
+                _check_text(detail[key], f"{where}: detail.{key}", DETAIL_MAX, out, required=False)
+        for key in OPTIONAL_DETAIL_KEYS:
+            if key in detail:
                 _check_text(detail[key], f"{where}: detail.{key}", DETAIL_MAX, out, required=False)
 
     sources = item.get("sources")

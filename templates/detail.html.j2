@@ -95,8 +95,13 @@
 {% if v.blocks.why_now %}<h2>{{ v.blocks.why_now.heading }}</h2>
 {{ para(v.blocks.why_now) }}
 {% endif %}
+{% if v.blocks.how %}<h2>{{ v.blocks.how.heading }}</h2>
+{{ para(v.blocks.how) }}
+{% endif %}
 </div>
 {% if v.blocks.use_at_work %}<section class="work"><h2>{{ v.blocks.use_at_work.heading }}</h2>{{ para(v.blocks.use_at_work) }}</section>
+{% endif %}
+{% if v.blocks.requirement %}<section class="work"><h2>{{ v.blocks.requirement.heading }}</h2>{{ para(v.blocks.requirement) }}</section>
 {% endif %}
 {% if v.blocks.lesson %}<section class="lesson"><h2>{{ v.blocks.lesson.heading }}</h2>{{ para(v.blocks.lesson) }}</section>
 {% endif %}

@@ -117,3 +117,12 @@ def test_style_notes_name_the_place_and_scan_detail_lines():
     first(d, "tech")["detail"]["what"] = "- 연구팀은 소형 모델 공개\n- 오류가 줄었다"
     notes = style_notes(d)
     assert any(n.startswith("tech 'small-model-on-laptop' what: 평서형") and "오류가 줄었다" in n for n in notes)
+
+
+def test_polish_may_not_drop_or_add_optional_detail():
+    polished = ok()
+    del first(polished, "plan")["detail"]["requirement"]
+    assert any("상세 칸 구성" in p for p in polish_problems(ok(), polished))
+    polished = ok()
+    first(polished, "tech")["detail"]["how"] = "입력 37건을 나누어 요약"
+    assert any("37" in p for p in polish_problems(ok(), polished))

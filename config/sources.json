@@ -1,5 +1,10 @@
 {
   "rss": [
+    {"name": "요즘IT", "group": "기획", "undated_take": 3, "url": "https://yozm.wishket.com/magazine/feed/"},
+    {"name": "토스 기술 블로그", "group": "사례", "max_age_hours": 96, "url": "https://toss.tech/rss.xml"},
+    {"name": "SVPG", "group": "기획", "max_age_hours": 168, "url": "https://www.svpg.com/feed/"},
+    {"name": "Lenny's Newsletter", "group": "기획", "max_age_hours": 96, "url": "https://www.lennysnewsletter.com/feed"},
+    {"name": "Product Compass", "group": "기획", "max_age_hours": 168, "url": "https://www.productcompass.pm/feed"},
     {"name": "OpenAI", "group": "공식", "url": "https://openai.com/news/rss.xml"},
     {"name": "Anthropic", "group": "공식", "max_age_hours": 96, "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"},
     {"name": "Anthropic Engineering", "group": "공식", "max_age_hours": 96, "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml"},

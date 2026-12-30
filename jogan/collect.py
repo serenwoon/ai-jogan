@@ -64,18 +64,25 @@ def _collect_rss(feed: dict, now: datetime, max_age: timedelta, http: Http) -> l
     if not parsed.version:  # 피드 형식으로 인식되지 않은 응답(HTML 오류 페이지 등)
         raise ValueError("피드로 읽히지 않는 응답")
     out: list[Candidate] = []
+    undated_left = int(feed.get("undated_take", 0))  # 날짜를 안 주는 피드는 맨 위 몇 건만 받는다
     for entry in parsed.entries:
         stamp = entry.get("published_parsed") or entry.get("updated_parsed")
         link = (entry.get("link") or "").strip()
         title = " ".join((entry.get("title") or "").split())
-        if not stamp or not link or not title:
-            continue  # 날짜를 못 읽으면 48시간 안인지 알 수 없다
-        published = datetime(*stamp[:6], tzinfo=UTC)
-        if now - published > max_age:
+        if not link or not title:
             continue
+        if stamp:
+            published = datetime(*stamp[:6], tzinfo=UTC)
+            if now - published > max_age:
+                continue
+        elif undated_left > 0:
+            published = None
+            undated_left -= 1
+        else:
+            continue  # 날짜를 못 읽으면 48시간 안인지 알 수 없다
         out.append({
             "id": "", "kind": "article", "group": feed.get("group", ""), "title": title,
-            "url": normalize_url(link), "source": feed["name"], "published": published.isoformat(),
+            "url": normalize_url(link), "source": feed["name"], "published": published.isoformat() if published else None,
             "stars": None, "stars_delta": None, "text_file": None,
         })
     return out
@@ -291,7 +298,7 @@ def collect_all(cfg: dict, today: date, stars_path: Path, http: Http, *,
         except Exception as exc:
             failed.append({"source": feed["name"], "error": _err(exc)})
             continue
-        found.sort(key=lambda c: c["published"], reverse=True)
+        found.sort(key=lambda c: c["published"] or "", reverse=True)
         per_feed.append(found)
         takes.append(max(1, int(feed.get("per_round", 1))))
     # 출처마다 최신 글부터 한 건씩 돌아가며 놓는다. 하루 수십 건을 내는 매체가 공식 블로그를 밀어내지 않는다.

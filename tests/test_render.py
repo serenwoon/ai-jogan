@@ -376,3 +376,12 @@ def test_index_shows_each_day_lead_image_from_images_json(tmp_path):
     html = (docs / "index.html").read_text(encoding="utf-8")
     assert f'src="{IMG}"' in html and f'src="{IMG}?y"' in html
     assert html.count("<img") == 2
+
+
+def test_plan_and_tech_pages_show_their_own_sections(tmp_path):
+    docs = tmp_path / "docs"
+    render_site(OK, SITE, docs, tmp_path / "issues")
+    plan = (docs / "2026-10-28" / "agent-callers.html").read_text(encoding="utf-8")
+    tech = (docs / "2026-10-28" / "small-model-on-laptop.html").read_text(encoding="utf-8")
+    assert "AI 기획" in plan and "요구사항 문장 예시" in plan and "작동 원리" not in plan
+    assert "작동 원리" in tech and "요구사항 문장 예시" not in tech

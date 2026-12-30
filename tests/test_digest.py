@@ -31,7 +31,7 @@ def has(violations, word):
 
 
 def test_corners_order():
-    assert CORNERS == ("one_line", "tech", "briefs", "automation", "github", "try_this", "term")
+    assert CORNERS == ("one_line", "plan", "tech", "briefs", "automation", "github", "try_this", "term")
 
 
 def test_valid_fixture_passes():
@@ -279,14 +279,33 @@ def test_lead_counts_toward_reading_time():
     assert reading_minutes(d) > short and base > 0
 
 
-def test_tech_corner_needs_one_or_two_items():
+def test_tech_corner_needs_one_to_three_items():
     d = ok()
     d["corners"]["tech"] = {"items": [], "empty_note": "오늘은 새 사례 없음"}
     assert has(validate_digest(d, TODAY), "tech")
     d = ok()
     item = first_item(d, "tech")
     d["corners"]["tech"]["items"] = [item, {**item, "id": "second"}, {**item, "id": "third"}]
-    assert has(validate_digest(d, TODAY), "tech 코너는 항목이 2개까지")
+    assert validate_digest(d, TODAY) == []
+    d["corners"]["tech"]["items"].append({**item, "id": "fourth"})
+    assert has(validate_digest(d, TODAY), "tech 코너는 항목이 3개까지")
+
+
+def test_plan_corner_may_be_empty_and_holds_three():
+    d = ok()
+    item = first_item(d, "plan")
+    d["corners"]["plan"]["items"] = [{**item, "id": f"p{n}"} for n in range(4)]
+    assert has(validate_digest(d, TODAY), "plan 코너는 항목이 3개까지")
+    d["corners"]["plan"] = {"items": [], "empty_note": "오늘은 새 사례 없음"}
+    assert validate_digest(d, TODAY) == []
+
+
+def test_optional_detail_keys_are_checked_only_when_present():
+    d = ok()
+    first_item(d, "plan")["detail"]["requirement"] = "가" * 401
+    assert has(validate_digest(d, TODAY), "detail.requirement")
+    del first_item(d, "plan")["detail"]["requirement"]
+    assert validate_digest(d, TODAY) == []
 
 
 def test_briefs_have_no_detail_and_shorter_summary():
