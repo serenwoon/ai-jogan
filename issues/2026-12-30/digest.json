@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-30",
+  "headline": "구글, 제미나이 4 모델 2종 코드 탈취 공지",
+  "lead": "구글이 제미나이 4 모델 2종의 코드 탈취를 공지, 확률 점수 산출 모델 공개와 엔비디아 고객사 이탈 조짐이 이어진 하루",
+  "corners": {
+    "one_line": {
+      "items": [
+        {
+          "id": "gemini4-code-theft",
+          "title": "구글, 제미나이 4 모델 2종의 코드 탈취 피해 공지",
+          "summary": "구글은 12월 24~25일 클라우드 테스트 환경 침입으로 제미나이 4 하이드로젠·카본의 코드가 복사된 사실을 공지, 가중치 유출 여부는 미공개",
+          "tags": ["보안", "모델"],
+          "detail": {
+            "what": "- 구글은 12월 29일 직원 인증 정보 관련 취약점을 통해 독립 테스트 환경이 침입당한 사실 공지\n- 공격자는 12월 24~25일 제미나이 4 하이드로젠과 카본의 코드 복사본 확보\n- 구글 발표 기준 모델 조작·내부자 개입·고객 및 학습 데이터 접근 정황 미발견",
+            "why_now": "- 기존에는 응답을 대량 수집하는 무단 증류가 주된 위협이었으나, 이번에는 내부 시스템 침입으로 모델 코드를 직접 탈취\n- 12-27 암호 분석 악용 차단 장치, 12-29 미스트랄 침해 공지에 이어 AI 기업 보안 이슈 지속",
+            "use_at_work": "- 외부 AI 서비스 도입 검토 시 공급사의 침해 공지 이력과 데이터 보관 범위를 점검표에 포함\n- 사내 AI 계정 발급 시 인증 정보 관리 기준 재확인",
+            "lesson": "- 모델 공급사 보안 사고는 이용 기업의 점검 항목에 속하며, 공시와 후속 발표 확인 필요",
+            "caution": "- 가중치 유출 여부 미공개이므로 피해 범위는 미확인\n- 알파벳은 미국 증권거래위원회에 중대 사고로 공시, 수사기관 조사 진행 중"
+          },
+          "sources": [
+            {"title": "구글, 해킹으로 제미나이 2종 코드 유출...'가중치' 탈취 여부 미공개", "url": "https://www.aitimes.com/news/articleView.html?idxno=218989"},
+            {"title": "Hacker steals code from two of Google's Gemini AI models", "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "tech": {
+      "items": [
+        {
+          "id": "gemini-decision-2",
+          "title": "구글, 답변 대신 확률 점수를 출력하는 제미나이 디시전 2 공개",
+          "summary": "구글은 문서·영상의 예·아니오 판정을 한 단계의 확률 점수로 산출하는 제미나이 디시전 2를 공개, 입력 100만 토큰당 0.10달러",
+          "tags": ["모델"],
+          "detail": {
+            "what": "- 구글은 12월 텍스트·이미지·음성·영상·PDF를 입력받아 예·아니오, 객관식, 평가 기준 질문에 보정된 확률 점수를 직접 출력하는 모델 공개\n- 문장을 한 글자씩 생성하지 않고 점수만 산출\n- 이전 판 대비 Artificial Analysis 결정 지수 13점 상승, 더 빠른 속도로 동일 가격 유지(입력 100만 토큰당 0.10달러, 출력 토큰 요금 없음)",
+            "why_now": "- 12-19 제미나이 헬륨 공개에 이어 12월 구글 모델 출시 흐름의 일부\n- 같은 방식의 9B 오픈웨이트(가중치를 내려받아 쓰는 공개 방식) 모델 MOBIUS-1 Flash는 Decision Bench 93.1%(개발사 측정 기준) 보고",
+            "use_at_work": "- 접수 서류의 요건 충족 여부 분류 시 판정 기준 문장을 질문으로 입력하여 예·아니오 점수 확인\n- 점수가 낮은 건만 담당자 검토로 이관",
+            "lesson": "- 문장 생성 대신 점수 산출로 분류 업무를 처리하는 모델 유형 등장, 판정 기준을 문장으로 쓰는 능력이 관건",
+            "caution": "- 속도·정확도 수치는 회사 발표 기준이며 외부 검증 미확인\n- 점수의 보정 정도는 자사 업무 데이터로 직접 점검 필요"
+          },
+          "sources": [
+            {"title": "The latest AI news we announced in December 2026", "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026"},
+            {"title": "[AINews] #DeClaude", "url": "https://latent.space/p/ainews-declaude"}
+          ]
+        },
+        {
+          "id": "ai-langlands-proof-claim",
+          "title": "익명 저자, AI 보조 랭글랜즈 프로그램 부분 증명 공개",
+          "summary": "익명 저자는 코드 약 1,800만 줄·데이터 100GB 가까운 AI 보조 증명을 깃허브에 공개, MIT 서덜랜드 교수의 검토에서 오류 미발견",
+          "tags": ["논문", "미검증"],
+          "detail": {
+            "what": "- 익명 저자는 수에 관한 문제를 기하 문제로 옮기는 랭글랜즈 프로그램의 일부를 증명했다고 주장하는 코드 공개\n- 저장소 규모는 코드 1,800만 줄, 데이터 100GB 가까이\n- 번역이 성립하는 범위를 기존보다 훨씬 넓게 입증했다는 주장",
+            "why_now": "- 12-21 구글 리서치의 연구 수준 증명 발굴에 이어 AI 수학 증명 사례 추가\n- 규모가 사람의 검토 범위를 넘어 AI가 검증을 병행하는 형태",
+            "use_at_work": "- 검증 중인 외부 자료를 보고서에 인용할 시 검증 완료 여부를 병기",
+            "lesson": "- AI 산출물의 규모가 사람의 검토 능력을 넘으면 별도 검증 절차 필요",
+            "caution": "- 증명의 성립 여부 미확인(MIT 앤드루 서덜랜드가 AI로 독립 검토 중, 현재까지 오류 미발견)\n- 저자는 익명이며 특정 수학자 추정은 SNS 의견으로 근거 미확인"
+          },
+          "sources": [
+            {"title": "Someone may have proved part of the \"grand unified theory of mathematics\" with AI", "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "briefs": {
+      "items": [
+        {
+          "id": "brief-nvidia-customers",
+          "title": "엔비디아 고객사, 구글·AMD 칩 도입 검토 확대",
+          "summary": "로이터 보도 기준 고객사가 구글·AMD 칩을 검토 중이며, AMD는 쿠다 기반 소프트웨어 127개를 에이전트로 변환 완료",
+          "tags": [],
+          "sources": [
+            {"title": "엔비디아 독주 흔들리나...고객사 이탈 조짐·쿠다 장벽 약화", "url": "https://www.aitimes.com/news/articleView.html?idxno=218995"}
+          ]
+        },
+        {
+          "id": "brief-playstation-ai-training",
+          "title": "소니, 플레이스테이션 개인정보를 AI 학습에 활용 명시",
+          "summary": "소니는 9월 29일 시행한 개인정보 정책 10판에 AI 학습 활용을 명시, AI 학습 거부 설정은 미제공",
+          "tags": [],
+          "sources": [
+            {"title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of", "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"}
+          ]
+        },
+        {
+          "id": "brief-declaude-followup",
+          "title": "클로드 기기 점검 논란 후속, 앤트로픽 이탈 운동 확산",
+          "summary": "12-29 기기 점검 시험 종료 후 해커뉴스 상위 22건 중 5건이 앤트로픽 관련이며, 시험은 12월 15~27일 계정 10% 미만 대상",
+          "tags": [],
+          "sources": [
+            {"title": "[AINews] #DeClaude", "url": "https://latent.space/p/ainews-declaude"}
+          ]
+        },
+        {
+          "id": "brief-meta-wang-remarks",
+          "title": "메타 AI 책임자, 비공개 발언 보도 후 사과",
+          "summary": "뉴욕타임스가 메타 최고 AI 책임자 왕의 창업자 대상 비공개 발언을 보도, 왕은 표현을 사과하고 맥락 왜곡이라고 주장",
+          "tags": [],
+          "sources": [
+            {"title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture", "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "automation": {
+      "items": [
+        {
+          "id": "aws-reuse-layer",
+          "title": "AWS, AI 자산 재사용 계층을 구축하여 100건 이상 자산 관리",
+          "summary": "AWS 팀은 보안 검토 상태를 붙인 재사용 자산 카탈로그를 구축, 100건 이상의 자산을 의도 기반으로 탐색·추천하며 권한은 API에서 통제",
+          "tags": ["사례"],
+          "detail": {
+            "what": "- AWS는 고객 현장 배치 엔지니어가 교대할 시 구축 자산이 사라지는 문제의 해결용 Reuse Layer 구축\n- 저장소·레지스트리의 자산을 수집하여 요약·분류와 함께 보안 검토 상태·사용 이력을 부착, 사람과 AI 에이전트가 의도로 탐색\n- 관리 자산 100건 이상, 공개 구성 요소 23종(DoorDash·Ricoh의 구축 기간 수개월→수주 단축 사례 언급)",
+            "why_now": "- 12-16 DXC, 12-29 WEX 사례와 같이 에이전트 도입 시 통제 계층을 먼저 구축하는 흐름",
+            "use_at_work": "- 팀 문서 양식·프롬프트 모음 정리 시 검토 상태와 사용 이력을 목록에 병기하여 재사용 대상 선별",
+            "lesson": "- 재사용 자산은 모으는 일보다 신뢰 정보(검토 여부)를 붙이는 일이 탐색 효율을 좌우",
+            "caution": "- AWS 자체 구축 사례이며 재사용률·매출 기여 수치는 본문 범위에서 미확인\n- AWS 서비스 중심 구조로 타 환경 이식 시 별도 검토 필요"
+          },
+          "sources": [
+            {"title": "Reuse Layer: What compounds when AI engineers leave the room", "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "github": {
+      "items": [
+        {
+          "id": "claymation-skill",
+          "title": "장면 설명만으로 점토 질감 영상을 만드는 에이전트 스킬",
+          "summary": "claymation은 코딩 에이전트가 점토 애니메이션을 렌더링하도록 가르치는 three.js 키트 및 스킬, 별 1,902개(하루 733 증가)",
+          "tags": ["스킬", "라이선스 미확인"],
+          "detail": {
+            "what": "- 장면을 글로 설명하면 에이전트가 형태·조명·움직임(초당 12포즈)을 코드로 작성하여 영상 렌더링\n- 내려받은 3D 모델과 영상 AI 미사용, 설치는 npx skills add fournarin/claymation(Node 22.20 이상)\n- 제작자 공개 기준 장면당 에이전트 소요 시간 3~21분",
+            "why_now": "- 12-24 영상 구축 스킬에 이어 에이전트용 창작 스킬이 화제 저장소에 재등장",
+            "use_at_work": "- 발표 자료 표지에 반복 영상이 필요할 시 장면 한 문장을 에이전트에 입력하여 6초 루프 초안 확보",
+            "lesson": "- 도구 사용법을 스킬로 배포하고 실패 사례까지 공개한 점이 신뢰 근거",
+            "caution": "- 라이선스 미확인으로 사내 사용 전 확인 필요\n- 스킬 설치는 외부 코드 실행에 해당하므로 사전 검토 필요(12-22 JFrog의 악성 스킬 적발 참고)"
+          },
+          "sources": [
+            {"title": "fournarin/claymation", "url": "https://github.com/fournarin/claymation"}
+          ]
+        },
+        {
+          "id": "openfactory-multi-agent",
+          "title": "여러 AI 코딩 도구를 한 터미널에서 구축·검토로 분업시키는 도구",
+          "summary": "OpenFactory는 클로드 코드·코덱스 등을 한 터미널에 연결하여 한 AI는 구축, 다른 AI는 검토하도록 구성, 별 1,195개",
+          "tags": ["에이전트 도구", "라이선스 미확인"],
+          "detail": {
+            "what": "- 이미 구독 중인 AI 도구를 연결하고 5시간·주간 사용 한도를 한 화면에 표시\n- 역할·워크플로·점검·한도·기준·수치의 6개 구성 요소를 사용자 소유의 일반 파일로 관리\n- 금전·접근 권한·삭제·운영 반영은 사람 승인 대기",
+            "why_now": "- 12-17 장시간 자율 에이전트 팀 프레임워크에 이어 다중 에이전트 분업 도구 확산",
+            "use_at_work": "- 보고서 초안 작성 시 한 AI는 작성, 다른 AI는 검토를 맡기고 승인 항목만 직접 확인",
+            "lesson": "- 작성 AI와 검토 AI를 분리하고 위험 판단은 사람이 보유하는 구조가 핵심",
+            "caution": "- 라이선스 미확인\n- 작성자가 직접 사용한 도구는 클로드 코드·코덱스뿐이며 나머지는 미검증"
+          },
+          "sources": [
+            {"title": "AgentlyLabs/OpenFactory", "url": "https://github.com/AgentlyLabs/OpenFactory"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "try_this": {
+      "items": [
+        {
+          "id": "try-probability-score",
+          "title": "서류 5건을 확률 점수로 분류하도록 AI에 요구",
+          "summary": "판정 기준 한 문장과 서류 5건을 AI에 주고 예일 확률(%)과 근거 한 줄을 요구하여 낮은 건만 직접 확인",
+          "tags": [],
+          "detail": {
+            "what": "- 서류 5건과 판정 기준 한 문장(예: 서명란 기재 여부)을 AI에 제공\n- 서류별로 기준 충족 확률(%)과 근거 한 줄 출력 요구\n- 확률이 낮은 서류만 직접 대조",
+            "why_now": "- 12월 구글 제미나이 디시전 2 공개로 점수 산출형 판정 방식 주목",
+            "use_at_work": "- 경비 영수증 접수 시 증빙 첨부 여부를 같은 방식으로 점검",
+            "lesson": "- 예·아니오 답보다 확률 점수가 사람 확인 대상을 가르는 기준으로 유용",
+            "caution": "- 챗 모델이 말한 확률은 보정되지 않은 추정치이므로 사람의 판정 결과와 대조 필요\n- 개인정보 포함 서류는 사내 승인 도구에서만 처리"
+          },
+          "sources": [
+            {"title": "The latest AI news we announced in December 2026", "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026"}
+          ]
+        }
+      ],
+      "empty_note": null
+    },
+    "term": {
+      "items": [
+        {
+          "id": "term-distillation",
+          "title": "증류(distillation)",
+          "summary": "증류는 대형 모델의 응답을 대량 수집하여 다른 모델을 학습시키는 기법이며, 허가 없는 증류는 기술 탈취 수단으로 지목",
+          "tags": [],
+          "detail": {
+            "what": "- 증류는 성능이 높은 모델의 응답을 모아 다른 모델이 모방하도록 학습시키는 방식\n- 구글은 AI 기업 모델에 대한 무단 접근·증류·코드 탈취 시도를 다수 확인했다고 공지",
+            "why_now": "- 12-29 구글 발표에서 무단 증류 감지와 신속한 계정 제재가 방어 수단으로 언급",
+            "use_at_work": "- 외부 AI 서비스 이용 약관 검토 시 응답을 다른 모델 학습에 쓰는 행위의 금지 조항 확인",
+            "lesson": "- 모델 응답도 보호 대상 자산이며 공급사가 이용 패턴을 감시하는 이유",
+            "caution": "- 증류 자체는 합법적 활용도 존재하므로 허가 여부가 쟁점\n- 이번 구글 사건은 증류가 아닌 코드 직접 탈취"
+          },
+          "sources": [
+            {"title": "구글, 해킹으로 제미나이 2종 코드 유출...'가중치' 탈취 여부 미공개", "url": "https://www.aitimes.com/news/articleView.html?idxno=218989"}
+          ]
+        }
+      ],
+      "empty_note": null
+    }
+  }
+}
