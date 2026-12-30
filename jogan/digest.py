@@ -117,6 +117,47 @@ def reading_minutes(d: dict) -> int:
     return -(-chars // CHARS_PER_MINUTE)
 
 
+_CHART_NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def clean_chart(item: dict) -> dict | None:
+    """항목의 막대그래프를 화면에 그릴 꼴로 돌려준다. 하나라도 이상하면 None 이고, 그래프만 빠진 채 호가 나간다.
+
+    막대에 적는 숫자는 그 항목의 글에 이미 있는 숫자여야 한다. 그래프에만 있는 숫자는 싣지 않는다.
+    """
+    chart = item.get("chart")
+    rows = chart.get("rows") if isinstance(chart, dict) else None
+    caption = chart.get("caption") if isinstance(chart, dict) else None
+    if not isinstance(caption, str) or not 0 < len(caption.strip()) <= 40:
+        return None
+    if not isinstance(rows, list) or not 2 <= len(rows) <= 4:
+        return None
+    detail = item.get("detail")
+    texts = [item.get("title"), item.get("summary"), *(detail.values() if isinstance(detail, dict) else [])]
+    known = {n.replace(",", "") for t in texts if isinstance(t, str) for n in _CHART_NUM_RE.findall(t)}
+    out = []
+    for row in rows:
+        if not isinstance(row, dict):
+            return None
+        label, text, value = row.get("label"), row.get("text"), row.get("value")
+        if not isinstance(label, str) or not 0 < len(label.strip()) <= 12:
+            return None
+        if not isinstance(text, str) or not 0 < len(text.strip()) <= 12:
+            return None
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value < 1e15:
+            return None
+        numbers = {n.replace(",", "") for n in _CHART_NUM_RE.findall(text)}
+        if not numbers or not numbers <= known:
+            return None
+        out.append({"label": label.strip(), "text": text.strip(), "value": value})
+    percent = all(r["text"].endswith("%") and r["value"] <= 100 for r in out)
+    top = 100 if percent else max(r["value"] for r in out)
+    if top <= 0:
+        return None
+    return {"caption": caption.strip(),
+            "rows": [{**r, "width": round(100 * r["value"] / top, 1)} for r in out]}
+
+
 def _check_text(value, label: str, max_len: int, out: list[str], required: bool = True,
                 single_line: bool = False) -> None:
     if not isinstance(value, str):

@@ -1,0 +1,27 @@
+{#- 웹 페이지 세 종류가 함께 쓰는 모양. 글꼴은 docs/font/ 의 페이퍼로지(SIL OFL). root 는 docs/ 까지의 상대 경로다. -#}
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url({{ root }}font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url({{ root }}font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url({{ root }}font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>

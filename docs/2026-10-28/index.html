@@ -4,90 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 조간 10/28(수) — 위키백과, AI 글 걸러내기 3년째</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8432a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%EC%A1%B0%3C/text%3E%3C/svg%3E">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
 <style>
-  body { margin: 0; background: #f2efe8; }
-  a:hover { opacity: .75; }
-</style></head>
-<body style="margin:0;padding:0;background:#f2efe8;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f2efe8" style="background:#f2efe8;">
-<tr><td align="center" style="padding:20px 10px 28px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fffdf8" style="max-width:600px;background:#fffdf8;text-align:left;">
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(../font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(../font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(../font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>
+<style>
+nav{background:#15171c;color:#fff}nav .w{display:flex;flex-wrap:wrap;gap:0 22px}nav a{padding:10px 0;min-height:44px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+.lead{font-size:18px;font-weight:600;padding-top:24px}
+.hero{display:grid;gap:22px;padding-top:24px}.hero h2{font-size:clamp(28px,5.2vw,48px)}.hero h2 a,h3 a{text-decoration:none}.hero h2 a:hover,h3 a:hover{text-decoration:underline}.hero .day{font-weight:600;color:var(--mut);margin-bottom:8px}.hero .s{margin-top:14px;font-size:18px}
+.go{margin-top:10px;font-weight:600;color:var(--c)}.go a{text-decoration:none;display:inline-block;padding:6px 0}
+.two{display:grid;gap:36px;padding-top:36px;align-items:start}
+section>h2{border-top:8px solid var(--c);padding-top:12px;font-size:32px;color:var(--c)}
+article{padding:20px 0;border-bottom:1px solid var(--line)}.pic{display:block;margin-bottom:14px}h3{font-size:22px;margin:2px 0 6px}.brief{padding:14px 0}.brief h3{font-size:19px}
+.term{background:var(--sun);color:#15171c;border-radius:8px;padding:18px 20px;margin-top:36px;--c:#15171c;--ink:#15171c;--bg:#fff;--soft:transparent}.term>h2{border:0;padding:0;font-size:18px}.term article{border:0;padding:4px 0 0}.term h3{font-size:34px}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr;gap:44px}.two>section:only-child{grid-column:1/-1}.two>section:only-child .cards{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.hero{grid-template-columns:1.1fr 1fr;align-items:center;gap:36px}.term article{display:grid;grid-template-columns:260px 1fr;column-gap:32px;align-content:start}.term .pic{grid-row:1/6;margin:0}}
+</style>
+</head>
+<body>
+<header class="mast"><svg class="sun" viewBox="0 0 400 220" aria-hidden="true"><g stroke="#15171c" stroke-width="5" stroke-linecap="round"><path d="M329 205L388 197"/><path d="M319 173L366 155"/><path d="M296 143L343 102"/><path d="M272 114L299 83"/><path d="M242 99L264 41"/><path d="M214 93L220 56"/><path d="M186 93L178 31"/><path d="M158 99L145 64"/><path d="M128 114L94 62"/><path d="M104 143L79 117"/><path d="M81 173L31 148"/><path d="M71 205L35 200"/></g><circle cx="200" cy="220" r="106" fill="#e8492a"/></svg><div class="w"><h1>AI 조간</h1><p>2026년 10월 28일 수요일<br>2분 읽기</p></div></header>
+<nav><div class="w"><a href="#automation">업무 자동화 사례</a><a href="#github">깃허브·스킬 픽</a><a href="#try_this">10분 따라 하기</a><a href="#term">1분 용어</a><a href="../index.html">지난 호</a></div></nav>
+<main class="w">
+<div class="hero" id="one_line"><a href="wikipedia-ai-cleanup.html" tabindex="-1" aria-hidden="true"><svg class="art" viewBox="0 0 400 220" aria-hidden="true"><g class="l"><path d="M291 177L335 171"/><path d="M284 152L307 141"/><path d="M270 130L303 101"/><path d="M250 113L264 91"/><path d="M226 102L238 60"/><path d="M200 98L200 72"/><path d="M174 102L162 60"/><path d="M150 113L136 91"/><path d="M130 130L97 101"/><path d="M116 152L93 141"/><path d="M109 177L65 171"/></g><path class="c" d="M126 190a74 74 0 0 1 148 0z"/><path class="l" d="M60 190h280"/></svg></a><div><p class="day">오늘의 한 줄</p><h2><a href="wikipedia-ai-cleanup.html">위키백과 편집자들, AI가 쓴 글을 3년째 걸러내고 있다</a></h2><p class="s">위키백과 자원봉사자들이 2023년 말부터 AI 글을 지워 왔다. 탐지 업체 추정으로 새 글 중 AI 비율은 2025년 말 약 20%에서 올해 초 15~16%로 내렸다.</p><p class="go"><a href="wikipedia-ai-cleanup.html">자세히 읽기 →</a></p></div></div>
+<div class="two"><section id="automation" class="automation"><h2>업무 자동화 사례</h2>
+<div class="cards"><article>
+<a class="pic" href="samjjeomsam-carter.html" tabindex="-1" aria-hidden="true"><svg class="art" viewBox="0 0 400 220" aria-hidden="true"><path class="l" d="M200 26v28M118 112H88v36M282 112h30v36"/><circle class="s" cx="200" cy="24" r="10"/><rect class="c" x="136" y="52" width="128" height="78" rx="14"/><rect class="b" x="152" y="70" width="96" height="40" rx="8"/><circle class="i" cx="178" cy="90" r="9"/><circle class="i" cx="222" cy="90" r="9"/><rect class="i" x="120" y="140" width="160" height="50" rx="10"/><circle class="s" cx="200" cy="165" r="11"/></svg></a>
+<p class="tag">사내 플랫폼 · 비용 통제</p><h3><a href="samjjeomsam-carter.html">삼쩜삼, 사내 AI 에이전트 8개를 한 창구로 묶었다</a></h3>
+<p>삼쩜삼이 사내 AI 통합 플랫폼 카터에서 에이전트 8개를 운영한다. 회사 설명으로는 AI 운영비를 최대 45% 줄였다.</p>
 
-<tr><td style="padding:28px 24px 0;">
-<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;color:#8b8478;letter-spacing:0.5px;">2026년 10월 28일 수요일 · 2분 읽기</div>
-<div style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:34px;line-height:1.2;font-weight:700;color:#1f1d1a;letter-spacing:-1px;margin:6px 0 0;">AI 조간</div>
-<div style="border-top:3px double #1f1d1a;margin:14px 0 0;font-size:0;line-height:0;">&nbsp;</div>
-</td></tr>
+<p class="go"><a href="samjjeomsam-carter.html">자세히 읽기 →</a></p>
+</article>
+</div></section></div>
+<div class="two"><section id="github" class="github"><h2>깃허브·스킬 픽</h2>
+<div class="cards"><article>
+<a class="pic" href="answer-me-with-html.html" tabindex="-1" aria-hidden="true"><svg class="art" viewBox="0 0 400 220" aria-hidden="true"><rect class="i" x="66" y="32" width="268" height="156" rx="10"/><circle class="c" cx="88" cy="52" r="6"/><circle class="s" cx="108" cy="52" r="6"/><circle class="b" cx="128" cy="52" r="6"/><path class="w" d="M116 92l-24 24 24 24M152 146l22-62M208 92l24 24-24 24"/><rect class="c" x="256" y="88" width="54" height="12"/><rect class="s" x="256" y="112" width="38" height="12"/><rect class="b" x="256" y="136" width="48" height="12"/></svg></a>
+<p class="tag">스킬 · Claude Code</p><h3><a href="answer-me-with-html.html">AI 답을 한 장짜리 웹페이지로 바꿔 주는 스킬</a></h3>
+<p>스킬 answer-me-with-html은 AI가 마크다운 초안만 쓰면 도구가 웹페이지를 만든다. 제작자 측정으로 출력 토큰이 평균 4,893개에서 612개로 줄었다.</p>
 
-<tr><td style="padding:20px 24px 4px;">
-<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">오늘의 한 줄</div>
-<a href="wikipedia-ai-cleanup.html" style="text-decoration:none;"><img src="https://spectrum.ieee.org/media-library/surreal-collage-of-a-womans-face-with-geometric-shapes-pencil-and-wikipedia-globe.png?id=68486571&amp;width=1200&amp;height=600&amp;coordinates=0%2C167%2C0%2C168" alt="위키백과 편집자들, AI가 쓴 글을 3년째 걸러내고 있다" width="552" style="display:block;width:100%;max-width:552px;height:auto;border:0;margin:12px 0 0;"></a><div style="margin:14px 0 0;"><a href="wikipedia-ai-cleanup.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:23px;line-height:1.4;font-weight:700;color:#1f1d1a;text-decoration:none;letter-spacing:-0.5px;">위키백과 편집자들, AI가 쓴 글을 3년째 걸러내고 있다</a></div>
-<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;margin:10px 0 0;">위키백과 자원봉사자들이 2023년 말부터 AI 글을 지워 왔다. 탐지 업체 추정으로 새 글 중 AI 비율은 2025년 말 약 20%에서 올해 초 15~16%로 내렸다.</div>
-<div style="margin:10px 0 0;"><a href="wikipedia-ai-cleanup.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
-</td></tr>
+<p class="go"><a href="answer-me-with-html.html">자세히 읽기 →</a></p>
+</article>
+<article>
+<a class="pic" href="aihot-industry-site.html" tabindex="-1" aria-hidden="true"><svg class="art" viewBox="0 0 400 220" aria-hidden="true"><rect class="i" x="66" y="32" width="268" height="156" rx="10"/><circle class="c" cx="88" cy="52" r="6"/><circle class="s" cx="108" cy="52" r="6"/><circle class="b" cx="128" cy="52" r="6"/><path class="w" d="M116 92l-24 24 24 24M152 146l22-62M208 92l24 24-24 24"/><rect class="c" x="256" y="88" width="54" height="12"/><rect class="s" x="256" y="112" width="38" height="12"/><rect class="b" x="256" y="136" width="48" height="12"/></svg></a>
+<p class="tag">프레임워크 · 자동 일보</p><h3><a href="aihot-industry-site.html">AI가 알아서 소식을 모아 일보를 쓰는 사이트 뼈대가 공개됐다</a></h3>
+<p>AIHOT은 출처 수집, 선별, 요약, 일보 작성을 자동으로 돌리는 웹사이트 엔진이다. 해외 AI 정보원 18곳이 예시로 들어 있다.</p>
 
-<tr><td style="padding:28px 24px 0;">
-<div style="border-top:1px solid #e7e1d6;padding:16px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">업무 자동화 사례</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;">
-<tr>
-<td valign="top" style="padding:0;">
-<a href="samjjeomsam-carter.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">삼쩜삼, 사내 AI 에이전트 8개를 한 창구로 묶었다</a>
-<div style="margin:6px 0 0;"><span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">사내 플랫폼</span> · <span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">비용 통제</span></div><div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">삼쩜삼이 사내 AI 통합 플랫폼 카터에서 에이전트 8개를 운영한다. 회사 설명으로는 AI 운영비를 최대 45% 줄였다.</div>
-<div style="margin:8px 0 0;"><a href="samjjeomsam-carter.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
-</td>
-<td valign="top" width="104" style="width:104px;padding:4px 0 0 14px;"><a href="samjjeomsam-carter.html" style="text-decoration:none;"><img src="https://cdn.aitimes.com/news/photo/202610/216708_220862_5332.jpg" alt="삼쩜삼, 사내 AI 에이전트 8개를 한 창구로 묶었다" width="104" style="display:block;width:104px;height:auto;border:0;"></a></td></tr>
-</table>
-</td></tr>
-<tr><td style="padding:28px 24px 0;">
-<div style="border-top:1px solid #e7e1d6;padding:16px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">깃허브·스킬 픽</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;">
-<tr>
-<td valign="top" style="padding:0;">
-<a href="answer-me-with-html.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">AI 답을 한 장짜리 웹페이지로 바꿔 주는 스킬</a>
-<div style="margin:6px 0 0;"><span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">스킬</span> · <span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">Claude Code</span></div><div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">스킬 answer-me-with-html은 AI가 마크다운 초안만 쓰면 도구가 웹페이지를 만든다. 제작자 측정으로 출력 토큰이 평균 4,893개에서 612개로 줄었다.</div>
-<div style="margin:8px 0 0;"><a href="answer-me-with-html.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
-</td>
-<td valign="top" width="104" style="width:104px;padding:4px 0 0 14px;"><a href="answer-me-with-html.html" style="text-decoration:none;"><img src="https://opengraph.githubassets.com/81c2241c531e6c21028ea564457feaa726dcac831dbb57bec85eb46f0155a790/QingYunA/answer-me-with-html" alt="AI 답을 한 장짜리 웹페이지로 바꿔 주는 스킬" width="104" style="display:block;width:104px;height:auto;border:0;"></a></td></tr>
-</table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;">
-<tr>
-<td valign="top" style="padding:0;">
-<a href="aihot-industry-site.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">AI가 알아서 소식을 모아 일보를 쓰는 사이트 뼈대가 공개됐다</a>
-<div style="margin:6px 0 0;"><span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">프레임워크</span> · <span style="display:inline-block;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:11px;line-height:1.6;color:#6b655b;background:#f2efe8;padding:0 6px;">자동 일보</span></div><div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">AIHOT은 출처 수집, 선별, 요약, 일보 작성을 자동으로 돌리는 웹사이트 엔진이다. 해외 AI 정보원 18곳이 예시로 들어 있다.</div>
-<div style="margin:8px 0 0;"><a href="aihot-industry-site.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
-</td>
-<td valign="top" width="104" style="width:104px;padding:4px 0 0 14px;"><a href="aihot-industry-site.html" style="text-decoration:none;"><img src="https://repository-images.githubusercontent.com/1393965829/168bf9e1-1ac8-406f-bfe0-3d8b9f514cb4" alt="AI가 알아서 소식을 모아 일보를 쓰는 사이트 뼈대가 공개됐다" width="104" style="display:block;width:104px;height:auto;border:0;"></a></td></tr>
-</table>
-</td></tr>
-<tr><td style="padding:28px 24px 0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5efe3" style="background:#f5efe3;">
-<tr><td style="padding:18px 18px 16px;">
-<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">10분 따라 하기</div>
-<div style="margin:8px 0 0;"><a href="open-one-agent-output.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:18px;line-height:1.45;font-weight:700;color:#1f1d1a;text-decoration:none;">AI가 만든 결과물 하나를 열어 직접 확인해 본다</a></div>
-<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">오늘 AI가 한 일 중 하나를 골라 10분 동안 직접 검산한다. 맞았는지 알 만큼만 알면 충분하다.</div>
-<div style="margin:8px 0 0;"><a href="open-one-agent-output.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
-</td></tr>
-</table>
-</td></tr>
+<p class="go"><a href="aihot-industry-site.html">자세히 읽기 →</a></p>
+</article>
+</div></section><section id="try_this" class="try_this"><h2>10분 따라 하기</h2>
+<div class="cards"><article>
+<a class="pic" href="open-one-agent-output.html" tabindex="-1" aria-hidden="true"><svg class="art" viewBox="0 0 400 220" aria-hidden="true"><rect class="b l" x="74" y="34" width="160" height="156" rx="6"/><path class="l" d="M126 72h84M126 112h84M126 152h48M92 70l8 8 14-16M92 110l8 8 14-16"/><rect class="s" x="92" y="142" width="20" height="20" rx="3"/><path class="c" d="M304 44l28 20-78 108-28-20z"/><path class="i" d="M226 152l28 20-34 16z"/></svg></a>
+<p class="tag">10분 · 검증</p><h3><a href="open-one-agent-output.html">AI가 만든 결과물 하나를 열어 직접 확인해 본다</a></h3>
+<p>오늘 AI가 한 일 중 하나를 골라 10분 동안 직접 검산한다. 맞았는지 알 만큼만 알면 충분하다.</p>
 
-<tr><td style="padding:28px 24px 0;">
-<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;font-weight:700;letter-spacing:0.5px;color:#a8432a;">1분 용어</div>
-<div style="margin:8px 0 0;"><a href="rag-term.html" style="font-family:Noto Serif KR,Nanum Myeongjo,AppleMyungjo,Batang,Georgia,serif;word-break:keep-all;font-size:19px;line-height:1.4;font-weight:700;color:#1f1d1a;text-decoration:none;">검색증강생성(RAG)</a></div>
-<div style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:15px;line-height:1.7;color:#3f3b35;font-size:14px;margin:6px 0 0;">AI가 답하기 전에 자료를 먼저 찾아 읽게 하는 방식이다. 위키백과 편집자는 이 덕에 가짜 출처가 줄었다고 말했다.</div>
-<div style="margin:8px 0 0;"><a href="rag-term.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#a8432a;text-decoration:none;">자세히 읽기 →</a></div>
-</td></tr>
+<p class="go"><a href="open-one-agent-output.html">자세히 읽기 →</a></p>
+</article>
+</div></section></div>
+<section id="term" class="term"><h2>1분 용어</h2>
+<div class="cards"><article>
+<a class="pic" href="rag-term.html" tabindex="-1" aria-hidden="true"><svg class="art" viewBox="0 0 400 220" aria-hidden="true"><path class="b l" d="M200 56c-32-22-78-24-120-14v132c42-10 88-8 120 14 32-22 78-24 120-14V42c-42-10-88-8-120 14z"/><path class="l" d="M200 56v132M104 74c24-4 50-2 74 8M104 104c24-4 50-2 74 8M296 74c-24-4-50-2-74 8"/><path class="c" d="M236 108l58-10v44l-58 12z"/></svg></a>
+<p class="tag">용어</p><h3><a href="rag-term.html">검색증강생성(RAG)</a></h3>
+<p>AI가 답하기 전에 자료를 먼저 찾아 읽게 하는 방식이다. 위키백과 편집자는 이 덕에 가짜 출처가 줄었다고 말했다.</p>
 
-
-<tr><td style="padding:32px 24px 26px;">
-<div style="border-top:1px solid #e7e1d6;padding:14px 0 0;font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:12px;line-height:1.7;color:#8b8478;">
-<a href="../index.html" style="font-family:-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Pretendard,Malgun Gothic,sans-serif;word-break:keep-all;font-size:13px;font-weight:600;color:#1f1d1a;text-decoration:none;">지난 호 모두 보기 →</a><br>
-기사 고르기와 요약은 Claude가 했습니다. 숫자는 원문에서 한 번 더 확인하세요.
-</div>
-</td></tr>
-
-</table>
-</td></tr>
-</table>
+<p class="go"><a href="rag-term.html">자세히 읽기 →</a></p>
+</article>
+</div></section>
+<p class="foot">기사 고르기와 요약은 Claude가 했습니다. 숫자는 원문에서 한 번 더 확인하세요. 그림은 기사 사진이 아니라 주제에 맞춰 그린 장식입니다.</p>
+</main>
 </body>
 </html>

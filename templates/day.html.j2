@@ -1,7 +1,49 @@
-{#- 그날 호의 웹 페이지. 메일과 같은 본문에 상대 링크를 쓰고, 웹이므로 <style> 이 허용된다. -#}
-{% extends "email.html.j2" %}
-{% block head_extra %}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a8432a'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fffdf8' font-family='serif'%3E%EC%A1%B0%3C/text%3E%3C/svg%3E">
+{#- 그날 호의 웹 페이지. 공개 페이지라 기사 사진을 싣지 않고 그림과 막대그래프를 쓴다. -#}
+{% import "_parts.html.j2" as parts %}
+{% set root = "../" %}
+{% set by = {} %}{% for c in v.corners %}{% set _ = by.update({c.key: c}) %}{% endfor %}
+{% macro card(c, it) %}<article>
+<a class="pic" href="{{ it.url }}" tabindex="-1" aria-hidden="true">{{ it.art }}</a>
+{% if it.tags %}<p class="tag">{{ it.tags|join(" · ") }}</p>{% endif %}
+<h3><a href="{{ it.url }}">{{ it.title }}</a></h3>
+<p>{{ it.summary }}</p>
+{{ parts.chart(it.chart) }}
+<p class="go"><a href="{{ it.url }}">{{ v.more }}</a></p>
+</article>{% endmacro %}
+{% macro section(key) %}{% if key in by %}{% set c = by[key] %}<section id="{{ key }}" class="{{ key }}"><h2>{{ c.label }}</h2>
+{% if key == "briefs" %}{% for it in c.entries %}<article class="brief"><h3>{% if it.url %}<a href="{{ it.url }}">{{ it.title }}</a>{% else %}{{ it.title }}{% endif %}</h3><p>{{ it.summary }}</p></article>
+{% endfor %}{% else %}<div class="cards">{% for it in c.entries %}{{ card(c, it) }}
+{% endfor %}</div>{% endif %}</section>{% endif %}{% endmacro %}
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ v.subject }}</title>
+{% include "_style.html.j2" %}
 <style>
-  body { margin: 0; background: #f2efe8; }
-  a:hover { opacity: .75; }
-</style>{% endblock %}
+nav{background:#15171c;color:#fff}nav .w{display:flex;flex-wrap:wrap;gap:0 22px}nav a{padding:10px 0;min-height:44px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+.lead{font-size:18px;font-weight:600;padding-top:24px}
+.hero{display:grid;gap:22px;padding-top:24px}.hero h2{font-size:clamp(28px,5.2vw,48px)}.hero h2 a,h3 a{text-decoration:none}.hero h2 a:hover,h3 a:hover{text-decoration:underline}.hero .day{font-weight:600;color:var(--mut);margin-bottom:8px}.hero .s{margin-top:14px;font-size:18px}
+.go{margin-top:10px;font-weight:600;color:var(--c)}.go a{text-decoration:none;display:inline-block;padding:6px 0}
+.two{display:grid;gap:36px;padding-top:36px;align-items:start}
+section>h2{border-top:8px solid var(--c);padding-top:12px;font-size:32px;color:var(--c)}
+article{padding:20px 0;border-bottom:1px solid var(--line)}.pic{display:block;margin-bottom:14px}h3{font-size:22px;margin:2px 0 6px}.brief{padding:14px 0}.brief h3{font-size:19px}
+.term{background:var(--sun);color:#15171c;border-radius:8px;padding:18px 20px;margin-top:36px;--c:#15171c;--ink:#15171c;--bg:#fff;--soft:transparent}.term>h2{border:0;padding:0;font-size:18px}.term article{border:0;padding:4px 0 0}.term h3{font-size:34px}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr;gap:44px}.two>section:only-child{grid-column:1/-1}.two>section:only-child .cards{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.hero{grid-template-columns:1.1fr 1fr;align-items:center;gap:36px}.term article{display:grid;grid-template-columns:260px 1fr;column-gap:32px;align-content:start}.term .pic{grid-row:1/6;margin:0}}
+</style>
+</head>
+<body>
+<header class="mast">{{ parts.sun() }}<div class="w"><h1>{{ v.mail_title }}</h1><p>{{ v.long_label }}<br>{{ v.minutes }}분 읽기</p></div></header>
+<nav><div class="w">{% for c in v.corners %}{% if c.key != "one_line" %}<a href="#{{ c.key }}">{{ c.label }}</a>{% endif %}{% endfor %}<a href="{{ v.index_url }}">지난 호</a></div></nav>
+<main class="w">
+{% if v.lead %}<p class="lead">{{ v.lead }}</p>{% endif %}
+{% for it in (by.one_line.entries if by.one_line else []) %}<div class="hero" id="one_line"><a href="{{ it.url }}" tabindex="-1" aria-hidden="true">{{ it.art }}</a><div><p class="day">{{ by.one_line.label }}</p><h2><a href="{{ it.url }}">{{ it.title }}</a></h2><p class="s">{{ it.summary }}</p>{{ parts.chart(it.chart) }}<p class="go"><a href="{{ it.url }}">{{ v.more }}</a></p></div></div>
+{% endfor %}
+{% for a, b in [("plan", "tech"), ("automation", "briefs"), ("github", "try_this")] %}{% if a in by or b in by %}<div class="two">{{ section(a) }}{{ section(b) }}</div>
+{% endif %}{% endfor %}
+{{ section("term") }}
+<p class="foot">기사 고르기와 요약은 Claude가 했습니다. 숫자는 원문에서 한 번 더 확인하세요. 그림은 기사 사진이 아니라 주제에 맞춰 그린 장식입니다.</p>
+</main>
+</body>
+</html>

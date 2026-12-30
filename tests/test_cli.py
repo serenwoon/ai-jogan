@@ -926,6 +926,7 @@ def test_images_writes_found_pictures_and_render_uses_them(root, monkeypatch):
     assert saved and set(saved.values()) == {"https://cdn.example.com/lead.jpg"}
     assert cli.main(["render", "--date", DAY], root=root) == 0
     assert 'src="https://cdn.example.com/lead.jpg"' in read(root / ".work" / "email.html")
+    assert "cdn.example.com" not in read(root / "docs" / DAY / "index.html")  # 공개 웹에는 사진을 걸지 않는다
 
 
 def test_images_finding_nothing_is_not_a_failure(root, monkeypatch):

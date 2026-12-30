@@ -69,7 +69,7 @@ def test_email_header_and_corner_titles():
     assert "2026년 10월 28일 수요일 · " in html and "분 읽기" in html
     for name in CORNER_NAMES:
         assert name in html
-    assert "#a8432a" in html
+    assert "#ffc83d" in html
     assert 'style="' in html
 
 
@@ -331,6 +331,8 @@ def test_email_shows_lead_and_side_images(tmp_path):
     assert f'src="{IMG}"' in html
     assert f'src="{IMG}?b"' in html
     assert html.count("<img") == 2
+    _, html = render_email(OK, SITE, {lead: IMG, side: IMG})
+    assert html.count("<img") == 1  # 같은 사진은 한 번만
 
 
 def test_unsafe_image_urls_are_dropped(tmp_path):
@@ -342,16 +344,64 @@ def test_unsafe_image_urls_are_dropped(tmp_path):
         assert "onerror" not in html
 
 
-def test_detail_page_has_hero_image_and_og_image(tmp_path):
-    item = OK["corners"]["automation"]["items"][0]
-    docs = tmp_path / "docs"
-    render_site(OK, SITE, docs, tmp_path / "issues", {item["id"]: IMG})
-    page = (docs / "2026-10-28" / f"{item['id']}.html").read_text(encoding="utf-8")
-    assert f'<img src="{IMG}"' in page
-    assert f'<meta property="og:image" content="{IMG}">' in page
-    other = OK["corners"]["one_line"]["items"][0]
-    page = (docs / "2026-10-28" / f"{other['id']}.html").read_text(encoding="utf-8")
-    assert "<img" not in page and "og:image" not in page
+def test_public_site_never_shows_article_photos(tmp_path):
+    issues, docs = tmp_path / "issues", tmp_path / "docs"
+    write_issue(issues, TODAY - timedelta(days=1), "어제")
+    lead = OK["corners"]["one_line"]["items"][0]["id"]
+    for day in ("2026-10-27", "2026-10-28"):
+        (issues / day).mkdir(exist_ok=True)
+        (issues / day / "images.json").write_text(json.dumps({lead: IMG}), encoding="utf-8")
+    pages = [p for p in render_site(OK, SITE, docs, issues) if p.suffix == ".html"]
+    assert len(pages) == len(all_items(OK)) + 2  # 항목 + 그날 호 + 목차
+    for page in pages:
+        html = page.read_text(encoding="utf-8")
+        assert "<img" not in html and "og:image" not in html and IMG not in html, page.name
+        assert '<svg class="art"' in html, page.name
+
+
+def test_every_corner_and_keyword_has_a_drawing():
+    from jogan import art
+
+    names = {n for n, _ in art._KEYWORDS} | set(art._FIXED.values()) | set(art._DEFAULT.values())
+    assert names <= set(art._SCENES)
+    assert art.scene_for("tech", {"title": "은행 침해 사고", "tags": ["모델"]}) == "shield"  # 제목이 태그보다 먼저
+    assert art.scene_for("tech", {"title": "새 소식", "tags": None}) == "model"
+    assert art.scene_for("term", {"title": "보안"}) == "book"
+
+
+CHART = {"caption": "견줌", "rows": [{"label": "앞", "value": 180, "text": "6개월"},
+                                    {"label": "뒤", "value": 45, "text": "45일"}]}
+
+
+def with_chart(chart):
+    d = copy.deepcopy(OK)
+    item = d["corners"]["tech"]["items"][0]
+    item["summary"] += " 6개월에서 45일로 단축"
+    item["chart"] = chart
+    return d, item
+
+
+def test_chart_is_drawn_in_mail_and_on_site(tmp_path):
+    d, item = with_chart(CHART)
+    _, html = render_email(d, SITE)
+    assert "6개월</td>" in html and 'width="25.0%"' in html
+    render_site(d, SITE, tmp_path / "docs", tmp_path / "issues")
+    for name in ("index", item["id"]):
+        page = (tmp_path / "docs" / "2026-10-28" / f"{name}.html").read_text(encoding="utf-8")
+        assert 'style="width:25.0%"' in page and "45일</strong>" in page
+
+
+def test_bad_chart_is_left_out_without_failing():
+    def rows(*r):
+        return {"caption": "견줌", "rows": [dict(zip(("label", "value", "text"), x)) for x in r]}
+
+    good = ("앞", 180, "6개월")
+    for bad in (None, "x", {}, {"caption": "견줌", "rows": None}, rows(good), rows(good, ("뒤", 77, "77일")),  # 글에 없는 숫자
+                rows(good, ("뒤", "45", "45일")), rows(good, ("뒤", True, "45일")), rows(good, ("뒤", -1, "45일")),
+                rows(good, ("뒤", float("nan"), "45일")), rows(good, ("뒤", 45, "짧음")), rows(*[good] * 5),
+                rows(("앞", 0, "6개월"), ("뒤", 0, "45일")), {**CHART, "caption": "가" * 41}):
+        d, _ = with_chart(bad)
+        assert "견줌" not in render_email(d, SITE)[1], bad
 
 
 def test_detail_pages_link_previous_and_next_items(tmp_path):
@@ -362,20 +412,6 @@ def test_detail_pages_link_previous_and_next_items(tmp_path):
     assert f'href="{items[1]["id"]}.html"' in first and "← 앞 기사" not in first
     last = (docs / "2026-10-28" / f"{items[-1]['id']}.html").read_text(encoding="utf-8")
     assert f'href="{items[-2]["id"]}.html"' in last and "다음 기사 →" not in last
-
-
-def test_index_shows_each_day_lead_image_from_images_json(tmp_path):
-    issues = tmp_path / "issues"
-    write_issue(issues, TODAY - timedelta(days=1), "어제")
-    lead = OK["corners"]["one_line"]["items"][0]["id"]
-    (issues / "2026-10-27" / "images.json").write_text(json.dumps({lead: IMG + "?y"}), encoding="utf-8")
-    write_issue(issues, TODAY - timedelta(days=2), "그제")
-    (issues / "2026-10-26" / "images.json").write_text("{깨짐", encoding="utf-8")
-    docs = tmp_path / "docs"
-    render_site(OK, SITE, docs, issues, {lead: IMG})
-    html = (docs / "index.html").read_text(encoding="utf-8")
-    assert f'src="{IMG}"' in html and f'src="{IMG}?y"' in html
-    assert html.count("<img") == 2
 
 
 def test_plan_and_tech_pages_show_their_own_sections(tmp_path):

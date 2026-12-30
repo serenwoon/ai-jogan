@@ -2,7 +2,6 @@
 
 AI 없이 템플릿만 쓴다. 같은 입력이면 같은 출력이 나오도록 시각 같은 값은 넣지 않는다.
 """
-import json
 import re
 from datetime import date
 from html.parser import HTMLParser
@@ -10,10 +9,12 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
 
+from jogan.art import draw
 from jogan.dates import korean_date_label
 from jogan.digest import (CORNER_LABELS, CORNERS, DETAIL_KEYS, EMPTY_NOTE, LIGHT_CORNERS,
-                          OPTIONAL_DETAIL_KEYS, DigestError, corner_of, load_digest, reading_minutes)
+                          OPTIONAL_DETAIL_KEYS, DigestError, clean_chart, corner_of, load_digest, reading_minutes)
 from jogan.images import clean_images
 
 TEMPLATES_DIR = Path(__file__).resolve().parents[1] / "templates"
@@ -87,15 +88,22 @@ def _lines(text: str) -> list[str]:
 def _mail_view(digest: dict, site: dict, link_for, images: dict[str, str]) -> dict:
     d = date.fromisoformat(digest["date"])
     label = korean_date_label(d)
+    photos: dict[str, str] = {}  # 같은 원문을 쓴 항목이 여럿이면 사진은 먼저 나오는 항목에만 건다
+    for key in CORNERS:
+        for it in corner_of(digest, key)["items"]:
+            url = images.get(it["id"], "")
+            if url and url not in photos.values():
+                photos[it["id"]] = url
     corners = []
     for key in CORNERS:
         corner = corner_of(digest, key)
         if not corner["items"]:
             continue  # 빈 코너는 메일에 자리를 잡지 않는다
         if key in LIGHT_CORNERS:  # 단신은 상세 페이지가 없다. 제목이 원문으로 바로 간다
-            items = [{**it, "url": _first_source(it), "image": ""} for it in corner["items"]]
+            items = [{**it, "url": _first_source(it), "image": "", "art": "", "chart": None} for it in corner["items"]]
         else:
-            items = [{**it, "url": link_for(it["id"]), "image": images.get(it["id"], "")}
+            items = [{**it, "url": link_for(it["id"]), "image": photos.pop(it["id"], ""),
+                      "art": Markup(draw(key, it)), "chart": clean_chart(it)}
                      for it in corner["items"]]
         corners.append(
             {
@@ -135,7 +143,7 @@ def _write(path: Path, text: str) -> Path:
     return path
 
 
-def _detail_view(digest: dict, site: dict, corner_key: str, item: dict, image: str,
+def _detail_view(digest: dict, site: dict, corner_key: str, item: dict,
                  prev_item: dict | None, next_item: dict | None) -> dict:
     d = date.fromisoformat(digest["date"])
     blocks = {}
@@ -154,7 +162,9 @@ def _detail_view(digest: dict, site: dict, corner_key: str, item: dict, image: s
         "long_label": long_date_label(d),
         "corner_label": CORNER_LABELS[corner_key],
         "item": {**item, "sources": sources},
-        "image": image,
+        "corner_key": corner_key,
+        "art": Markup(draw(corner_key, item)),
+        "chart": clean_chart(item),
         "blocks": blocks,
         "page_url": item_url(site["base_url"], d, item["id"]),
         "prev": {"url": f"{prev_item['id']}.html", "title": prev_item["title"]} if prev_item else None,
@@ -162,26 +172,13 @@ def _detail_view(digest: dict, site: dict, corner_key: str, item: dict, image: s
     }
 
 
-def _read_images(folder: Path) -> dict[str, str]:
-    try:
-        return clean_images(json.loads((Path(folder) / "images.json").read_text(encoding="utf-8")))
-    except (OSError, ValueError):
-        return {}
+def _lead_art(digest: dict) -> Markup:
+    """그날 호의 대표 그림 — 오늘의 한 줄에 맞춘다."""
+    items = corner_of(digest, "one_line")["items"]
+    return Markup(draw("one_line", items[0] if items and isinstance(items[0], dict) else {}))
 
 
-def _lead_image(digest: dict, images: dict[str, str]) -> str:
-    """그날 호의 대표 사진 — 코너 순서대로 보고 처음 나오는 사진."""
-    try:
-        for key in CORNERS:
-            for item in corner_of(digest, key)["items"]:
-                if images.get(item.get("id")):
-                    return images[item["id"]]
-    except (KeyError, TypeError, AttributeError):
-        pass
-    return ""
-
-
-def _index_entries(digest: dict, issues_dir: Path, images: dict[str, str]) -> list[dict]:
+def _index_entries(digest: dict, issues_dir: Path) -> list[dict]:
     """issues/*/digest.json 과 지금 digest 를 합쳐 최근 30개를 새것부터 돌려준다."""
     by_date: dict[str, dict] = {}
     issues_dir = Path(issues_dir)
@@ -196,9 +193,9 @@ def _index_entries(digest: dict, issues_dir: Path, images: dict[str, str]) -> li
             headline = past.get("headline")
             if isinstance(headline, str) and headline.strip():
                 by_date[folder.name] = {"headline": headline,
-                                        "image": _lead_image(past, _read_images(folder))}
+                                        "art": _lead_art(past)}
     by_date[digest["date"]] = {"headline": digest["headline"],  # 지금 digest 가 이긴다
-                               "image": _lead_image(digest, images)}
+                               "art": _lead_art(digest)}
     entries = []
     for iso in sorted(by_date, reverse=True)[:INDEX_DAYS]:
         d = date.fromisoformat(iso)
@@ -207,20 +204,18 @@ def _index_entries(digest: dict, issues_dir: Path, images: dict[str, str]) -> li
     return entries
 
 
-def render_site(digest: dict, site: dict, docs_dir: Path, issues_dir: Path,
-                images: dict[str, str] | None = None) -> list[Path]:
+def render_site(digest: dict, site: dict, docs_dir: Path, issues_dir: Path) -> list[Path]:
     """docs/<날짜>/index.html · docs/<날짜>/<id>.html · docs/index.html · docs/.nojekyll 을 쓴다.
 
     쓴 파일 목록을 돌려준다. 그날 폴더에 남은 옛 항목 페이지(id 가 바뀐 경우)는 지운다.
-    images 는 {항목 id: 사진 주소}. 없으면 사진 없이 그린다.
+    공개 페이지라 기사 사진은 싣지 않는다. 사진은 나 혼자 받는 메일(render_email)에만 건다.
     """
-    images = clean_images(images)
     docs_dir = Path(docs_dir)
     iso = digest["date"]
     day_dir = docs_dir / iso
     written: list[Path] = []
 
-    day_view = _mail_view(digest, site, lambda item_id: f"{item_id}.html", images)
+    day_view = _mail_view(digest, site, lambda item_id: f"{item_id}.html", {})
     day_view["index_url"] = "../index.html"
     written.append(_write(day_dir / "index.html", _env.get_template("day.html.j2").render(v=day_view)))
 
@@ -230,7 +225,7 @@ def render_site(digest: dict, site: dict, docs_dir: Path, issues_dir: Path,
     for n, (key, item) in enumerate(ordered):
         prev_item = ordered[n - 1][1] if n > 0 else None
         next_item = ordered[n + 1][1] if n + 1 < len(ordered) else None
-        view = _detail_view(digest, site, key, item, images.get(item["id"], ""), prev_item, next_item)
+        view = _detail_view(digest, site, key, item, prev_item, next_item)
         written.append(_write(day_dir / f"{item['id']}.html", detail_tpl.render(v=view)))
 
     keep = {p.name for p in written}
@@ -239,7 +234,7 @@ def render_site(digest: dict, site: dict, docs_dir: Path, issues_dir: Path,
             old.unlink()
 
     index_html = _env.get_template("index.html.j2").render(
-        mail_title=site["mail_title"], entries=_index_entries(digest, issues_dir, images)
+        mail_title=site["mail_title"], entries=_index_entries(digest, issues_dir)
     )
     written.append(_write(docs_dir / "index.html", index_html))
     written.append(_write(docs_dir / ".nojekyll", ""))

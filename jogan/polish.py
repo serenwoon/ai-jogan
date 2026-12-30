@@ -71,6 +71,8 @@ def polish_problems(draft: dict, polished: dict) -> list[str]:
                 out.append(f"{where}: 출처가 초안과 다릅니다.")
             if a.get("tags") != b.get("tags"):
                 out.append(f"{where}: 태그가 초안과 다릅니다.")
+            if a.get("chart") != b.get("chart"):
+                out.append(f"{where}: 그래프가 초안과 다릅니다.")
             if _optional_keys(a) != _optional_keys(b):
                 out.append(f"{where}: 상세 칸 구성이 초안과 다릅니다.")
             _new_facts(where, _item_texts(b), _item_texts(a), out)

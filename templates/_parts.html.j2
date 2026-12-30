@@ -1,0 +1,6 @@
+{% macro chart(c) -%}
+{% if c %}<div class="viz"><p>{{ c.caption }}</p>{% for r in c.rows %}<div class="row"><span>{{ r.label }}</span><i><b style="width:{{ r.width }}%"></b></i><strong>{{ r.text }}</strong></div>{% endfor %}</div>{% endif %}
+{%- endmacro %}
+{% macro sun() -%}
+<svg class="sun" viewBox="0 0 400 220" aria-hidden="true"><g stroke="#15171c" stroke-width="5" stroke-linecap="round">{% for x1, y1, x2, y2 in [(329,205,388,197),(319,173,366,155),(296,143,343,102),(272,114,299,83),(242,99,264,41),(214,93,220,56),(186,93,178,31),(158,99,145,64),(128,114,94,62),(104,143,79,117),(81,173,31,148),(71,205,35,200)] %}<path d="M{{ x1 }} {{ y1 }}L{{ x2 }} {{ y2 }}"/>{% endfor %}</g><circle cx="200" cy="220" r="106" fill="#e8492a"/></svg>
+{%- endmacro %}

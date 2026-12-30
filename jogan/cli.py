@@ -229,7 +229,7 @@ def cmd_render(root: Path, day: date) -> int:
         return 1
     site = load_site_config(root)
     pictures = _load_images(root, day)
-    render_site(digest, site, root / "docs", root / "issues", pictures)
+    render_site(digest, site, root / "docs", root / "issues")  # 공개 웹에는 사진을 넘기지 않는다
     subject, html = render_email(digest, site, pictures)
     work = root / WORK
     _write(work / "email_subject.txt", subject + "\n")

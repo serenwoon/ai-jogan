@@ -126,3 +126,9 @@ def test_polish_may_not_drop_or_add_optional_detail():
     polished = ok()
     first(polished, "tech")["detail"]["how"] = "입력 37건을 나누어 요약"
     assert any("37" in p for p in polish_problems(ok(), polished))
+
+
+def test_polish_may_not_change_chart():
+    draft, polished = ok(), ok()
+    draft["corners"]["tech"]["items"][0]["chart"] = {"caption": "견줌", "rows": []}
+    assert any("그래프" in p for p in polish_problems(draft, polished))
