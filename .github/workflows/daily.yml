@@ -452,6 +452,27 @@ jobs:
         timeout-minutes: 2
         run: python -m jogan.cli images --date "$DATE"
 
+      # 월요일만. 비공개 저장소의 글을 .work/ 로 받아 메일에만 넣는다. 커밋하지 않고 로그에 내용을 찍지 않는다.
+      # 토큰은 그 저장소 하나의 읽기 권한만 갖는다. 없거나 실패하면 그 글만 빼고 메일은 나간다.
+      - id: extra
+        name: 비공개 글 받기
+        if: env.IS_MONDAY == 'true'
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          EXTRA_TOKEN: ${{ secrets.EXTRA_TOKEN }}
+        run: |
+          if [ -z "$EXTRA_TOKEN" ]; then echo "토큰이 없다 — 덧붙이지 않는다"; exit 0; fi
+          mkdir -p .work
+          if curl -fsS --max-time 30 -o .work/extra.part \
+            -H "Authorization: Bearer $EXTRA_TOKEN" -H "Accept: application/vnd.github.raw+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY_OWNER/ai-jogan-private/contents/$WEEK.md"; then
+            mv .work/extra.part .work/extra.md
+          else
+            rm -f .work/extra.part
+            echo "::warning::비공개 글을 받지 못했다 — 빼고 보낸다"
+          fi
+
       - id: render
         name: 렌더
         timeout-minutes: 2

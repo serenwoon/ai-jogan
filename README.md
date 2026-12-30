@@ -60,9 +60,11 @@ API 키는 저장소에도 워크플로에도 두지 않았다. 둘이 같이 �
 
 모델은 매일 편집에 `claude-sonnet-5-5`(최대 60턴)와 윤문에 같은 모델(최대 12턴), 월요일 주간 노트에 `claude-opus-5-5`(최대 30턴)를 쓴다.
 
+월요일 메일 끝에는 비공개 저장소 `ai-jogan-private`의 `<YYYY-Www>.md`를 덧붙인다. 발송 직전에 `.work/`로 받아 메일에만 넣고 공개 페이지와 커밋에는 남기지 않는다. 비밀값 `EXTRA_TOKEN`(그 저장소 하나만 읽는 토큰)이 없거나 글을 못 받으면 그 글만 빠지고 메일은 그대로 나간다.
+
 ## 비밀값
 
-저장소의 Settings → Secrets and variables → Actions에 넷을 넣는다.
+저장소의 Settings → Secrets and variables → Actions에 넷을 넣는다. 월요일에 비공개 글을 덧붙이려면 `EXTRA_TOKEN`도 넣는다.
 
 | 이름 | 쓰는 곳 | 내용 |
 |---|---|---|

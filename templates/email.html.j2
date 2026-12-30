@@ -40,6 +40,7 @@
 <tr><td bgcolor="#15171c" style="background:#15171c;padding:16px 24px;">
 <div style="{{ sans }}font-size:13px;font-weight:700;color:#ffc83d;">오늘의 요지</div>
 <div style="{{ sans }}font-size:16px;line-height:1.6;font-weight:600;color:#ffffff;margin:4px 0 0;">{{ v.lead }}</div>
+{% if v.extra %}<div style="{{ sans }}font-size:14px;line-height:1.6;color:#ffc83d;margin:8px 0 0;">메일 끝에 「{{ v.extra.title }}」도 실었습니다.</div>{% endif %}
 </td></tr>
 {% endif %}
 
@@ -96,6 +97,13 @@
 </td></tr>
 {% endif %}
 {% endfor %}
+
+{% if v.extra %}
+<tr><td style="padding:40px 24px 0;">
+<div style="border-top:8px solid #e8492a;padding:12px 0 0;{{ sans }}font-size:26px;line-height:1.3;font-weight:800;letter-spacing:-0.5px;color:#15171c;">{{ v.extra.title }}</div>
+{{ v.extra.body }}
+</td></tr>
+{% endif %}
 
 <tr><td style="padding:32px 24px 26px;">
 <div style="border-top:1px solid #dfe2e8;padding:14px 0 0;{{ sans }}font-size:13px;line-height:1.7;color:#5d626e;">

@@ -219,6 +219,19 @@ def _load_images(root: Path, day: date) -> dict:
         return {}
 
 
+def _load_extra(root: Path) -> dict | None:
+    """발송 직전에 받아 둔 비공개 글(.work/extra.md). 없거나 못 읽으면 붙이지 않는다. 내용은 찍지 않는다."""
+    from jogan.extra import parse_extra
+
+    try:
+        return parse_extra((root / WORK / "extra.md").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError):
+        print("덧붙일 글을 읽지 못해 빼고 렌더한다")
+        return None
+
+
 def cmd_render(root: Path, day: date) -> int:
     from jogan.render import html_to_text, render_email, render_site
 
@@ -230,7 +243,7 @@ def cmd_render(root: Path, day: date) -> int:
     site = load_site_config(root)
     pictures = _load_images(root, day)
     render_site(digest, site, root / "docs", root / "issues")  # 공개 웹에는 사진을 넘기지 않는다
-    subject, html = render_email(digest, site, pictures)
+    subject, html = render_email(digest, site, pictures, _load_extra(root))
     work = root / WORK
     _write(work / "email_subject.txt", subject + "\n")
     _write(work / "email.html", html)

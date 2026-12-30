@@ -126,12 +126,17 @@ def _mail_view(digest: dict, site: dict, link_for, images: dict[str, str]) -> di
     }
 
 
-def render_email(digest: dict, site: dict, images: dict[str, str] | None = None) -> tuple[str, str]:
-    """(제목줄, 메일 HTML). 링크는 절대 주소, 스타일은 모두 인라인."""
+def render_email(digest: dict, site: dict, images: dict[str, str] | None = None,
+                 extra: dict | None = None) -> tuple[str, str]:
+    """(제목줄, 메일 HTML). 링크는 절대 주소, 스타일은 모두 인라인.
+
+    extra 는 메일 끝에 붙이는 비공개 글(jogan/extra.py)이다. 공개 페이지(render_site)는 받지 않는다.
+    """
     d = date.fromisoformat(digest["date"])
     view = _mail_view(digest, site, lambda item_id: item_url(site["base_url"], d, item_id),
                       clean_images(images))
     view["index_url"] = site["base_url"].rstrip("/") + "/"
+    view["extra"] = extra
     html = _env.get_template("email.html.j2").render(v=view)
     return view["subject"], html
 
