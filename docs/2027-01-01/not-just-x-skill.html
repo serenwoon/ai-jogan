@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI식 말투를 걷어내되 사실은 그대로 두는 글 교정 스킬 — AI 조간 01/01(금)</title>
+<meta name="description" content="not-just-x는 AI식 문장을 고치되 숫자·날짜를 보존하는 스킬로, 규칙 185개와 테스트 410개를 갖추고 한국어는 베타 지원">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI식 말투를 걷어내되 사실은 그대로 두는 글 교정 스킬">
+<meta property="og:description" content="not-just-x는 AI식 문장을 고치되 숫자·날짜를 보존하는 스킬로, 규칙 185개와 테스트 410개를 갖추고 한국어는 베타 지원">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2027-01-01/not-just-x-skill.html">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(../font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(../font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(../font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>
+<style>
+main{max-width:760px;margin:auto;padding:26px 20px 0}h1{font-size:clamp(27px,6vw,42px);margin-top:4px}
+.kicker{font-weight:800;color:var(--c);font-size:18px}.lead{font-size:19px;margin:16px 0 22px}.tag{margin-top:10px}
+.body{margin-top:26px}h2{font-size:21px;margin:30px 0 8px;color:var(--c)}p{white-space:pre-line}
+ul.pts{padding-left:1.15em}ul.pts li{margin-bottom:6px}ul.pts li::marker{color:var(--c)}
+.work{background:var(--soft);border-radius:8px;padding:18px 20px;margin-top:22px}.work h2,.lesson h2{margin-top:0}
+.lesson{background:var(--sun);color:#15171c;border-radius:8px;padding:18px 20px;margin-top:22px;font-weight:600;font-size:18px}.lesson h2{color:#15171c}.lesson li::marker{color:#15171c!important}
+.note{color:var(--mut);font-size:15px}.note h2,.sources h2{font-size:17px;color:var(--ink)}
+.sources ul{padding:0;list-style:none}.sources li{padding:6px 0}.host{display:block;font-size:14px;color:var(--mut)}
+nav.more{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:8px solid var(--ink);padding-top:14px;margin-top:40px}nav.more a{text-decoration:none}nav.more small{display:block;font-size:14px;color:var(--mut)}nav.more span{font-weight:800;line-height:1.45}nav.more a:hover span{text-decoration:underline}nav.more .next{text-align:right;grid-column:2}
+</style>
+</head>
+<body>
+<header class="mast slim"><div class="w"><a class="name" href="index.html">AI 조간</a><a class="date" href="index.html">2027년 1월 1일 금요일</a></div></header>
+<main class="github">
+<article>
+<p class="kicker">깃허브·스킬 픽</p>
+<h1>AI식 말투를 걷어내되 사실은 그대로 두는 글 교정 스킬</h1>
+<p class="tag">스킬 · 라이선스 미확인</p><p class="lead">not-just-x는 AI식 문장을 고치되 숫자·날짜를 보존하는 스킬로, 규칙 185개와 테스트 410개를 갖추고 한국어는 베타 지원</p>
+<svg class="art" viewBox="0 0 400 220" aria-hidden="true"><rect class="i" x="66" y="32" width="268" height="156" rx="10"/><circle class="c" cx="88" cy="52" r="6"/><circle class="s" cx="108" cy="52" r="6"/><circle class="b" cx="128" cy="52" r="6"/><path class="w" d="M116 92l-24 24 24 24M152 146l22-62M208 92l24 24-24 24"/><rect class="c" x="256" y="88" width="54" height="12"/><rect class="s" x="256" y="112" width="38" height="12"/><rect class="b" x="256" y="136" width="48" height="12"/></svg>
+
+<div class="body">
+<ul class="pts"><li>개발자는 AI 말투를 식별하고 이유를 설명하여 사람이 쓴 문장으로 고치는 스킬 공개(문서·논문·UI 문구 등 11개 영역)</li><li>영어·인도네시아어·중국어 지원, 일본어·한국어·프랑스어는 베타</li><li>npm CLI, 클로드 코드 플러그인 또는 마크다운 붙여넣기로 사용 가능</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>별 1,167개, 하루 증가 503개로 급상승</li><li>12-24 영상 제작 스킬에 이어 글쓰기 품질 점검 스킬이 화제</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><p>주간보고 초안 정리 시 숫자·날짜·조건 유지를 지시하고 근거가 빠진 자리는 빈칸 표시 요청</p></section>
+<section class="lesson"><h2>시사점</h2><p>사실 보존 규칙과 빈칸 표시를 지시문에 명시하는 설계가 문장 교정의 핵심</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>한국어는 베타로 정확도 미확인, 성능 수치는 영어·인도네시아어 기준 개발자 발표</li><li>탐지기 회피 목적 사용 시 학교·기관 규정 위반 소지</li><li>라이선스는 원문에서 미확인</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://github.com/farrashaykar/not-just-x">farrashaykar/not-just-x</a><span class="host">github.com</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="neutrino-2-compressed.html"><small>← 앞 기사</small><span>페르미온 리서치, 264억 매개변수 모델을 4.80GB로 압축</span></a><a class="next" href="maiyulao-cad-local-tool.html"><small>다음 기사 →</small><span>AutoCAD 없이 도면을 읽고 물량을 산출하는 오픈소스 도구</span></a></nav>
+<div class="foot"><a href="index.html">01/01(금) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</main>
+</body>
+</html>

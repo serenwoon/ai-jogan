@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>추론 강도(effort level) — AI 조간 01/01(금)</title>
+<meta name="description" content="추론 강도는 모델이 답변 전 쓰는 사고량을 낮음부터 최고 단계로 정하는 설정으로, 단계가 높을수록 시간·비용 증가">
+<meta property="og:type" content="article">
+<meta property="og:title" content="추론 강도(effort level)">
+<meta property="og:description" content="추론 강도는 모델이 답변 전 쓰는 사고량을 낮음부터 최고 단계로 정하는 설정으로, 단계가 높을수록 시간·비용 증가">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2027-01-01/term-effort-level.html">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(../font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(../font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(../font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>
+<style>
+main{max-width:760px;margin:auto;padding:26px 20px 0}h1{font-size:clamp(27px,6vw,42px);margin-top:4px}
+.kicker{font-weight:800;color:var(--c);font-size:18px}.lead{font-size:19px;margin:16px 0 22px}.tag{margin-top:10px}
+.body{margin-top:26px}h2{font-size:21px;margin:30px 0 8px;color:var(--c)}p{white-space:pre-line}
+ul.pts{padding-left:1.15em}ul.pts li{margin-bottom:6px}ul.pts li::marker{color:var(--c)}
+.work{background:var(--soft);border-radius:8px;padding:18px 20px;margin-top:22px}.work h2,.lesson h2{margin-top:0}
+.lesson{background:var(--sun);color:#15171c;border-radius:8px;padding:18px 20px;margin-top:22px;font-weight:600;font-size:18px}.lesson h2{color:#15171c}.lesson li::marker{color:#15171c!important}
+.note{color:var(--mut);font-size:15px}.note h2,.sources h2{font-size:17px;color:var(--ink)}
+.sources ul{padding:0;list-style:none}.sources li{padding:6px 0}.host{display:block;font-size:14px;color:var(--mut)}
+nav.more{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:8px solid var(--ink);padding-top:14px;margin-top:40px}nav.more a{text-decoration:none}nav.more small{display:block;font-size:14px;color:var(--mut)}nav.more span{font-weight:800;line-height:1.45}nav.more a:hover span{text-decoration:underline}nav.more .next{text-align:right;grid-column:2}
+</style>
+</head>
+<body>
+<header class="mast slim"><div class="w"><a class="name" href="index.html">AI 조간</a><a class="date" href="index.html">2027년 1월 1일 금요일</a></div></header>
+<main class="term">
+<article>
+<p class="kicker">1분 용어</p>
+<h1>추론 강도(effort level)</h1>
+<p class="lead">추론 강도는 모델이 답변 전 쓰는 사고량을 낮음부터 최고 단계로 정하는 설정으로, 단계가 높을수록 시간·비용 증가</p>
+<svg class="art" viewBox="0 0 400 220" aria-hidden="true"><path class="b l" d="M200 56c-32-22-78-24-120-14v132c42-10 88-8 120 14 32-22 78-24 120-14V42c-42-10-88-8-120 14z"/><path class="l" d="M200 56v132M104 74c24-4 50-2 74 8M104 104c24-4 50-2 74 8M296 74c-24-4-50-2-74 8"/><path class="c" d="M236 108l58-10v44l-58 12z"/></svg>
+
+<div class="body">
+<ul class="pts"><li>모델이 답변 전 쓰는 사고량을 단계로 정하는 설정(낮음 → 높음 → 최고 → 최대 순)</li><li>프로덕트 컴퍼스 시험에서 단순 작업 10건은 전 단계 480개 답변이 모두 정답, 비용 거의 동일</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>12-22 오퍼스·소네트 5.6 출시 이후 단계별 비교가 화제</li><li>12-31 그록 5도 높음 강도 2.98달러 대 최대 강도 6.97달러로 단계별 단가 공개</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><p>범위가 한정된 문서 검토는 높음 단계로 시작하고 전체 검토 같은 대형 작업만 최고 단계 적용</p></section>
+<section class="lesson"><h2>시사점</h2><p>단계가 높다고 결과가 비례하여 향상되지 않으므로 단계별 비용 확인 필요</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>단계 이름과 제공 여부는 모델·서비스별로 상이</li><li>최고 단계는 높음 대비 비용 약 40% 증가(구축 기준), 최대(max) 단계는 오퍼스 기준 최고 단계의 6배</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://www.productcompass.pm/p/claude-effort-levels">The Ultimate Guide to Effort Levels</a><span class="host">productcompass.pm</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="try-fact-lock-rewrite.html"><small>← 앞 기사</small><span>보고서 한 단락에 사실 보존·빈칸 표시 조건을 걸어 정리 요청</span></a></nav>
+<div class="foot"><a href="index.html">01/01(금) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</main>
+</body>
+</html>
