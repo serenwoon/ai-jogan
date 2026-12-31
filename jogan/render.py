@@ -32,6 +32,11 @@ DETAIL_HEADINGS: dict[str, str] = {
     "caution": "유의 사항",
 }
 
+def _labels(site: dict) -> dict[str, str]:
+    """코너 이름. 다른 판은 site.json 의 corner_labels 로 바꿔 단다."""
+    return {**CORNER_LABELS, **site.get("corner_labels", {})}
+
+
 MORE = "자세히 읽기 →"
 
 _ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -103,12 +108,12 @@ def _mail_view(digest: dict, site: dict, link_for, images: dict[str, str]) -> di
             items = [{**it, "url": _first_source(it), "image": "", "art": "", "chart": None} for it in corner["items"]]
         else:
             items = [{**it, "url": link_for(it["id"]), "image": photos.pop(it["id"], ""),
-                      "art": Markup(draw(key, it)), "chart": clean_chart(it)}
+                      "art": Markup(draw(key, it, site.get("corner_art"))), "chart": clean_chart(it)}
                      for it in corner["items"]]
         corners.append(
             {
                 "key": key,
-                "label": CORNER_LABELS[key],
+                "label": _labels(site)[key],
                 "entries": items,
                 "empty_note": corner.get("empty_note") or EMPTY_NOTE,
             }
@@ -165,10 +170,10 @@ def _detail_view(digest: dict, site: dict, corner_key: str, item: dict,
         "mail_title": site["mail_title"],
         "label": korean_date_label(d),
         "long_label": long_date_label(d),
-        "corner_label": CORNER_LABELS[corner_key],
+        "corner_label": _labels(site)[corner_key],
         "item": {**item, "sources": sources},
         "corner_key": corner_key,
-        "art": Markup(draw(corner_key, item)),
+        "art": Markup(draw(corner_key, item, site.get("corner_art"))),
         "chart": clean_chart(item),
         "blocks": blocks,
         "page_url": item_url(site["base_url"], d, item["id"]),
@@ -222,7 +227,7 @@ def render_site(digest: dict, site: dict, docs_dir: Path, issues_dir: Path) -> l
 
     day_view = _mail_view(digest, site, lambda item_id: f"{item_id}.html", {})
     day_view["index_url"] = "../index.html"
-    written.append(_write(day_dir / "index.html", _env.get_template("day.html.j2").render(v=day_view)))
+    written.append(_write(day_dir / "index.html", _env.get_template("day.html.j2").render(v=day_view, font_up=site.get("font_up", ""))))
 
     detail_tpl = _env.get_template("detail.html.j2")
     ordered = [(key, item) for key in CORNERS if key not in LIGHT_CORNERS
@@ -231,7 +236,7 @@ def render_site(digest: dict, site: dict, docs_dir: Path, issues_dir: Path) -> l
         prev_item = ordered[n - 1][1] if n > 0 else None
         next_item = ordered[n + 1][1] if n + 1 < len(ordered) else None
         view = _detail_view(digest, site, key, item, prev_item, next_item)
-        written.append(_write(day_dir / f"{item['id']}.html", detail_tpl.render(v=view)))
+        written.append(_write(day_dir / f"{item['id']}.html", detail_tpl.render(v=view, font_up=site.get("font_up", ""))))
 
     keep = {p.name for p in written}
     for old in sorted(day_dir.glob("*.html")):
@@ -239,7 +244,8 @@ def render_site(digest: dict, site: dict, docs_dir: Path, issues_dir: Path) -> l
             old.unlink()
 
     index_html = _env.get_template("index.html.j2").render(
-        mail_title=site["mail_title"], entries=_index_entries(digest, issues_dir)
+        mail_title=site["mail_title"], entries=_index_entries(digest, issues_dir),
+        tagline=site.get("tagline", "매일 아침 5분, AI에서 일어난 일"), font_up=site.get("font_up", "")
     )
     written.append(_write(docs_dir / "index.html", index_html))
     written.append(_write(docs_dir / ".nojekyll", ""))

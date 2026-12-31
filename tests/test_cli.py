@@ -420,6 +420,9 @@ BANNED = ["IFIS", "저축은행", "자동차손해배상", "PMO", "PMS", "WATCH2
           "Obsidian Vault", "adverwjddns"]  # 금지어 목록
 
 
+_NEWS_DIRS = ("finance/data/", "finance/issues/", "docs/finance/")
+
+
 def _public_files() -> list[Path]:
     """저장소에 올라가는 파일 전부(git ls-files). 아직 커밋 안 한 새 파일도 포함한다."""
     out = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
@@ -451,7 +454,8 @@ def test_public_files_do_not_leak_private_names():
             kept = [l for l in lines if not l.rstrip().endswith(_BANNED_MARK)]
             marked += len(lines) - len(kept)
             text = "\n".join(kept)
-        for word in BANNED:
+        news = rel.startswith(_NEWS_DIRS)  # 금융 조간의 뉴스 글에는 업권 이름이 나온다. 코드·설정·프롬프트에는 여전히 못 쓴다
+        for word in BANNED[:1] + BANNED[2:] if news else BANNED:
             assert word not in text, f"{rel}: {word}"
     assert marked == 2, f"금지어 목록 표시 줄이 {marked}개다 — 2개여야 한다"
     assert {"README.md", ".github/workflows/daily.yml", "tools/import_weekly.py",

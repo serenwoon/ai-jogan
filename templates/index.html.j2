@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ mail_title }} — 지난 호</title>
-<meta name="description" content="매일 아침 5분, AI에서 일어난 일을 골라 전합니다.">
+<meta name="description" content="{{ tagline }}을 골라 전합니다.">
 {% include "_style.html.j2" %}
 <style>
 ol{list-style:none;margin:0;padding:28px 0 0;display:grid;gap:28px 32px}li a{display:block;text-decoration:none}.date{display:block;margin-top:12px;font-size:14px;font-weight:600;color:var(--mut)}.headline{display:block;font-weight:800;font-size:20px;line-height:1.4;letter-spacing:-.02em}li a:hover .headline{text-decoration:underline}li:first-child .headline{font-size:clamp(26px,4.6vw,42px);line-height:1.25}
@@ -15,7 +15,7 @@ ol{list-style:none;margin:0;padding:28px 0 0;display:grid;gap:28px 32px}li a{dis
 </style>
 </head>
 <body>
-<header class="mast">{{ parts.sun() }}<div class="w"><h1>{{ mail_title }}</h1><p>매일 아침 5분, AI에서 일어난 일<br>최근 {{ entries|length }}호</p></div></header>
+<header class="mast">{{ parts.sun() }}<div class="w"><h1>{{ mail_title }}</h1><p>{{ tagline }}<br>최근 {{ entries|length }}호</p></div></header>
 <main class="w">
 <ol>
 {% for e in entries %}<li><a href="{{ e.date }}/index.html">{{ e.art }}<span class="date">{{ e.long_label }}</span><span class="headline">{{ e.headline }}</span></a></li>

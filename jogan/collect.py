@@ -6,6 +6,7 @@ import json
 import os
 import re
 from datetime import UTC, date, datetime, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Protocol, TypedDict
 
@@ -57,6 +58,23 @@ def _err(exc: Exception) -> str:
     return f"{type(exc).__name__}: {exc}"[:200]
 
 
+def _entry_time(entry) -> datetime | None:
+    stamp = entry.get("published_parsed") or entry.get("updated_parsed")
+    if stamp:
+        return datetime(*stamp[:6], tzinfo=UTC)
+    try:  # 「Thu,31 Dec 2026 …」처럼 쉼표 뒤를 붙여 쓴 날짜는 feedparser 가 못 읽는다
+        parsed = parsedate_to_datetime(entry.get("published") or "")
+    except (TypeError, ValueError, IndexError):
+        return None
+    return parsed.astimezone(UTC) if parsed.tzinfo else None
+
+
+def _title_wanted(title: str, feed: dict) -> bool:
+    """전체 기사 피드에서 필요한 제목만 남긴다. title_any 가 있으면 하나는 들어 있어야 하고, title_none 은 없어야 한다."""
+    wanted, unwanted = feed.get("title_any"), feed.get("title_none", ())
+    return (not wanted or any(w in title for w in wanted)) and not any(w in title for w in unwanted)
+
+
 def _collect_rss(feed: dict, now: datetime, max_age: timedelta, http: Http) -> list[Candidate]:
     if "max_age_hours" in feed:  # 글이 드문 출처, 날짜만 있고 시각이 없는 피드는 더 길게 본다
         max_age = timedelta(hours=feed["max_age_hours"])
@@ -66,17 +84,17 @@ def _collect_rss(feed: dict, now: datetime, max_age: timedelta, http: Http) -> l
     out: list[Candidate] = []
     undated_left = int(feed.get("undated_take", 0))  # 날짜를 안 주는 피드는 맨 위 몇 건만 받는다
     for entry in parsed.entries:
-        stamp = entry.get("published_parsed") or entry.get("updated_parsed")
         link = (entry.get("link") or "").strip()
         title = " ".join((entry.get("title") or "").split())
         if not link or not title:
             continue
-        if stamp:
-            published = datetime(*stamp[:6], tzinfo=UTC)
+        if not _title_wanted(title, feed):
+            continue
+        published = _entry_time(entry)
+        if published:
             if now - published > max_age:
                 continue
         elif undated_left > 0:
-            published = None
             undated_left -= 1
         else:
             continue  # 날짜를 못 읽으면 48시간 안인지 알 수 없다
@@ -308,8 +326,8 @@ def collect_all(cfg: dict, today: date, stars_path: Path, http: Http, *,
     today_iso = today.isoformat()
     today_stars: dict[str, int] = {}
     repos_by_name: dict[str, Candidate] = {}
-    since = today - timedelta(days=cfg["github_created_within_days"])
-    for topic in cfg["github_topics"]:
+    since = today - timedelta(days=cfg.get("github_created_within_days", 30))
+    for topic in cfg.get("github_topics", ()):
         try:
             items = _collect_github(topic, since, http)
             found = [(item, _repo_candidate(item, _baseline(previous.get(item["full_name"]), today_iso)))
@@ -325,10 +343,11 @@ def collect_all(cfg: dict, today: date, stars_path: Path, http: Http, *,
                    reverse=True)
 
     hn: list[Candidate] = []
-    try:
-        hn = _collect_hn(cfg, now, http)
-    except Exception as exc:
-        failed.append({"source": "Hacker News", "error": _err(exc)})
+    if cfg.get("hn_keywords"):
+        try:
+            hn = _collect_hn(cfg, now, http)
+        except Exception as exc:
+            failed.append({"source": "Hacker News", "error": _err(exc)})
     hn.sort(key=lambda c: c["published"] or "", reverse=True)
 
     if today_stars:

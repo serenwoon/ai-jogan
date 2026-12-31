@@ -62,9 +62,9 @@ def _login_names(address: str) -> list[str]:
     return names
 
 
-def failure_mail(d: date, stage: str, run_url: str) -> tuple[str, str, str]:
+def failure_mail(d: date, stage: str, run_url: str, name: str = "AI 조간") -> tuple[str, str, str]:
     """실패 알림 메일 (제목, HTML, 텍스트). 인라인 style만 쓴다."""
-    subject = f"AI 조간 {korean_date_label(d)} — 실패"
+    subject = f"{name} {korean_date_label(d)} — 실패"
     s, u, hint = escape(stage), escape(run_url), escape(TOKEN_HINT)
     html = (
         '<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#222;">'

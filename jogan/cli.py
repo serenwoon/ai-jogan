@@ -10,7 +10,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from jogan.dates import kst_today, load_site_config, previous_iso_week
@@ -25,6 +25,8 @@ from jogan.weekly import validate_weekly
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WORK = ".work"
 TEXTS_DIR = f"{WORK}/texts"
+# 다른 판. `--edition finance` 면 저장소의 finance/ 를 뿌리로 삼아 같은 단계를 돈다(finance/config · prompts · issues · data).
+EDITIONS = ("finance",)
 MAIL_FILES = ("email_subject.txt", "email.html", "email.txt")
 
 
@@ -42,6 +44,26 @@ def _read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _site(root: Path) -> dict:
+    """그 판의 config/site.json. 없으면 빈 사전(기본값으로 돈다)."""
+    try:
+        site = load_site_config(root)
+    except (OSError, ValueError):
+        return {}
+    return site if isinstance(site, dict) else {}
+
+
+def _prefix(root: Path) -> str:
+    """저장소 뿌리에서 이 판의 폴더까지(「finance/」). 기본 판은 빈 글. 편집자가 읽는 경로에 붙인다."""
+    return _site(root).get("path_prefix", "")
+
+
+def _shared_prompt(root: Path, name: str) -> Path:
+    """그 판의 프롬프트. 없으면 기본 판의 것을 함께 쓴다(문체 기준·윤문)."""
+    own = root / "prompts" / name
+    return own if own.is_file() or not _prefix(root) else root.parent / "prompts" / name
+
+
 def _digest_path(root: Path, day: date) -> Path:
     return root / "issues" / day.isoformat() / "digest.json"
 
@@ -52,6 +74,8 @@ def cmd_collect(root: Path, day: date) -> int:
     from jogan import collect, fetch_text
 
     cfg = _read_json(root / "config" / "sources.json")
+    if day.weekday() == 0 and "monday_max_age_hours" in cfg:  # 주말에 쉬는 판은 월요일에 금요일 저녁부터 본다
+        cfg = {**cfg, "rss_max_age_hours": cfg["monday_max_age_hours"]}
     result = collect.collect_all(cfg, day, root / "data" / "stars.json", collect.RequestsHttp())
 
     work = root / WORK
@@ -62,7 +86,7 @@ def cmd_collect(root: Path, day: date) -> int:
                                         fetch_text.extract_url_text)
     for cand in candidates:
         if cand["text_file"]:  # fetch_texts 는 .work 기준 경로를 준다 → 저장소 뿌리 기준으로
-            cand["text_file"] = f"{WORK}/{cand['text_file']}"
+            cand["text_file"] = f"{_prefix(root)}{WORK}/{cand['text_file']}"
     result["candidates"] = candidates
 
     _write_json(root / "data" / day.isoformat() / "candidates.json", result)
@@ -74,7 +98,8 @@ def cmd_collect(root: Path, day: date) -> int:
 
 
 def _study_notes_text(root: Path) -> str:
-    notes = _read_json(root / "config" / "study_notes.json")
+    path = root / "config" / "study_notes.json"
+    notes = _read_json(path) if path.is_file() else []
     return "\n".join(f"- {n['title']} — {n['topic']}" for n in notes)
 
 
@@ -84,22 +109,29 @@ def polished_rel(day: date) -> str:
 
 
 def cmd_prompt(root: Path, day: date, kind: str, out: str = f"{WORK}/prompt.md") -> int:
-    template = (root / "prompts" / f"{kind}.md").read_text(encoding="utf-8")
+    template = _shared_prompt(root, f"{kind}.md").read_text(encoding="utf-8")
+    prefix = _prefix(root)
+    labels = {**CORNER_LABELS, **_site(root).get("corner_labels", {})}
     keys = sorted(recent_keys(root / "issues", day))
-    titles = [f"{d[5:]} | {CORNER_LABELS.get(corner, corner)} | {title}"
+    titles = [f"{d[5:]} | {labels.get(corner, corner)} | {title}"
               for d, corner, title in recent_titles(root / "issues", day)]
     terms = sorted(recent_terms(root / "issues", day).values())
-    style = root / "prompts" / "style.md"  # 편집·윤문 프롬프트가 함께 쓰는 문체 기준
+    sibling = []
+    if prefix:  # 같은 아침에 나가는 기본 판의 최근 제목. 같은 소식을 두 번 싣지 않게 한다
+        sibling = [f"{d[5:]} | {title}" for d, _, title
+                   in recent_titles(root.parent / "issues", day + timedelta(days=1), 4)]
+    style = _shared_prompt(root, "style.md")  # 편집·윤문 프롬프트가 함께 쓰는 문체 기준
     values = {
         "{style}": style.read_text(encoding="utf-8").strip() if style.is_file() else "",
         "{date}": day.isoformat(),
-        "{candidates_path}": f"data/{day.isoformat()}/candidates.json",
-        "{texts_dir}": TEXTS_DIR,
+        "{candidates_path}": f"{prefix}data/{day.isoformat()}/candidates.json",
+        "{texts_dir}": prefix + TEXTS_DIR,
+        "{sibling_titles}": "\n".join(sibling) if sibling else "(없음)",
         "{recent_keys}": "\n".join(keys) if keys else "(없음)",
         "{recent_titles}": "\n".join(titles) if titles else "(없음)",
         "{recent_terms}": "\n".join(terms) if terms else "(없음)",
-        "{draft_path}": f"issues/{day.isoformat()}/digest.json",
-        "{polished_path}": polished_rel(day),
+        "{draft_path}": f"{prefix}issues/{day.isoformat()}/digest.json",
+        "{polished_path}": prefix + polished_rel(day),
         "{study_notes}": _study_notes_text(root),
         "{week}": previous_iso_week(day),
     }
@@ -242,7 +274,7 @@ def cmd_render(root: Path, day: date) -> int:
         return 1
     site = load_site_config(root)
     pictures = _load_images(root, day)
-    render_site(digest, site, root / "docs", root / "issues")  # 공개 웹에는 사진을 넘기지 않는다
+    render_site(digest, site, root / site.get("docs_dir", "docs"), root / "issues")  # 공개 웹에는 사진을 넘기지 않는다
     subject, html = render_email(digest, site, pictures, _load_extra(root))
     work = root / WORK
     _write(work / "email_subject.txt", subject + "\n")
@@ -279,8 +311,8 @@ def cmd_send(root: Path) -> int:
     return _send(subject.strip(), html, text)
 
 
-def cmd_fail_mail(day: date, stage: str, run_url: str) -> int:
-    return _send(*failure_mail(day, stage, run_url))
+def cmd_fail_mail(root: Path, day: date, stage: str, run_url: str) -> int:
+    return _send(*failure_mail(day, stage, run_url, _site(root).get("mail_title", "AI 조간")))
 
 
 # ---------- 인자 ----------
@@ -298,6 +330,7 @@ def _parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--date", type=_date_arg, default=None,
                         help="YYYY-MM-DD. 없거나 빈 값이면 KST 오늘")
+    common.add_argument("--edition", choices=EDITIONS, default=None, help="다른 판. 없으면 AI 조간")
     parser = argparse.ArgumentParser(prog="python -m jogan.cli", description="AI 조간 단계 실행기")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("collect", parents=[common], help="후보 수집과 본문 받기")
@@ -321,6 +354,8 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None, *, root: Path | None = None) -> int:
     args = _parser().parse_args(argv)
     root = Path(root) if root is not None else REPO_ROOT
+    if args.edition:
+        root = root / args.edition
     day = args.date or kst_today()
     if args.command == "collect":
         return cmd_collect(root, day)
@@ -337,7 +372,7 @@ def main(argv: list[str] | None = None, *, root: Path | None = None) -> int:
     if args.command == "send":
         return cmd_send(root)
     if args.command == "fail-mail":
-        return cmd_fail_mail(day, args.stage, args.run_url)
+        return cmd_fail_mail(root, day, args.stage, args.run_url)
     if args.command == "check-weekly":
         return cmd_check_weekly(root, args.week or previous_iso_week(day))
     raise AssertionError(args.command)

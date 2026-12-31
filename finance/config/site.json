@@ -1,0 +1,16 @@
+{
+  "base_url": "https://serenwoon.github.io/ai-jogan/finance",
+  "subject_format": "금융 조간 {label} — {headline}",
+  "mail_title": "금융 조간",
+  "tagline": "평일 아침 5분, 금융과 금융 IT에서 일어난 일",
+  "path_prefix": "finance/",
+  "docs_dir": "../docs/finance",
+  "font_up": "../",
+  "corner_labels": {
+    "plan": "규제·감독",
+    "tech": "금융 IT·사업",
+    "automation": "사고·보안",
+    "github": "시장·대출"
+  },
+  "corner_art": {"plan": "law", "automation": "shield", "github": "chart"}
+}

@@ -46,7 +46,7 @@ _FIXED = {"try_this": "pencil", "term": "book"}
 _DEFAULT = {"one_line": "sun", "plan": "phone", "tech": "model", "automation": "doc", "github": "code"}
 
 
-def scene_for(corner: str, item: dict) -> str:
+def scene_for(corner: str, item: dict, defaults: dict[str, str] | None = None) -> str:
     """항목에 맞는 그림 이름. 태그보다 제목을 먼저 본다."""
     if corner in _FIXED:
         return _FIXED[corner]
@@ -55,9 +55,10 @@ def scene_for(corner: str, item: dict) -> str:
         for name, words in _KEYWORDS:
             if isinstance(text, str) and any(w in text for w in words):
                 return name
-    return _DEFAULT.get(corner, "sun")
+    name = {**_DEFAULT, **(defaults or {})}.get(corner, "sun")
+    return name if name in _SCENES else "sun"
 
 
-def draw(corner: str, item: dict) -> str:
+def draw(corner: str, item: dict, defaults: dict[str, str] | None = None) -> str:
     """항목에 맞는 장식용 SVG."""
-    return f'<svg class="art" viewBox="0 0 400 220" aria-hidden="true">{_SCENES[scene_for(corner, item)]}</svg>'
+    return f'<svg class="art" viewBox="0 0 400 220" aria-hidden="true">{_SCENES[scene_for(corner, item, defaults)]}</svg>'

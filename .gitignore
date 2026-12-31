@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 # 윤문 단계의 결과. publish 가 골라 digest.json 으로 옮기고, 이 파일은 올리지 않는다
 issues/*/digest.polished.json
+finance/issues/*/digest.polished.json
