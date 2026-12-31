@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>금융 조간 — 지난 호</title>
+<meta name="description" content="평일 아침 5분, 금융과 금융 IT에서 일어난 일을 골라 전합니다.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(../font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(../font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(../font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>
+<style>
+ol{list-style:none;margin:0;padding:28px 0 0;display:grid;gap:28px 32px}li a{display:block;text-decoration:none}.date{display:block;margin-top:12px;font-size:14px;font-weight:600;color:var(--mut)}.headline{display:block;font-weight:800;font-size:20px;line-height:1.4;letter-spacing:-.02em}li a:hover .headline{text-decoration:underline}li:first-child .headline{font-size:clamp(26px,4.6vw,42px);line-height:1.25}
+@media(min-width:640px){ol{grid-template-columns:1fr 1fr}li:first-child{grid-column:1/-1}li:first-child a{display:grid;grid-template-columns:1.1fr 1fr;column-gap:32px;align-content:center}li:first-child .art{grid-row:1/3}li:first-child .date{align-self:end}}
+@media(min-width:960px){ol{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="mast"><svg class="sun" viewBox="0 0 400 220" aria-hidden="true"><g stroke="#15171c" stroke-width="5" stroke-linecap="round"><path d="M329 205L388 197"/><path d="M319 173L366 155"/><path d="M296 143L343 102"/><path d="M272 114L299 83"/><path d="M242 99L264 41"/><path d="M214 93L220 56"/><path d="M186 93L178 31"/><path d="M158 99L145 64"/><path d="M128 114L94 62"/><path d="M104 143L79 117"/><path d="M81 173L31 148"/><path d="M71 205L35 200"/></g><circle cx="200" cy="220" r="106" fill="#e8492a"/></svg><div class="w"><h1>금융 조간</h1><p>평일 아침 5분, 금융과 금융 IT에서 일어난 일<br>최근 1호</p></div></header>
+<main class="w">
+<ol>
+<li><a href="2026-12-31/index.html"><svg class="art" viewBox="0 0 400 220" aria-hidden="true"><g class="l"><path d="M291 177L335 171"/><path d="M284 152L307 141"/><path d="M270 130L303 101"/><path d="M250 113L264 91"/><path d="M226 102L238 60"/><path d="M200 98L200 72"/><path d="M174 102L162 60"/><path d="M150 113L136 91"/><path d="M130 130L97 101"/><path d="M116 152L93 141"/><path d="M109 177L65 171"/></g><path class="c" d="M126 190a74 74 0 0 1 148 0z"/><path class="l" d="M60 190h280"/></svg><span class="date">2026년 12월 31일 목요일</span><span class="headline">보험 판매수수료 4년 분급제, 1월 1일 시행</span></a></li>
+</ol>
+<p class="foot">기사 고르기와 요약은 Claude가 합니다. 숫자는 원문에서 한 번 더 확인하세요.</p>
+</main>
+</body>
+</html>
