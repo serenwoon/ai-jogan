@@ -8,8 +8,7 @@
     {"name": "전자신문 경제", "group": "금융IT", "per_round": 2, "title_any": ["은행", "금융", "보험", "카드", "대출", "결제", "저축", "증권", "금감원", "망분리", "핀테크", "전산", "스테이블코인", "디지털자산", "ETF", "거래소", "페이"], "url": "https://rss.etnews.com/02.xml"},
     {"name": "보안뉴스", "group": "보안", "per_round": 2, "title_any": ["금융", "은행", "증권", "보험", "카드", "결제", "유출", "해킹", "랜섬", "망분리", "양자내성", "침해", "인증", "제로트러스트"], "url": "https://www.boannews.com/rss/allArticle.xml"},
     {"name": "보험저널", "group": "보험", "title_none": ["[인사]", "[부고]", "칼럼"], "url": "https://www.insjournal.co.kr/rss/allArticle.xml"},
-    {"name": "한국보험신문", "group": "보험", "title_none": ["[인사]", "[부고]", "[신년사]", "캠페인"], "url": "https://www.insnews.co.kr/rss/allArticle.xml"},
-    {"name": "한국경제 증권", "group": "시장", "url": "https://www.hankyung.com/feed/finance"}
+    {"name": "한국보험신문", "group": "보험", "title_none": ["[인사]", "[부고]", "[신년사]", "캠페인"], "url": "https://www.insnews.co.kr/rss/allArticle.xml"}
   ],
   "rss_max_age_hours": 30,
   "monday_max_age_hours": 84,
