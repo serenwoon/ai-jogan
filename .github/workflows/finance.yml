@@ -45,7 +45,10 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           day="$(date +%F)"
-          if [ "$EVENT" = "schedule" ] && [ -f "finance/issues/$day/digest.json" ]; then
+          if [ "$EVENT" = "schedule" ] && [[ "$day" < "2027-01-04" ]]; then
+            echo "$day — 매일 발행은 2027-01-04부터다"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" = "schedule" ] && [ -f "finance/issues/$day/digest.json" ]; then
             echo "$day 호가 이미 있다 — 이번 예약 실행은 건너뛴다"
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
