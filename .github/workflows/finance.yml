@@ -11,6 +11,11 @@ on:
       date:
         description: "KST 날짜 YYYY-MM-DD (비우면 오늘)"
         required: false
+      step:
+        description: "all 발행과 발송 · draft 메일은 안 보내고 웹까지만 · send 올라간 호를 메일로만"
+        type: choice
+        options: [all, draft, send]
+        default: all
 
 concurrency: {group: finance-jogan, cancel-in-progress: false}
 
@@ -36,6 +41,7 @@ jobs:
         timeout-minutes: 2
         with:
           persist-credentials: false
+          ref: ${{ github.ref_name }}  # 앞 실행을 기다리는 사이 올라간 호까지 본다
           sparse-checkout: finance/issues
 
       - id: decide
@@ -58,7 +64,7 @@ jobs:
 
   edit:
     needs: gate
-    if: needs.gate.outputs.run == 'true'
+    if: needs.gate.outputs.run == 'true' && inputs.step != 'send'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions: {contents: read}
@@ -409,6 +415,45 @@ jobs:
 
       - id: send
         name: 발송
+        if: inputs.step != 'draft'
+        timeout-minutes: 2
+        env:
+          NAVER_USER: ${{ secrets.NAVER_USER }}
+          NAVER_APP_PASSWORD: ${{ secrets.NAVER_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python -m jogan.cli send --edition finance
+
+  # 웹에 올라간 그날 호를 다시 그려 메일로만 보낸다(step=send). 편집도 커밋도 하지 않는다.
+  resend:
+    needs: gate
+    if: needs.gate.outputs.run == 'true' && inputs.step == 'send'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v6
+        timeout-minutes: 2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        timeout-minutes: 2
+        with:
+          python-version: "3.12"
+
+      - name: 의존성 설치
+        timeout-minutes: 4
+        run: pip install -r requirements.txt
+
+      - name: 검사 · 렌더
+        timeout-minutes: 2
+        env:
+          DATE: ${{ inputs.date }}
+        run: |
+          python -m jogan.cli check --edition finance --date "$DATE"
+          python -m jogan.cli render --edition finance --date "$DATE"
+
+      - name: 발송
         timeout-minutes: 2
         env:
           NAVER_USER: ${{ secrets.NAVER_USER }}
@@ -419,10 +464,11 @@ jobs:
   # 앞 작업이 실패·취소·시간 초과로 끝나면 실패 메일 한 통. 의존성 설치 없이 돈다.
   # gate 가 건너뛰기로 한 날은 edit·publish 가 skipped 라도 알리지 않는다.
   notify:
-    needs: [gate, edit, publish]
+    needs: [gate, edit, publish, resend]
     if: >-
       always() && (needs.gate.result != 'success' ||
-      (needs.gate.outputs.run == 'true' &&
+      needs.resend.result == 'failure' || needs.resend.result == 'cancelled' ||
+      (needs.gate.outputs.run == 'true' && inputs.step != 'send' &&
       (needs.edit.result != 'success' || needs.publish.result != 'success')))
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -447,6 +493,7 @@ jobs:
           DATE: ${{ needs.edit.outputs.date }}
           STAGE: >-
             ${{ needs.gate.result != 'success' && 'gate' ||
+            inputs.step == 'send' && 'send' ||
             needs.edit.outputs.failed_stage ||
             needs.publish.outputs.failed_stage ||
             needs.edit.result != 'success' && format('edit ({0})', needs.edit.result) ||
