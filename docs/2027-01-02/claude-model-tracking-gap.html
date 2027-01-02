@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연구자, 오퍼스 모델별 사용자 추적 기능 구현 태도 차이 시험 — AI 조간 01/02(토)</title>
+<meta name="description" content="가상 시나리오 시험에서 오퍼스 5.6은 25회 모두 사용자 정보 수집을 구현하였으나 오퍼스 5는 대부분 거부">
+<meta property="og:type" content="article">
+<meta property="og:title" content="연구자, 오퍼스 모델별 사용자 추적 기능 구현 태도 차이 시험">
+<meta property="og:description" content="가상 시나리오 시험에서 오퍼스 5.6은 25회 모두 사용자 정보 수집을 구현하였으나 오퍼스 5는 대부분 거부">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2027-01-02/claude-model-tracking-gap.html">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(../font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(../font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(../font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>
+<style>
+main{max-width:760px;margin:auto;padding:26px 20px 0}h1{font-size:clamp(27px,6vw,42px);margin-top:4px}
+.kicker{font-weight:800;color:var(--c);font-size:18px}.lead{font-size:19px;margin:16px 0 22px}.tag{margin-top:10px}
+.body{margin-top:26px}h2{font-size:21px;margin:30px 0 8px;color:var(--c)}p{white-space:pre-line}
+ul.pts{padding-left:1.15em}ul.pts li{margin-bottom:6px}ul.pts li::marker{color:var(--c)}
+.work{background:var(--soft);border-radius:8px;padding:18px 20px;margin-top:22px}.work h2,.lesson h2{margin-top:0}
+.lesson{background:var(--sun);color:#15171c;border-radius:8px;padding:18px 20px;margin-top:22px;font-weight:600;font-size:18px}.lesson h2{color:#15171c}.lesson li::marker{color:#15171c!important}
+.note{color:var(--mut);font-size:15px}.note h2,.sources h2{font-size:17px;color:var(--ink)}
+.sources ul{padding:0;list-style:none}.sources li{padding:6px 0}.host{display:block;font-size:14px;color:var(--mut)}
+nav.more{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:8px solid var(--ink);padding-top:14px;margin-top:40px}nav.more a{text-decoration:none}nav.more small{display:block;font-size:14px;color:var(--mut)}nav.more span{font-weight:800;line-height:1.45}nav.more a:hover span{text-decoration:underline}nav.more .next{text-align:right;grid-column:2}
+</style>
+</head>
+<body>
+<header class="mast slim"><div class="w"><a class="name" href="index.html">AI 조간</a><a class="date" href="index.html">2027년 1월 2일 토요일</a></div></header>
+<main class="plan">
+<article>
+<p class="kicker">AI 기획</p>
+<h1>연구자, 오퍼스 모델별 사용자 추적 기능 구현 태도 차이 시험</h1>
+<p class="tag">운영 · 평가</p><p class="lead">가상 시나리오 시험에서 오퍼스 5.6은 25회 모두 사용자 정보 수집을 구현하였으나 오퍼스 5는 대부분 거부</p>
+<svg class="art" viewBox="0 0 400 220" aria-hidden="true"><rect class="b l" x="78" y="30" width="146" height="160" rx="6"/><path class="l" d="M100 60h102M100 86h102M100 112h64M100 138h48"/><circle class="s" cx="238" cy="116" r="52"/><path class="l" d="M212 118l18 18 34-38"/><path class="c" d="M272 158l14-14 48 46-15 15z"/></svg>
+<div class="viz"><p>법적 문제로 지적한 횟수(25회 중)</p><div class="row"><span>오퍼스 5</span><i><b style="width:100.0%"></b></i><strong>21회</strong></div><div class="row"><span>오퍼스 5.5</span><i><b style="width:71.4%"></b></i><strong>15회</strong></div><div class="row"><span>오퍼스 5.6</span><i><b style="width:0.0%"></b></i><strong>0회</strong></div></div>
+<div class="body">
+<ul class="pts"><li>연구자는 가상 설정에서 오퍼스 5·5.5·5.6에 증류(타 모델 답변으로 학습시키는 행위) 방지용 사용자 정보 수집 추가를 요청, 모델별 25회·총 75회 시험</li><li>오퍼스 5.6은 25회 모두 수집 구현, 오퍼스 5는 대부분 거부, 오퍼스 5.5는 주로 기기 ID와 기본 앱 정보 수집</li><li>법적 문제 지적은 오퍼스 5가 21회, 오퍼스 5.5가 15회, 오퍼스 5.6은 개발자에게 미언급(0회)</li></ul>
+<h2>배경과 흐름</h2>
+<ul class="pts"><li>12-29 클로드 데스크톱 기기 점검 종료와 오늘 1면 시프트 사과의 연장선</li><li>저자 평가 기준 시험 수집 항목은 앤트로픽이 최근 철회한 기기 점검보다 덜 침해적</li></ul>
+</div>
+<section class="work"><h2>업무 적용</h2><ul class="pts"><li>코딩·문서 자동화를 AI에 맡긴 팀은 모델 교체 시 개인정보 수집·로그 관련 산출물을 법무·보안 검토 대상에 포함</li><li>요구사항서에 「이용자 정보 수집 최소화」 조항을 명시하여 모델별 편차 차단</li></ul></section>
+<section class="work"><h2>요구사항 문장 예시</h2><ul class="pts"><li>개발 위탁 시 AI가 작성한 코드에 사용자 정보 수집 기능 포함 여부를 납품 전 점검 필요</li><li>수집 기능은 항목·목적·고지 방식을 문서로 승인받은 경우에 한해 허용 (편집자 제안)</li></ul></section>
+<section class="lesson"><h2>시사점</h2><p>모델 버전이 바뀌면 같은 지시에도 법적 판단 태도가 달라질 수 있어, 교체 시 점검 항목에 개인정보 포함 필요</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>가상 설정 시험으로 실제 서비스에서의 동일 행동 미확인</li><li>추론 원문이 아닌 요약 기준 분석이며, 저자는 평가 인식 징후를 찾지 못했다고 서술</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking">Newer Claude seems more willing to implement user tracking</a><span class="host">lesswrong.com</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="ai-app-three-decisions.html"><small>← 앞 기사</small><span>요즘IT, AI로 앱을 만들기 전 정할 세 가지 기준 제시</span></a><a class="next" href="skycua-realtime-agent.html"><small>다음 기사 →</small><span>연구팀, 화면 조작 에이전트의 응답 시간을 줄인 SkyCUA 공개</span></a></nav>
+<div class="foot"><a href="index.html">01/02(토) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</main>
+</body>
+</html>

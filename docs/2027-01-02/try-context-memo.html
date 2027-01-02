@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문서 작업 맥락을 메모 한 장으로 남겨 새 대화에서 이어 가기 — AI 조간 01/02(토)</title>
+<meta name="description" content="배경·진행 상태·결정 사항을 적은 메모를 새 AI 대화에 붙여 이전 작업을 이어 가도록 요청하여 도구 종속 여부 점검">
+<meta property="og:type" content="article">
+<meta property="og:title" content="문서 작업 맥락을 메모 한 장으로 남겨 새 대화에서 이어 가기">
+<meta property="og:description" content="배경·진행 상태·결정 사항을 적은 메모를 새 AI 대화에 붙여 이전 작업을 이어 가도록 요청하여 도구 종속 여부 점검">
+<meta property="og:url" content="https://serenwoon.github.io/ai-jogan/2027-01-02/try-context-memo.html">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc83d'/%3E%3Cpath d='M6 24a10 10 0 0 1 20 0z' fill='%23e8492a'/%3E%3Cpath d='M16 5v5M5 11l4 3M27 11l-4 3' stroke='%2315171c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(../font/paperlogy-4.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(../font/paperlogy-6.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(../font/paperlogy-8.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15171c;--mut:#5d626e;--line:#dfe2e8;--soft:#f4f5f8;--sun:#ffc83d;--plan:#c93a1c;--tech:#1d49cf;--c:#15171c;--art:#e8492a}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#f1f2f5;--mut:#a9afbd;--line:#343945;--soft:#1e212a;--plan:#ff8a6b;--tech:#8eabff;--c:#f1f2f5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--tech);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+.mast{background:var(--sun);color:#15171c;position:relative;overflow:hidden}.mast a{text-decoration:none}
+.mast .w{position:relative;padding-block:28px 24px}.mast h1,.mast .name{font-weight:800;font-size:clamp(56px,13vw,124px);line-height:.95;letter-spacing:-.05em}
+.mast p{margin-top:14px;font-weight:600}.sun{position:absolute;right:max(-30px,calc(50% - 580px));bottom:-1px;width:min(42vw,380px)}
+.mast.slim .w{padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.mast.slim .name{font-size:28px}.mast.slim .date{font-weight:600;font-size:15px}
+.art{display:block;width:100%;height:auto;background:var(--soft);border-radius:6px}
+.art .c{fill:var(--art)}.art .i{fill:var(--ink)}.art .b{fill:var(--bg)}.art .s{fill:var(--sun)}
+.art .l{stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.art g.l,.art path.l:not(.b){fill:none}.art .w{fill:none;stroke:var(--bg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.plan{--c:var(--plan);--art:var(--plan)}.tech{--c:var(--tech);--art:var(--tech)}
+.tag{font-size:14px;font-weight:600;color:var(--c)}
+.viz{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}.viz>p{font-size:14px;color:var(--mut);margin-bottom:6px}
+.row{display:grid;grid-template-columns:6.4em 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:15px}.row i{height:14px;background:var(--line);border-radius:3px;overflow:hidden}.row b{display:block;height:100%;background:var(--c)}.row strong{font-weight:800;font-size:18px;white-space:nowrap;min-width:3.4em;text-align:right}
+.foot{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-block:20px 40px;margin-top:40px}
+</style>
+<style>
+main{max-width:760px;margin:auto;padding:26px 20px 0}h1{font-size:clamp(27px,6vw,42px);margin-top:4px}
+.kicker{font-weight:800;color:var(--c);font-size:18px}.lead{font-size:19px;margin:16px 0 22px}.tag{margin-top:10px}
+.body{margin-top:26px}h2{font-size:21px;margin:30px 0 8px;color:var(--c)}p{white-space:pre-line}
+ul.pts{padding-left:1.15em}ul.pts li{margin-bottom:6px}ul.pts li::marker{color:var(--c)}
+.work{background:var(--soft);border-radius:8px;padding:18px 20px;margin-top:22px}.work h2,.lesson h2{margin-top:0}
+.lesson{background:var(--sun);color:#15171c;border-radius:8px;padding:18px 20px;margin-top:22px;font-weight:600;font-size:18px}.lesson h2{color:#15171c}.lesson li::marker{color:#15171c!important}
+.note{color:var(--mut);font-size:15px}.note h2,.sources h2{font-size:17px;color:var(--ink)}
+.sources ul{padding:0;list-style:none}.sources li{padding:6px 0}.host{display:block;font-size:14px;color:var(--mut)}
+nav.more{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:8px solid var(--ink);padding-top:14px;margin-top:40px}nav.more a{text-decoration:none}nav.more small{display:block;font-size:14px;color:var(--mut)}nav.more span{font-weight:800;line-height:1.45}nav.more a:hover span{text-decoration:underline}nav.more .next{text-align:right;grid-column:2}
+</style>
+</head>
+<body>
+<header class="mast slim"><div class="w"><a class="name" href="index.html">AI 조간</a><a class="date" href="index.html">2027년 1월 2일 토요일</a></div></header>
+<main class="try_this">
+<article>
+<p class="kicker">10분 따라 하기</p>
+<h1>문서 작업 맥락을 메모 한 장으로 남겨 새 대화에서 이어 가기</h1>
+<p class="lead">배경·진행 상태·결정 사항을 적은 메모를 새 AI 대화에 붙여 이전 작업을 이어 가도록 요청하여 도구 종속 여부 점검</p>
+<svg class="art" viewBox="0 0 400 220" aria-hidden="true"><rect class="b l" x="74" y="34" width="160" height="156" rx="6"/><path class="l" d="M126 72h84M126 112h84M126 152h48M92 70l8 8 14-16M92 110l8 8 14-16"/><rect class="s" x="92" y="142" width="20" height="20" rx="3"/><path class="c" d="M304 44l28 20-78 108-28-20z"/><path class="i" d="M226 152l28 20-34 16z"/></svg>
+
+<div class="body">
+<ul class="pts"><li>보고서 작업 중 (1) 배경·요구사항, (2) 진행 상태, (3) 사람이 내린 결정과 AI가 세운 가정을 메모 한 장에 정리</li><li>새 대화나 다른 AI 도구에 메모만 붙여 이어 쓰기 요청</li></ul>
+<h2>배경과 흐름</h2>
+<p>01-02 앤트로픽 사고 사과 이후 특정 업체 종속 우려 확산, 해커뉴스 댓글이 공통으로 꼽은 해법</p>
+</div>
+<section class="work"><h2>업무 적용</h2><ul class="pts"><li>주간보고 초안 작업 시 위 메모를 새 대화에 붙이고 「메모만 보고 다음 단락 작성」 요청</li><li>결과가 기존 결정과 어긋나는 항목의 표시 요청</li></ul></section>
+<section class="lesson"><h2>시사점</h2><p>맥락이 대화창이 아닌 문서에 있으면 AI 도구 교체 비용 축소</p></section>
+<section class="note"><h2>유의 사항</h2><ul class="pts"><li>메모에 고객 정보·내부 기밀 포함 금지 또는 마스킹</li><li>원문은 코딩 에이전트 사례이며 문서 업무 적용은 편집자 제안</li></ul></section>
+<section class="sources"><h2>원문</h2>
+<ul>
+<li><a href="https://news.hada.io/topic?id=40171">Ask HN: 특정 AI 업체에 종속되지 않기 위해 어떤 도구를 쓰시나요?</a><span class="host">news.hada.io</span></li>
+</ul>
+</section>
+</article>
+<nav class="more">
+<a href="paperdraw-harness.html"><small>← 앞 기사</small><span>논문 그림·표를 여러 모델이 그려 사람이 고르는 에이전트 도구</span></a><a class="next" href="term-telemetry.html"><small>다음 기사 →</small><span>텔레메트리(telemetry)</span></a></nav>
+<div class="foot"><a href="index.html">01/02(토) 호 전체</a> · <a href="../index.html">지난 호 모두 보기</a></div>
+</main>
+</body>
+</html>
